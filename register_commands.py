@@ -95,20 +95,25 @@ def setup(bot: commands.Bot) -> None:
     @discord.app_commands.describe(
         user1="First person",
         type="Paper template",
-        user2="Optional second person",
+        user2=(
+            "Optional second person; required for adoption (the cat), divorce, "
+            "friendship and marriage"
+        ),
         field="Optional field, discipline, or role",
         achievement="Optional achievement or contribution",
     )
     @discord.app_commands.choices(
         type=[
-            discord.app_commands.Choice(name="Marriage", value="marriage"),
-            discord.app_commands.Choice(name="Divorce", value="divorce"),
             discord.app_commands.Choice(name="Adoption", value="adoption"),
-            discord.app_commands.Choice(name="Friendship", value="friendship"),
+            discord.app_commands.Choice(name="Adulting", value="adulting"),
+            discord.app_commands.Choice(name="Divorce", value="divorce"),
             discord.app_commands.Choice(name="Doctorate", value="doctorate"),
             discord.app_commands.Choice(
                 name="Employee of the Month", value="employee-of-the-month"
             ),
+            discord.app_commands.Choice(name="Friendship", value="friendship"),
+            discord.app_commands.Choice(name="Marriage", value="marriage"),
+            discord.app_commands.Choice(name="Napper", value="napper"),
             discord.app_commands.Choice(name="Nobel Prize", value="nobel"),
         ]
     )

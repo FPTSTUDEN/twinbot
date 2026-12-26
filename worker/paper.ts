@@ -7,15 +7,26 @@ export const PAPER_COMMAND = "paper";
 const DISCORD_API = "https://discord.com/api/v10";
 const TEMPLATE_NAMES = [
   "adoption",
+  "adulting",
   "divorce",
   "doctorate",
   "employee-of-the-month",
   "friendship",
   "marriage",
+  "napper",
   "nobel",
 ] as const;
 
 type TemplateName = (typeof TEMPLATE_NAMES)[number];
+
+// Templates that need two different people. In "adoption", user2 is the cat.
+const PAIR_TEMPLATES: readonly TemplateName[] = ["adoption", "divorce", "friendship", "marriage"];
+
+// SVG text does not wrap, so keep free-text options short enough to fit.
+function clip(value: string, max: number): string {
+  const chars = Array.from(value);
+  return chars.length > max ? `${chars.slice(0, max - 1).join("")}…` : value;
+}
 
 interface ResolvedUser {
   id?: string;
@@ -164,8 +175,8 @@ function templateValues(
     date: escapeXml(currentDate.date),
     year: currentDate.year,
     case_id: escapeXml(caseId(interaction)),
-    field: escapeXml(field),
-    achievement: escapeXml(achievement),
+    field: escapeXml(clip(field, 32)),
+    achievement: escapeXml(clip(achievement, 56)),
     reason: "the group chat became legally complicated",
   };
 }
@@ -195,7 +206,8 @@ async function resolvedUser(
     id: user?.id ?? memberUser?.id ?? userId,
     global_name:
       member?.nick?.trim() || user?.global_name || memberUser?.global_name,
-    avatar: user?.avatar ?? memberUser?.avatar ?? member?.avatar,
+    // Guild avatars use a different CDN path, so only use account avatars.
+    avatar: user?.avatar ?? memberUser?.avatar,
   };
 
   if (env.DISCORD_TOKEN && (!result.username || !result.avatar)) {
@@ -241,7 +253,7 @@ async function loadTemplate(
   return response.text();
 }
 
-async function resolveImages(rendered: Resvg, token?: string): Promise<void> {
+async function resolveImages(rendered: Resvg): Promise<void> {
   // resvg deliberately does not make network requests while rendering. Resolve
   // every external SVG image explicitly before calling render().
   for (const href of rendered.imagesToResolve() as string[]) {
@@ -250,9 +262,8 @@ async function resolveImages(rendered: Resvg, token?: string): Promise<void> {
       continue;
     }
 
-    const response = await fetch(href, {
-      headers: token ? { Authorization: `Bot ${token}` } : undefined,
-    });
+    // The CDN is public: never send the bot token to it.
+    const response = await fetch(href);
     if (!response.ok) {
       console.warn("paper avatar fetch failed", { href, status: response.status });
       continue;
@@ -346,6 +357,11 @@ export async function handlePaper(
     return;
   }
 
+  if (PAIR_TEMPLATES.includes(templateValue) && !secondId) {
+    await sendErrorFollowup(interaction, "⚠️ This paper needs a second user.");
+    return;
+  }
+
   const [first, second] = await Promise.all([
     resolvedUser(interaction, firstId, env),
     resolvedUser(interaction, secondId || firstId, env),
@@ -380,7 +396,7 @@ export async function handlePaper(
         serifFamily: "Noto Serif",
       },
     });
-    await resolveImages(rendered, env.DISCORD_TOKEN);
+    await resolveImages(rendered);
     const image = rendered.render();
     const png = image.asPng();
     image.free();
