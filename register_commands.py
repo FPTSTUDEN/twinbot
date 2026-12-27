@@ -115,6 +115,7 @@ def setup(bot: commands.Bot) -> None:
             discord.app_commands.Choice(name="Marriage", value="marriage"),
             discord.app_commands.Choice(name="Napper", value="napper"),
             discord.app_commands.Choice(name="Nobel Prize", value="nobel"),
+            discord.app_commands.Choice(name="Wanted Poster", value="wanted"),
         ]
     )
     async def paper(

@@ -28,7 +28,7 @@ Optional add-ons (voice playback, persistent file storage, YouTube downloads) ca
 
 ## ✨ What it does
 
-**Parody papers** — Generate fake certificates that look official at a glance and contain obvious humor. Marriage, divorce, adoption, nobel, doctorate, friendship, employee of the month — each with its own template, colors, seals, and checkbox lists of absurd obligations.
+**Parody papers** — Generate fake certificates that look official at a glance and contain obvious humor. Marriage, divorce, adoption, nobel, doctorate, friendship, employee of the month, wanted poster and more — each with its own template, colors, seals, and checkbox lists of absurd obligations.
 
 **Quick search** — Text or image search from DuckDuckGo, right in Discord. Ephemeral can be toggled so your channel doesn't get spammed.
 
@@ -70,13 +70,14 @@ That's it. No VPS. No Python. No daemon.
 
 Templates are plain SVG files in `worker/templates/`. Each uses `{{placeholder}}` markers for the parts that change (names, avatars, dates, custom fields).
 
-**Previewing:** open `worker/templates/preview.html` in a browser. You get live-editable fields — change the names, pick a paper type, watch the preview update. Drop two square PNGs named `avatar1.png` and `avatar2.png` into the folder to see avatars render.
+**Joke pools:** each template can have its own list of random one-liners in `worker/jokes.ts`. Every key is a `{{placeholder}}` in that template, and one line is picked per paper. `field` and `achievement` pools are only used when the user leaves those options empty.
 
 **Adding a new type:**
-1. Copy an existing `.svg`, adjust the layout.
-2. Add it to `worker/templates/`.
-3. Import it in `worker/papers.ts`, add it to the `TEMPLATES` map.
-4. Register the choice in `bot.py` under `/paper`.
+1. Copy an existing `.svg` in `worker/templates/` and adjust the layout.
+2. Add its file name (without `.svg`) to `TEMPLATE_NAMES` in `worker/paper.ts`. If it needs two people, add it to `PAIR_TEMPLATES` too.
+3. Add an entry for it in `worker/jokes.ts` (use `{}` if it has no random lines).
+4. Add the choice under `/paper` in `register_commands.py`.
+5. Run `npx wrangler deploy` from `worker/`, then `python register_commands.py` from the repository root.
 
 **Parody disclaimer:** Every generated document includes a "for entertainment only" footer. These are meant to be funny, not to fool anyone. Please don't use them to impersonate real institutions.
 

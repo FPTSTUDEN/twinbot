@@ -1,6 +1,7 @@
 import type { DiscordInteraction, Env } from "./types";
 import { Resvg } from "@cf-wasm/resvg";
 import { PAPER_FONT_BUFFERS, SIGNATURE_FONT_BUFFERS } from "./fonts";
+import { pickJokes } from "./jokes";
 
 export const PAPER_COMMAND = "paper";
 
@@ -15,9 +16,10 @@ const TEMPLATE_NAMES = [
   "marriage",
   "napper",
   "nobel",
+  "wanted",
 ] as const;
 
-type TemplateName = (typeof TEMPLATE_NAMES)[number];
+export type TemplateName = (typeof TEMPLATE_NAMES)[number];
 
 // Templates that need two different people. In "adoption", user2 is the cat.
 const PAIR_TEMPLATES: readonly TemplateName[] = ["adoption", "divorce", "friendship", "marriage"];
@@ -98,15 +100,6 @@ function optionValue(
     : "";
 }
 
-function optionalOptionValue(
-  interaction: DiscordInteraction,
-  name: string,
-  fallback: string
-): string {
-  const value = optionValue(interaction, name).trim();
-  return value || fallback;
-}
-
 function isTemplateName(value: string): value is TemplateName {
   return (TEMPLATE_NAMES as readonly string[]).includes(value);
 }
@@ -137,7 +130,7 @@ function avatarUrl(user: ResolvedUser): string {
   if (user.id && user.avatar) {
     return `https://cdn.discordapp.com/avatars/${encodeURIComponent(
       user.id
-    )}/${encodeURIComponent(user.avatar)}.png?size=128`;
+    )}/${encodeURIComponent(user.avatar)}.png?size=256`;
   }
   return defaultAvatarUrl(user.id ?? "0");
 }
@@ -161,13 +154,18 @@ function caseId(interaction: DiscordInteraction): string {
 
 function templateValues(
   interaction: DiscordInteraction,
+  templateName: TemplateName,
   first: ResolvedUser,
   second: ResolvedUser,
   field: string,
   achievement: string
 ): Record<string, string> {
   const currentDate = today();
+  const jokes = pickJokes(templateName);
   return {
+    ...Object.fromEntries(
+      Object.entries(jokes).map(([key, joke]) => [key, escapeXml(joke)])
+    ),
     person1: escapeXml(userName(first)),
     person2: escapeXml(userName(second)),
     avatar1: avatarUrl(first),
@@ -175,9 +173,8 @@ function templateValues(
     date: escapeXml(currentDate.date),
     year: currentDate.year,
     case_id: escapeXml(caseId(interaction)),
-    field: escapeXml(clip(field, 32)),
-    achievement: escapeXml(clip(achievement, 56)),
-    reason: "the group chat became legally complicated",
+    field: escapeXml(clip(field || jokes.field || "", 32)),
+    achievement: escapeXml(clip(achievement || jokes.achievement || "", 56)),
   };
 }
 
@@ -331,12 +328,8 @@ export async function handlePaper(
   const firstId = optionValue(interaction, "user1");
   const secondId = optionValue(interaction, "user2");
   const templateValue = optionValue(interaction, "type");
-  const field = optionalOptionValue(interaction, "field", "Advanced Memetics");
-  const achievement = optionalOptionValue(
-    interaction,
-    "achievement",
-    "exceptional commitment to internet culture"
-  );
+  const field = optionValue(interaction, "field").trim();
+  const achievement = optionValue(interaction, "achievement").trim();
 
   if (!firstId) {
     await sendErrorFollowup(interaction, "⚠️ Please select a first Discord user.");
@@ -384,7 +377,7 @@ export async function handlePaper(
     const template = await loadTemplate(env, templateValue);
     const svg = fillTemplate(
       template,
-      templateValues(interaction, first, second, field, achievement)
+      templateValues(interaction, templateValue, first, second, field, achievement)
     );
     const rendered = await Resvg.async(svg, {
       fitTo: { mode: "original" },
