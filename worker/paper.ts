@@ -191,8 +191,8 @@ async function resolvedUser(
   userId: string,
   env: Env
 ): Promise<ResolvedUser> {
-  const user = interaction.resolved?.users?.[userId];
-  const member = interaction.resolved?.members?.[userId] as
+  const user = interaction.data?.resolved?.users?.[userId];
+  const member = interaction.data?.resolved?.members?.[userId] as
     | ResolvedMember
     | undefined;
   const memberUser = member?.user;
@@ -207,7 +207,7 @@ async function resolvedUser(
     avatar: user?.avatar ?? memberUser?.avatar,
   };
 
-  if (env.DISCORD_TOKEN && (!result.username || !result.avatar)) {
+  if (env.DISCORD_TOKEN && !result.username) {
     const apiUser = await fetchDiscordUser(userId, env.DISCORD_TOKEN);
     if (apiUser) {
       result = {
@@ -220,7 +220,7 @@ async function resolvedUser(
     }
   }
 
-  if (env.DISCORD_TOKEN && interaction.guild_id && !member?.nick) {
+  if (env.DISCORD_TOKEN && interaction.guild_id && !member) {
     const apiMember = await fetchDiscordMember(
       interaction.guild_id,
       userId,
@@ -364,13 +364,13 @@ export async function handlePaper(
     interactionId: interaction.id ?? "unknown-interaction",
     firstId,
     secondId: secondId || firstId,
-    resolvedUserIds: Object.keys(interaction.resolved?.users ?? {}),
-    resolvedMemberIds: Object.keys(interaction.resolved?.members ?? {}),
-    usedFallbackFirst: !interaction.resolved?.users?.[firstId] &&
-      !interaction.resolved?.members?.[firstId],
+    resolvedUserIds: Object.keys(interaction.data?.resolved?.users ?? {}),
+    resolvedMemberIds: Object.keys(interaction.data?.resolved?.members ?? {}),
+    usedFallbackFirst: !interaction.data?.resolved?.users?.[firstId] &&
+      !interaction.data?.resolved?.members?.[firstId],
     usedFallbackSecond: Boolean(secondId) &&
-      !interaction.resolved?.users?.[secondId!] &&
-      !interaction.resolved?.members?.[secondId!],
+      !interaction.data?.resolved?.users?.[secondId!] &&
+      !interaction.data?.resolved?.members?.[secondId!],
   });
 
   try {

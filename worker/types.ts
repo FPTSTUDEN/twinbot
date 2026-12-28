@@ -37,11 +37,10 @@ export interface DiscordInteraction {
     name?: string;
     custom_id?: string;
     options?: Array<{ name: string; value?: string | number }>;
-    resolved?: { users?: Record<string, DiscordResolvedUser> };
-  };
-  resolved?: {
-    users?: Record<string, DiscordResolvedUser>;
-    members?: Record<string, DiscordResolvedMember>;
+    resolved?: {
+      users?: Record<string, DiscordResolvedUser>;
+      members?: Record<string, DiscordResolvedMember>;
+    };
   };
   type?: number;
 }

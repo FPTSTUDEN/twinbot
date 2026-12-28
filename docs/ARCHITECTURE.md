@@ -48,19 +48,17 @@ For `discord.Member` options, Discord may send:
 
 ```json
 {
-  "resolved": {
-    "members": {
-      "123": {
-        "user": {
-          "id": "123",
-          "username": "name",
-          "avatar": "hash"
-        },
-        "nick": "server nickname"
+  "data": {
+    "resolved": {
+      "users": {
+        "123": { "id": "123", "username": "name", "avatar": "hash" }
+      },
+      "members": {
+        "123": { "nick": "server nickname" }
       }
     }
   }
 }
 ```
 
-Do not treat a resolved member as a resolved user; the user is nested under `member.user`.
+`resolved` is nested under `data`. Resolved members are partial and have no `user` field, so read names and avatars from `users` and only the nickname from `members`.
