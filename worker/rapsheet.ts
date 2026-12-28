@@ -1,5 +1,6 @@
 import { ACTION_NAMES, actionKeyPrefix, type ActionMetadata } from "./actions";
-import { convictionKey, type Conviction } from "./court";
+import { readCorruption, type Corruption } from "./corrupt";
+import { readConviction, type Conviction } from "./court";
 import { pickJokes } from "./jokes";
 import {
   avatarUrl,
@@ -35,6 +36,7 @@ interface RapRecord {
   received: Record<string, number>;
   victimId?: string;
   conviction?: Conviction | null;
+  corruption?: Corruption | null;
 }
 
 async function readRecord(
@@ -47,12 +49,12 @@ async function readRecord(
   const victims = new Map<string, number>();
   const prefix = actionKeyPrefix(guildId);
 
-  const conviction = env.VPS_STATUS.get<Conviction>(
-    convictionKey(guildId, userId),
-    "json"
-  );
+  const files = Promise.all([
+    readConviction(guildId, userId, env),
+    readCorruption(guildId, userId, env),
+  ]);
   // Awaited below; this stops a failed list from leaving it unhandled.
-  conviction.catch(() => {});
+  files.catch(() => {});
 
   let cursor: string | undefined;
   for (let page = 0; page < MAX_LIST_PAGES; page++) {
@@ -75,7 +77,40 @@ async function readRecord(
   }
 
   const victimId = [...victims].sort((a, b) => b[1] - a[1])[0]?.[0];
-  return { given, received, victimId, conviction: await conviction };
+  const [conviction, corruption] = await files;
+  return { given, received, victimId, conviction, corruption };
+}
+
+/** Apply /corrupt to a record. Only the printed sheet changes. */
+function applyCorruption(record: RapRecord): {
+  given: Record<string, number>;
+  convictions: number;
+  charge?: string;
+} {
+  const { conviction, corruption } = record;
+  const given = { ...record.given };
+  const real = conviction?.count ?? 0;
+  if (!corruption) return { given, convictions: real, charge: conviction?.charge };
+
+  given.bonk = (given.bonk ?? 0) + (corruption.extraBonks ?? 0);
+  if (corruption.laundered) {
+    given.highfive = (given.highfive ?? 0) + (given.slap ?? 0);
+    given.slap = 0;
+  }
+
+  const visible = Math.max(0, real - (corruption.pardoned ?? 0));
+  const framed = corruption.framed ?? 0;
+  const framedIsLatest =
+    framed > 0 && (!visible || conviction?.caseId === corruption.framedAfter);
+  return {
+    given,
+    convictions: visible + framed,
+    charge: framedIsLatest
+      ? corruption.charge
+      : visible
+        ? conviction?.charge
+        : undefined,
+  };
 }
 
 function total(counts: Record<string, number>): number {
@@ -107,13 +142,13 @@ export async function handleRapSheet(
       return;
     }
 
-    const { given, received, victimId, conviction } = record;
+    const { received, victimId, corruption } = record;
+    const { given, convictions, charge = "None. Yet." } = applyCorruption(record);
     const [suspect, victim] = await Promise.all([
       resolvedUser(interaction, userId, env),
       victimId ? resolvedUser(interaction, victimId, env) : undefined,
     ]);
 
-    const convictions = conviction?.count ?? 0;
     const clean = total(given) === 0 && convictions === 0;
     // Hugs and high fives are only half as threatening.
     const score = clean
@@ -128,7 +163,6 @@ export async function handleRapSheet(
     const level = THREAT_LEVELS.findLastIndex(({ from }) => score >= from);
     const jokes = pickJokes("rapsheet");
     const note = clean ? jokes.clean : jokes.note;
-    const charge = conviction?.charge ?? "None. Yet.";
 
     const png = await renderTemplate(env, "rapsheet", {
       person1: escapeXml(cleanText(userName(suspect))),
@@ -141,6 +175,8 @@ export async function handleRapSheet(
       threat: escapeXml(THREAT_LEVELS[level].label),
       note: svgLines(note, 212, 612, 27, 27, 3),
       stamp: clean ? "CLEAN (SO FAR)" : convictions ? "CONVICTED" : "AT LARGE",
+      tampered: corruption ? "inline" : "none",
+      tampered_by: escapeXml(corruption?.by ?? ""),
       stamp_color: clean ? "#2c6e49" : "#a3221b",
       ...Object.fromEntries(
         ACTION_NAMES.flatMap((name) => [

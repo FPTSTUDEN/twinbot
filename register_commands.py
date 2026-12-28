@@ -168,6 +168,39 @@ def setup(bot: commands.Bot) -> None:
             "This command is handled by the edge Worker.", ephemeral=True
         )
 
+    @bot.tree.command(
+        name="corrupt", description="Abuse your power over someone's rap sheet"
+    )
+    @discord.app_commands.guild_only()
+    @discord.app_commands.default_permissions(manage_guild=True)
+    @discord.app_commands.describe(
+        user="Whose record to tamper with",
+        how="What kind of corruption",
+        charge="Optional made-up charge, only used with Frame",
+    )
+    @discord.app_commands.choices(
+        how=[
+            discord.app_commands.Choice(name="Frame (fake conviction)", value="frame"),
+            discord.app_commands.Choice(name="Pardon (lose the file)", value="pardon"),
+            discord.app_commands.Choice(name="Inflate (more bonks)", value="inflate"),
+            discord.app_commands.Choice(
+                name="Launder (slaps become high fives)", value="launder"
+            ),
+            discord.app_commands.Choice(name="Undo (restore the truth)", value="undo"),
+        ]
+    )
+    async def corrupt(
+        interaction: discord.Interaction,
+        user: discord.Member,
+        how: discord.app_commands.Choice[str],
+        # Keep the limit in step with MAX_CHARGE in worker/corrupt.ts.
+        charge: discord.app_commands.Range[str, 1, 100] = None,
+    ) -> None:
+        # The Worker intercepts this command before it reaches the Gateway.
+        await interaction.response.send_message(
+            "This command is handled by the edge Worker.", ephemeral=True
+        )
+
     def add_action(name: str, description: str) -> None:
         @bot.tree.command(name=name, description=description)
         @discord.app_commands.describe(user="Who is on the receiving end")

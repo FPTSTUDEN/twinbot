@@ -60,7 +60,7 @@ export function isCourtButton(interaction: DiscordInteraction): boolean {
   return (interaction.data?.custom_id ?? "").startsWith(`${BUTTON_PREFIX}:`);
 }
 
-export function convictionKey(guildId: string, userId: string): string {
+function convictionKey(guildId: string, userId: string): string {
   return `court:${guildId}:${userId}`;
 }
 
@@ -229,26 +229,47 @@ export function handleCourtButton(
   return jsonResponse({ type: UPDATE_MESSAGE, data: caseMessage(courtCase, verdict) });
 }
 
+export function readConviction(
+  guildId: string,
+  userId: string,
+  env: Env
+): Promise<Conviction | null> {
+  return env.VPS_STATUS.get<Conviction>(convictionKey(guildId, userId), "json");
+}
+
+/** Returns false, without saving, if this case is already on file. */
+export async function addConviction(
+  guildId: string,
+  userId: string,
+  charge: string,
+  caseId: string,
+  env: Env
+): Promise<boolean> {
+  const previous = await readConviction(guildId, userId, env);
+  if (previous?.caseId === caseId) return false;
+  const next: Conviction = { count: (previous?.count ?? 0) + 1, charge, caseId };
+  await env.VPS_STATUS.put(convictionKey(guildId, userId), JSON.stringify(next));
+  return true;
+}
+
 // Returns false if this case was already recorded, meaning the verdict is a repeat.
 async function recordConviction(
   interaction: DiscordInteraction,
   courtCase: Case,
   env: Env
 ): Promise<boolean> {
-  const key = convictionKey(interaction.guild_id ?? "dm", courtCase.defendantId);
   try {
-    const previous = await env.VPS_STATUS.get<Conviction>(key, "json");
-    if (previous?.caseId === courtCase.id) return false;
-    const next: Conviction = {
-      count: (previous?.count ?? 0) + 1,
-      charge: courtCase.charge,
-      caseId: courtCase.id,
-    };
-    await env.VPS_STATUS.put(key, JSON.stringify(next));
+    return await addConviction(
+      interaction.guild_id ?? "dm",
+      courtCase.defendantId,
+      courtCase.charge,
+      courtCase.id,
+      env
+    );
   } catch (error) {
     console.warn("conviction not saved", String(error));
+    return true;
   }
-  return true;
 }
 
 async function deliverVerdict(

@@ -4,7 +4,7 @@ import type { TemplateName } from "./paper";
 // random per paper. "field" and "achievement" are only used when the user leaves
 // those options empty. SVG text does not wrap, so keep new lines about as long
 // as the existing ones in the same list.
-type JokeSet = TemplateName | "verdict" | "rapsheet";
+type JokeSet = TemplateName | "verdict" | "rapsheet" | "corrupt";
 
 const JOKES: Record<JokeSet, Record<string, readonly string[]>> = {
   adoption: {
@@ -241,6 +241,18 @@ const JOKES: Record<JokeSet, Record<string, readonly string[]>> = {
       "Too quiet. Keep watching.",
       "Has done nothing. Ever, apparently.",
       "Clean record. Give it a week.",
+    ],
+  },
+  corrupt: {
+    charge: [
+      "Existing near a crime",
+      "Having a suspicious profile picture",
+      "Knowing too much",
+      "Not laughing at an admin's joke",
+      "Being online at the wrong time",
+      "Looking guilty in a voice channel",
+      "Owing the admin a snack",
+      "Something serious, details to follow",
     ],
   },
 };

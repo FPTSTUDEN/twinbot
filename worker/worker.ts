@@ -20,7 +20,8 @@
  *
  * Required bindings:
  *   INTERACTION_QUEUE    — Cloudflare Queue producer
- *   VPS_STATUS           — KV namespace holding `vps_status`, action counters and convictions
+ *   VPS_STATUS           — KV namespace holding `vps_status`, action counters,
+ *                          convictions and /corrupt changes
  */
 
 import {
@@ -43,6 +44,7 @@ import {
   isActionCommand,
 } from "./actions";
 import { canUseCommand } from "./access";
+import { CORRUPT_COMMAND, handleCorrupt } from "./corrupt";
 import {
   COURT_COMMAND,
   handleCourt,
@@ -243,6 +245,10 @@ export default {
 
     if (commandName === COURT_COMMAND) {
       return handleCourt(interaction, env);
+    }
+
+    if (commandName === CORRUPT_COMMAND) {
+      return handleCorrupt(interaction, env);
     }
 
     // Rap sheet — total the action counters and upload the generated paper.

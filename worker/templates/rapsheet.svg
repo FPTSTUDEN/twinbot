@@ -7,6 +7,12 @@
 <path d="M24 64H972V694H24z" fill="#e8c684"/>
 <path d="M24 64H972" fill="none" stroke="#b98f48" stroke-width="1.5"/>
 <text x="48" y="49" font-family="Archivo, Noto Serif" font-size="19" fill="#6b4a14" font-weight="bold">FILE {{case_id}}: DO NOT FEED</text>
+<g display="{{tampered}}" transform="rotate(1.2 690 38)">
+<rect x="455" y="13" width="478" height="56" fill="#1d2328" fill-opacity=".4"/>
+<rect x="450" y="8" width="478" height="56" fill="#a3221b" stroke="#fdfbf4" stroke-width="2.5"/>
+<text x="689" y="34" font-family="Archivo, Noto Serif" font-size="21" fill="#fdfbf4" text-anchor="middle" font-weight="bold" letter-spacing="1">RECORDS ADJUSTED BY MANAGEMENT</text>
+<text x="689" y="55" font-family="Archivo, Noto Serif" font-size="15.5" fill="#ffd9c9" text-anchor="middle">Signed, {{tampered_by}}. Trust the process.</text>
+</g>
 <rect x="406" y="84" width="556" height="600" fill="#b08c4c" fill-opacity=".5"/>
 <rect x="400" y="78" width="556" height="600" fill="#fdfbf4"/>
 <rect x="400" y="78" width="556" height="72" fill="#23262b"/>

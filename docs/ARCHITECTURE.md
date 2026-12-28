@@ -16,7 +16,7 @@ Worker bindings:
 | --- | --- |
 | `ASSETS` | Serves files from `worker/templates/`. |
 | `INTERACTION_QUEUE` | Sends stateful interactions to the queue. |
-| `VPS_STATUS` | Stores VPS status, manual override, `action:*` counters, and `court:*` convictions. |
+| `VPS_STATUS` | Stores VPS status, manual override, `action:*` counters, `court:*` convictions, and `corrupt:*` changes. |
 
 ## Command ownership
 
@@ -30,6 +30,7 @@ Commands are registered in `register_commands.py`, but the Worker intercepts:
 - `bonk`, `hug`, `slap`, `highfive`: `worker/actions.ts`; random GIF links from nekos.best, counters in KV, and a return button
 - `court`: `worker/court.ts`; jury vote with buttons, then a rendered verdict
 - `rapsheet`: `worker/rapsheet.ts`; totals the KV counters into a rendered record
+- `corrupt`: `worker/corrupt.ts`; admin-only fake changes stored in `corrupt:<guild>:<user>` and applied only when a rap sheet is printed
 
 Changing a command name or option requires updating registration and Worker parsing/routing, followed by command synchronization.
 

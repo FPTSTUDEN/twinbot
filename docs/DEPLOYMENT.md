@@ -38,8 +38,8 @@ Get-Content ..\users_list.csv -Raw | npx wrangler secret put COMMAND_ACCESS
 ```
 
 - `command,everyone` opens a command to everyone; `command,<id>;<id>` limits it to those users, including on "Bonk back" style buttons.
-- On the VPS, a command that is not listed is denied. On the Worker, it keeps its default: open to everyone, except `set-status`, which needs the Manage Server permission.
-- Discord also hides `set-status` from members without Manage Server. To let a listed user without that permission see it, allow them under Server Settings > Integrations.
+- On the VPS, a command that is not listed is denied. On the Worker, it keeps its default: open to everyone, except `set-status` and `corrupt`, which need the Manage Server permission.
+- Discord also hides both from members without Manage Server. To let a listed user without that permission see one, allow them under Server Settings > Integrations.
 - Commands handled by the VPS are checked by both.
 - Secrets are limited to 5 KB, enough for roughly 200 user IDs.
 

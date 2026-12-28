@@ -5,7 +5,7 @@ const MANAGE_GUILD = 1n << 5n;
 
 // Need Manage Server unless COMMAND_ACCESS says otherwise. Registration hides
 // them from other members too, but server settings can override that.
-const ADMIN_COMMANDS = new Set(["set-status"]);
+const ADMIN_COMMANDS = new Set(["set-status", "corrupt"]);
 
 /**
  * Parse the users_list.csv format shared with access_control.py:
