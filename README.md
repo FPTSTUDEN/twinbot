@@ -38,6 +38,18 @@ Optional add-ons (voice playback, persistent file storage, YouTube downloads) ca
 
 **Corruption** — `/corrupt @user` lets anyone with Manage Server frame, pardon or launder a rap sheet. It is always announced, leaves a stamp on the sheet, backfires 1 time in 10, and can be undone because the real counts are never touched.
 
+**Who can use what** — list commands in `users_list.csv` (see `users_list.csv.example`), then upload it to the Worker from `worker/` in PowerShell. Run this again after every change:
+
+```powershell
+Get-Content ..\users_list.csv -Raw | npx wrangler secret put COMMAND_ACCESS
+```
+
+Or in Bash, from the repository root:
+
+```bash
+(cd worker && npx wrangler secret put COMMAND_ACCESS < ../users_list.csv)
+```
+
 **Quick search** — Text or image search from DuckDuckGo, right in Discord. Ephemeral can be toggled so your channel doesn't get spammed.
 
 **Status control** — Toggle the bot between online/offline modes from Discord itself. Useful as a manual kill switch.

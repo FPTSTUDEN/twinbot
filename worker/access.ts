@@ -9,7 +9,8 @@ const ADMIN_COMMANDS = new Set(["set-status", "corrupt"]);
 
 /**
  * Parse the users_list.csv format shared with access_control.py:
- * `command,everyone` or `command,<user ID>;<user ID>`.
+ * `command,everyone` or `command,<user ID>;<user ID>`. On the Worker, `managers`
+ * can be used like a user ID and means anyone with Manage Server.
  */
 function parseAccess(csv: string): Map<string, "everyone" | Set<string>> {
   const access = new Map<string, "everyone" | Set<string>>();
@@ -21,7 +22,7 @@ function parseAccess(csv: string): Map<string, "everyone" | Set<string>> {
       match[1].toLowerCase(),
       value.toLowerCase() === "everyone"
         ? "everyone"
-        : new Set(value.split(/[;,]/).map((id) => id.trim()).filter(Boolean))
+        : new Set(value.split(/[;,]/).map((id) => id.trim().toLowerCase()).filter(Boolean))
     );
   }
   return access;
@@ -50,7 +51,10 @@ export function canUseCommand(
   if (entry === "everyone") return true;
   if (entry) {
     const userId = interaction.member?.user?.id ?? interaction.user?.id ?? "";
-    return entry.has(userId);
+    return (
+      entry.has(userId) ||
+      (entry.has("managers") && managesServer(interaction))
+    );
   }
   return !ADMIN_COMMANDS.has(commandName) || managesServer(interaction);
 }

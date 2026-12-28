@@ -1,3 +1,9 @@
+# After editing, update the Worker's copy (PowerShell, from worker/):
+#   Get-Content ..\users_list.csv -Raw | npx wrangler secret put COMMAND_ACCESS
+# or in Bash, from the repository root:
+#   (cd worker && npx wrangler secret put COMMAND_ACCESS < ../users_list.csv)
+# "managers" means anyone with Manage Server. It only works for commands the
+# Worker handles, such as set-status and corrupt.
 command,allowed-users-or-everyone
 ping,everyone
 greet,everyone
@@ -6,4 +12,5 @@ play,123456789012345678;987654321098765432
 leave,everyone
 search,everyone
 files,everyone
-set-status,123456789012345678
+set-status,managers;123456789012345678
+corrupt,managers;123456789012345678

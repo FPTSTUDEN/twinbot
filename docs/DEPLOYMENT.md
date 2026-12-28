@@ -37,9 +37,16 @@ The VPS reads `users_list.csv` from disk. The Worker reads the same format from 
 Get-Content ..\users_list.csv -Raw | npx wrangler secret put COMMAND_ACCESS
 ```
 
+Or in Bash, from the repository root:
+
+```bash
+(cd worker && npx wrangler secret put COMMAND_ACCESS < ../users_list.csv)
+```
+
 - `command,everyone` opens a command to everyone; `command,<id>;<id>` limits it to those users, including on "Bonk back" style buttons.
+- `managers` stands for anyone with Manage Server and can be mixed with IDs, as in `corrupt,managers;<id>`. Listing only IDs for `set-status` or `corrupt` locks out other managers. It works for commands the Worker handles; the VPS ignores it.
 - On the VPS, a command that is not listed is denied. On the Worker, it keeps its default: open to everyone, except `set-status` and `corrupt`, which need the Manage Server permission.
-- Discord also hides both from members without Manage Server. To let a listed user without that permission see one, allow them under Server Settings > Integrations.
+- Discord also hides both from members without Manage Server. To let a listed user without that permission see one, add them to that command under Server Settings > Integrations > the bot.
 - Commands handled by the VPS are checked by both.
 - Secrets are limited to 5 KB, enough for roughly 200 user IDs.
 
