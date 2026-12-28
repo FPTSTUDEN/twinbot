@@ -8,8 +8,10 @@ import type { DiscordInteraction, Env } from "./types";
 
 const DISCORD_API = "https://discord.com/api/v10";
 const GIF_API = "https://nekos.best/api/v2";
-// Leaves room for KV and the reply inside Discord's three-second limit.
-const GIF_TIMEOUT_MS = 1500;
+// The GIF loads after the reply, so this is not bound by Discord's three-second
+// limit. nekos.best can take over two seconds.
+const GIF_TIMEOUT_MS = 8000;
+const EDIT_RETRY_MS = 1000;
 const MISFIRE_CHANCE = 0.05;
 const BUTTON_PREFIX = "action";
 
@@ -52,9 +54,9 @@ export interface ActionMetadata {
   count: number;
 }
 
-interface Gif {
-  url: string;
-  source?: string;
+interface GifEmbed {
+  image: { url: string };
+  footer: { text: string };
 }
 
 export function isActionCommand(commandName: string): boolean {
@@ -72,7 +74,7 @@ export function callerId(interaction: DiscordInteraction): string {
 
 // nekos.best forbids downloading or rehosting its GIFs and publishing cached
 // API responses, so ask for a random one each time and only link to it.
-async function fetchGif(name: string, env: Env): Promise<Gif | undefined> {
+async function fetchGifEmbeds(name: string, env: Env): Promise<GifEmbed[]> {
   const contact = env.GIF_API_CONTACT ? ` (${env.GIF_API_CONTACT})` : "";
   try {
     const response = await fetch(`${GIF_API}/${name}`, {
@@ -87,14 +89,17 @@ async function fetchGif(name: string, env: Env): Promise<Gif | undefined> {
     if (!gif?.url?.startsWith("https://nekos.best/")) {
       throw new Error("GIF API returned no usable URL.");
     }
-    return { url: gif.url, source: gif.anime_name };
+    const credit = gif.anime_name
+      ? `From ${gif.anime_name}, via nekos.best`
+      : "Via nekos.best";
+    return [{ image: { url: gif.url }, footer: { text: credit.slice(0, 2048) } }];
   } catch (error) {
     // The message still works as plain text.
     console.warn("action GIF unavailable", {
       action: name,
       error: error instanceof Error ? error.message : String(error),
     });
-    return undefined;
+    return [];
   }
 }
 
@@ -144,12 +149,10 @@ async function actionMessage(
   const misfired =
     !self && Boolean(action.misfire) && Math.random() < MISFIRE_CHANCE;
 
-  const [gif, count] = await Promise.all([
-    fetchGif(name, env),
+  const count =
     self || misfired
       ? undefined
-      : nextCount(interaction, name, from, to, env, ctx),
-  ]);
+      : await nextCount(interaction, name, from, to, env, ctx);
 
   let content: string;
   if (self) {
@@ -161,14 +164,10 @@ async function actionMessage(
     if (count) content += ` *${action.noun} no. ${count} on record.*`;
   }
 
-  const credit = gif?.source ? `From ${gif.source}, via nekos.best` : "Via nekos.best";
   return {
     content,
     // Only ping the target, never the person using the command.
     allowed_mentions: { users: self ? [] : [to] },
-    embeds: gif
-      ? [{ image: { url: gif.url }, footer: { text: credit.slice(0, 2048) } }]
-      : [],
     // Bots can't press buttons.
     components:
       self || targetIsBot
@@ -204,10 +203,47 @@ export async function handleAction(
   if (!from || !to) return ephemeral("⚠️ Please select a Discord user.");
 
   const targetIsBot = Boolean(interaction.data?.resolved?.users?.[to]?.bot);
+  // Reply at once so the target is pinged, then add the GIF when it arrives.
+  // Mentions in a later edit would not notify anyone.
+  ctx.waitUntil(addGif(interaction, name, env));
   return jsonResponse({
     type: CHANNEL_MESSAGE_WITH_SOURCE,
     data: await actionMessage(interaction, name, from, to, targetIsBot, env, ctx),
   });
+}
+
+async function addGif(
+  interaction: DiscordInteraction,
+  name: string,
+  env: Env
+): Promise<void> {
+  try {
+    const embeds = await fetchGifEmbeds(name, env);
+    if (!embeds.length) return;
+    const edit = () =>
+      fetch(
+        `${DISCORD_API}/webhooks/${interaction.application_id}/${interaction.token}/messages/@original`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ embeds }),
+        }
+      );
+    let response = await edit();
+    if (response.status === 404) {
+      // A quick GIF can beat Discord to publishing the reply.
+      await new Promise((resolve) => setTimeout(resolve, EDIT_RETRY_MS));
+      response = await edit();
+    }
+    if (!response.ok) {
+      throw new Error(`Discord action edit returned ${response.status}.`);
+    }
+  } catch (error) {
+    console.error("action GIF not added", {
+      interactionId: interaction.id ?? "unknown-interaction",
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
 }
 
 export function handleActionButton(
@@ -237,13 +273,16 @@ async function sendReturn(
   ctx: ExecutionContext
 ): Promise<void> {
   try {
-    const message = await actionMessage(interaction, name, from, to, false, env, ctx);
+    const [message, embeds] = await Promise.all([
+      actionMessage(interaction, name, from, to, false, env, ctx),
+      fetchGifEmbeds(name, env),
+    ]);
     const response = await fetch(
       `${DISCORD_API}/webhooks/${interaction.application_id}/${interaction.token}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(message),
+        body: JSON.stringify({ ...message, embeds }),
       }
     );
     if (!response.ok) {
