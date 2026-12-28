@@ -239,10 +239,12 @@ async function resolvedUser(
 
 async function loadTemplate(
   env: Env,
-  templateName: TemplateName
+  templateName: TemplateName,
+  style: string
 ): Promise<string> {
+  const folder = style === "fancy" ? "fancy/" : "";
   const response = await env.ASSETS.fetch(
-    new Request(`https://paper-templates/${templateName}.svg`)
+    new Request(`https://paper-templates/${folder}${templateName}.svg`)
   );
   if (!response.ok) {
     throw new Error(`Template '${templateName}' returned ${response.status}.`);
@@ -328,6 +330,7 @@ export async function handlePaper(
   const firstId = optionValue(interaction, "user1");
   const secondId = optionValue(interaction, "user2");
   const templateValue = optionValue(interaction, "type");
+  const style = optionValue(interaction, "style");
   const field = optionValue(interaction, "field").trim();
   const achievement = optionValue(interaction, "achievement").trim();
 
@@ -374,7 +377,7 @@ export async function handlePaper(
   });
 
   try {
-    const template = await loadTemplate(env, templateValue);
+    const template = await loadTemplate(env, templateValue, style);
     const svg = fillTemplate(
       template,
       templateValues(interaction, templateValue, first, second, field, achievement)

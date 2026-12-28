@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c6b4"/><stop offset="1" stop-color="#93a48f"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#7a4524"/><stop offset="0.5" stop-color="#5d3117"/><stop offset="1" stop-color="#44210e"/></linearGradient>
+<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9ae"/><stop offset="0.3" stop-color="#d2a443"/><stop offset="0.5" stop-color="#f8e3a0"/><stop offset="0.75" stop-color="#c08f30"/><stop offset="1" stop-color="#e9cb78"/></linearGradient>
+<linearGradient id="blk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34302e"/><stop offset="0.5" stop-color="#171514"/><stop offset="1" stop-color="#2a2624"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="1000" height="720" fill="url(#wall)"/>
+<path d="M20 0V720M60 0V720M100 0V720M140 0V720M180 0V720M220 0V720M260 0V720M300 0V720M340 0V720M380 0V720M420 0V720M460 0V720M500 0V720M540 0V720M580 0V720M620 0V720M660 0V720M700 0V720M740 0V720M780 0V720M820 0V720M860 0V720M900 0V720M940 0V720M980 0V720" fill="none" stroke="#fff" stroke-width="14" stroke-opacity=".13"/>
+<path d="M100 30H920A34 34 0 0 0 954 64V656A34 34 0 0 0 920 690H100A34 34 0 0 0 66 656V64A34 34 0 0 0 100 30z" fill="#1e2a1d" fill-opacity=".38"/>
+<path d="M90 18H910A34 34 0 0 0 944 52V644A34 34 0 0 0 910 678H90A34 34 0 0 0 56 644V52A34 34 0 0 0 90 18z" fill="url(#wood)" stroke="#2c1407" stroke-width="3"/>
+<path d="M98 28C300 23.3 420 28.8 520 25.6S800 27.2 902 26.1M98 42C300 39.7 420 43.9 520 40.8S800 40.1 902 41.1M98 56C300 58.3 420 48.2 520 57.1S800 63.8 902 56.9M58 70C300 61.2 420 76.1 520 65.6S800 63.9 942 66.5M58 84C300 79.7 420 79.2 520 81.8S800 88.8 942 82.3M58 98C300 106.9 420 97.5 520 102.5S800 98.5 942 101.6M58 112C300 118.1 420 111.6 520 115S800 112.4 942 114.4M58 126C300 128.5 420 119.7 520 127.3S800 132.3 942 127M58 140C300 142.4 420 146.6 520 141.2S800 133.4 942 141M58 154C300 154.4 420 158.3 520 154.2S800 149.7 942 154.2M58 168C300 171.1 420 160.2 520 169.5S800 175.8 942 169.2M58 182C300 186.6 420 183.6 520 184.3S800 180.4 942 183.9M58 196C300 192.4 420 187.6 520 194.2S800 204.4 942 194.6M58 210C300 216.6 420 209.5 520 213.3S800 210.5 942 212.6M58 224C300 227.9 420 230.8 520 226S800 217.2 942 225.6M58 238C300 241.9 420 245.6 520 239.9S800 230.4 942 239.5M58 252C300 250.1 420 257.4 520 251.1S800 246.6 942 251.2M58 266C300 265 420 273.8 520 265.5S800 258.2 942 265.6M58 280C300 286.8 420 272.8 520 283.4S800 287.2 942 282.7M58 294C300 287.4 420 288.9 520 290.7S800 299.1 942 291.4M58 308C300 316.4 420 306.9 520 312.2S800 309.1 942 311.4M58 322C300 324.3 420 318.4 520 323.1S800 325.6 942 322.9M58 336C300 336.1 420 333.9 520 336.1S800 338.1 942 336.1M58 350C300 347.3 420 351.5 520 348.7S800 348.5 942 348.9M58 364C300 365.5 420 371.3 520 364.8S800 356.7 942 364.6M58 378C300 381.3 420 385.7 520 379.6S800 370.3 942 379.3M58 392C300 398.4 420 400.8 520 395.2S800 383.2 942 394.6M58 406C300 409.1 420 399.9 520 407.5S800 412.1 942 407.2M58 420C300 426.5 420 428.4 520 423.2S800 411.6 942 422.6M58 434C300 441.3 420 435.2 520 437.6S800 432.8 942 436.9M58 448C300 451.8 420 442.8 520 449.9S800 453.2 942 449.5M58 462C300 468 420 463.3 520 465S800 460.7 942 464.4M58 476C300 472.1 420 468.1 520 474.1S800 483.9 942 474.5M58 490C300 496.4 420 498.8 520 493.2S800 481.2 942 492.5M58 504C300 496.6 420 509.4 520 500.3S800 498.6 942 501M58 518C300 516.4 420 511.7 520 517.2S800 524.3 942 517.4M58 532C300 528.3 420 536.8 520 530.1S800 527.2 942 530.5M58 546C300 552.7 420 537.8 520 549.4S800 554.2 942 548.7M58 560C300 562.1 420 551.8 520 561S800 568.2 942 560.8M58 574C300 577.9 420 571 520 576S800 577 942 575.6M58 588C300 594.9 420 596.7 520 591.4S800 579.3 942 590.7M58 602C300 602.1 420 611 520 602S800 593 942 602M58 616C300 612.6 420 608.4 520 614.3S800 623.6 942 614.6M58 630C300 631.8 420 621.6 520 630.9S800 638.4 942 630.7M98 644C300 638.6 420 642.3 520 641.3S800 645.7 902 641.8M98 658C300 660 420 651.8 520 659S800 664.2 902 658.8" fill="none" stroke="#2f1507" stroke-width="2" stroke-opacity=".42"/>
+<path d="M106 34H894A34 34 0 0 0 928 68V628A34 34 0 0 0 894 662H106A34 34 0 0 0 72 628V68A34 34 0 0 0 106 34z" fill="none" stroke="#a86a3a" stroke-width="3" stroke-opacity=".8"/>
+<path d="M110 38H890A34 34 0 0 0 924 72V624A34 34 0 0 0 890 658H110A34 34 0 0 0 76 624V72A34 34 0 0 0 110 38z" fill="none" stroke="#2c1407" stroke-width="2"/>
+<rect x="133" y="59" width="740" height="82" fill="#1a0b03" rx="5" fill-opacity=".5"/>
+<rect x="130" y="54" width="740" height="82" fill="url(#br)" stroke="#7d5715" stroke-width="2" rx="5"/>
+<circle cx="143" cy="95" r="5" fill="#a87d2c" stroke="#5e410f" stroke-width="1.2"/>
+<path d="M140 92.0l6 6" fill="none" stroke="#4a320a" stroke-width="1.6"/>
+<circle cx="857" cy="95" r="5" fill="#a87d2c" stroke="#5e410f" stroke-width="1.2"/>
+<path d="M854 92.0l6 6" fill="none" stroke="#4a320a" stroke-width="1.6"/>
+<rect x="137" y="61" width="726" height="68" fill="none" stroke="#9a7022" stroke-width="1.2" rx="3"/>
+<text x="500" y="101" font-family="EB Garamond, Noto Serif" font-size="45" fill="#2a1708" text-anchor="middle" font-weight="bold">EMPLOYEE OF THE MONTH</text>
+<text x="500" y="124" font-family="EB Garamond, Noto Serif" font-size="19" fill="#2a1708" text-anchor="middle" font-style="italic">Department of Looking Busy</text>
+<rect x="365" y="152" width="280" height="280" fill="#1a0b03" fill-opacity=".5"/>
+<rect x="360" y="146" width="280" height="280" fill="url(#br)" stroke="#6d4a10" stroke-width="2"/>
+<rect x="374" y="160" width="252" height="252" fill="none" stroke="#8a6420" stroke-width="2"/>
+<path d="M360 146l22 22M640 146l-22 22M360 426l22-22M640 426l-22-22" fill="none" stroke="#8a6420" stroke-width="1.5"/>
+<rect x="382" y="168" width="236" height="236" fill="#ddd" stroke="#2a1708" stroke-width="3"/>
+<image href="{{avatar1}}" x="383" y="169" width="234" height="234"/>
+<circle cx="631" cy="166" r="40" fill="#1a0b03" fill-opacity=".4"/>
+<path d="M664 162L669.5 168.6L662.2 173.1L665.4 181.1L657.1 183.2L657.7 191.7L649.2 191.1L647.1 199.4L639.1 196.2L634.6 203.5L628 198L621.4 203.5L616.9 196.2L608.9 199.4L606.8 191.1L598.3 191.7L598.9 183.2L590.6 181.1L593.8 173.1L586.5 168.6L592 162L586.5 155.4L593.8 150.9L590.6 142.9L598.9 140.8L598.3 132.3L606.8 132.9L608.9 124.6L616.9 127.8L621.4 120.5L628 126L634.6 120.5L639.1 127.8L647.1 124.6L649.2 132.9L657.7 132.3L657.1 140.8L665.4 142.9L662.2 150.9L669.5 155.4z" fill="#b3261e" stroke="#6f120d" stroke-width="1.5"/>
+<circle cx="628" cy="162" r="31" fill="#c8372e" stroke="#f3d98f" stroke-width="2"/>
+<path d="M628 139L633.9 154.9L650.8 155.6L637.5 166.1L642.1 182.4L628 173L613.9 182.4L618.5 166.1L605.2 155.6L622.1 154.9z" fill="url(#br)" stroke="#7d5715" stroke-width="1"/>
+<rect x="107" y="165" width="228" height="48" fill="#1a0b03" rx="5" fill-opacity=".5"/>
+<rect x="104" y="160" width="228" height="48" fill="url(#br)" stroke="#7d5715" stroke-width="2" rx="5"/>
+<text x="118" y="191" font-family="Archivo, Noto Serif" font-size="15" fill="#7a1f14" font-weight="bold">JAN</text>
+<text x="164" y="192" font-family="EB Garamond, Noto Serif" font-size="22" fill="#2a1708">The Printer</text>
+<rect x="107" y="231" width="228" height="48" fill="#1a0b03" rx="5" fill-opacity=".5"/>
+<rect x="104" y="226" width="228" height="48" fill="url(#br)" stroke="#7d5715" stroke-width="2" rx="5"/>
+<text x="118" y="257" font-family="Archivo, Noto Serif" font-size="15" fill="#7a1f14" font-weight="bold">FEB</text>
+<text x="164" y="258" font-family="EB Garamond, Noto Serif" font-size="22" fill="#2a1708">Vacant</text>
+<rect x="107" y="297" width="228" height="48" fill="#1a0b03" rx="5" fill-opacity=".5"/>
+<rect x="104" y="292" width="228" height="48" fill="url(#br)" stroke="#7d5715" stroke-width="2" rx="5"/>
+<text x="118" y="323" font-family="Archivo, Noto Serif" font-size="15" fill="#7a1f14" font-weight="bold">MAR</text>
+<text x="164" y="324" font-family="EB Garamond, Noto Serif" font-size="22" fill="#2a1708">The Printer</text>
+<rect x="107" y="363" width="228" height="48" fill="#1a0b03" rx="5" fill-opacity=".5"/>
+<rect x="104" y="358" width="228" height="48" fill="url(#br)" stroke="#7d5715" stroke-width="2" rx="5"/>
+<text x="118" y="389" font-family="Archivo, Noto Serif" font-size="15" fill="#7a1f14" font-weight="bold">APR</text>
+<text x="164" y="390" font-family="EB Garamond, Noto Serif" font-size="22" fill="#2a1708">Greg (recount)</text>
+<rect x="671" y="165" width="228" height="48" fill="#1a0b03" rx="5" fill-opacity=".5"/>
+<rect x="668" y="160" width="228" height="48" fill="url(#br)" stroke="#7d5715" stroke-width="2" rx="5"/>
+<text x="682" y="191" font-family="Archivo, Noto Serif" font-size="15" fill="#7a1f14" font-weight="bold">MAY</text>
+<text x="728" y="192" font-family="EB Garamond, Noto Serif" font-size="22" fill="#2a1708">A Houseplant</text>
+<rect x="671" y="231" width="228" height="48" fill="#1a0b03" rx="5" fill-opacity=".5"/>
+<rect x="668" y="226" width="228" height="48" fill="url(#br)" stroke="#7d5715" stroke-width="2" rx="5"/>
+<text x="682" y="257" font-family="Archivo, Noto Serif" font-size="15" fill="#7a1f14" font-weight="bold">JUN</text>
+<text x="728" y="258" font-family="EB Garamond, Noto Serif" font-size="22" fill="#2a1708">Greg’s Chair</text>
+<rect x="671" y="297" width="228" height="48" fill="#1a0b03" rx="5" fill-opacity=".5"/>
+<rect x="668" y="292" width="228" height="48" fill="url(#br)" stroke="#7d5715" stroke-width="2" rx="5"/>
+<text x="682" y="323" font-family="Archivo, Noto Serif" font-size="15" fill="#7a1f14" font-weight="bold">JUL</text>
+<text x="728" y="324" font-family="EB Garamond, Noto Serif" font-size="22" fill="#2a1708">Nobody Noticed</text>
+<rect x="671" y="363" width="228" height="48" fill="#1a0b03" rx="5" fill-opacity=".5"/>
+<rect x="668" y="358" width="228" height="48" fill="url(#br)" stroke="#7d5715" stroke-width="2" rx="5"/>
+<text x="682" y="389" font-family="Archivo, Noto Serif" font-size="15" fill="#7a1f14" font-weight="bold">AUG</text>
+<text x="728" y="390" font-family="EB Garamond, Noto Serif" font-size="22" fill="#2a1708">The Printer</text>
+<rect x="107" y="451" width="792" height="112" fill="#1a0b03" rx="6" fill-opacity=".5"/>
+<rect x="104" y="446" width="792" height="112" fill="url(#blk)" stroke="#7d5715" stroke-width="2" rx="6"/>
+<circle cx="117" cy="502" r="5" fill="#a87d2c" stroke="#5e410f" stroke-width="1.2"/>
+<path d="M114 499.0l6 6" fill="none" stroke="#4a320a" stroke-width="1.6"/>
+<circle cx="883" cy="502" r="5" fill="#a87d2c" stroke="#5e410f" stroke-width="1.2"/>
+<path d="M880 499.0l6 6" fill="none" stroke="#4a320a" stroke-width="1.6"/>
+<rect x="111" y="453" width="778" height="98" fill="none" stroke="#d2a443" stroke-width="1.3" rx="3"/>
+<text x="500" y="500" font-family="EB Garamond, Noto Serif" font-size="45" fill="#ffe39a" text-anchor="middle" font-weight="bold">{{person1}}</text>
+<text x="500" y="537" font-family="EB Garamond, Noto Serif" font-size="26" fill="#fff3cf" text-anchor="middle">for {{achievement}}</text>
+<text x="500" y="582" font-family="EB Garamond, Noto Serif" font-size="19" fill="#f5dfae" text-anchor="middle">Awarded {{date}}. Prize: one sense of accomplishment.</text>
+<text x="280" y="620" font-family="Caveat, Noto Serif" font-size="32" fill="#ffe7a8" text-anchor="middle" font-weight="bold">The Manager</text>
+<path d="M150 629H410" fill="none" stroke="#ffe7a8" stroke-width="1.5"/>
+<text x="280" y="649" font-family="EB Garamond, Noto Serif" font-size="17" fill="#ffe7a8" text-anchor="middle">Currently in a meeting</text>
+<text x="720" y="620" font-family="Caveat, Noto Serif" font-size="32" fill="#ffe7a8" text-anchor="middle" font-weight="bold">The Intern</text>
+<path d="M590 629H850" fill="none" stroke="#ffe7a8" stroke-width="1.5"/>
+<text x="720" y="649" font-family="EB Garamond, Noto Serif" font-size="17" fill="#ffe7a8" text-anchor="middle">Actually did the work</text>
+<path d="M472 612h50v12q0 26-25 26t-25-26z" fill="#f7f3e8" stroke="#2c1407" stroke-width="2"/>
+<path d="M522 617h8q9 0 9 9t-9 9h-10" fill="none" stroke="#f7f3e8" stroke-width="5"/>
+<path d="M487 608q-4-4 0-8t0-6M501 608q-4-4 0-8t0-6" fill="none" stroke="#e9d7b0" stroke-width="2"/>
+<text x="497" y="634" font-family="Archivo, Noto Serif" font-size="11" fill="#b3261e" text-anchor="middle" font-weight="bold">ZERO</text>
+<text x="497" y="645" font-family="Archivo, Noto Serif" font-size="9.5" fill="#b3261e" text-anchor="middle" font-weight="bold">TASKS</text>
+<rect x="340" y="687" width="320" height="26" fill="#fffdf2" stroke="#7f8d7b" stroke-width="1"/>
+<text x="500" y="705" font-family="Archivo, Noto Serif" font-size="14" fill="#33402f" text-anchor="middle">Parody document. For entertainment only.</text>
+</svg>

@@ -72,16 +72,18 @@ That's it. No VPS. No Python. No daemon.
 
 Templates are plain SVG files in `worker/templates/`. Each uses `{{placeholder}}` markers for the parts that change (names, avatars, dates, custom fields).
 
+**Styles:** papers use the classic designs in `worker/templates/` by default. `/paper style:Fancy` uses the more detailed versions in `worker/templates/fancy/`, which have the same file names and take longer to render.
+
 **Joke pools:** each template can have its own list of random one-liners in `worker/jokes.ts`. Every key is a `{{placeholder}}` in that template, and one line is picked per paper. `field` and `achievement` pools are only used when the user leaves those options empty.
 
 **Adding a new type:**
-1. Copy an existing `.svg` in `worker/templates/` and adjust the layout.
+1. Copy an existing `.svg` in `worker/templates/` and adjust the layout. Add a version with the same file name in `worker/templates/fancy/` too, or `style:Fancy` will fail for that type.
 2. Add its file name (without `.svg`) to `TEMPLATE_NAMES` in `worker/paper.ts`. If it needs two people, add it to `PAIR_TEMPLATES` too.
 3. Add an entry for it in `worker/jokes.ts` (use `{}` if it has no random lines).
 4. Add the choice under `/paper` in `register_commands.py`.
 5. Run `npx wrangler deploy` from `worker/`, then `python register_commands.py` from the repository root.
 
-**Parody disclaimer:** Every generated document includes a "for entertainment only" footer. These are meant to be funny, not to fool anyone. Please don't use them to impersonate real institutions.
+**Parody disclaimer:** Every paper is posted with a "for entertainment purposes only" message, and all Fancy papers also have a footer saying so. These are meant to be funny, not to fool anyone. Please don't use them to impersonate real institutions.
 
 ---
 
@@ -178,6 +180,6 @@ MIT — see `LICENSE`.
 
 ## ⚠️ Disclaimer
 
-The `/paper` command generates **parody documents for entertainment**. Every generated document includes a "for entertainment only" footer, and the content is intentionally absurd. Do not use these to impersonate real institutions, deceive anyone, or produce documents that could be mistaken for legitimate records.
+The `/paper` command generates **parody documents for entertainment**. Every paper is posted with a "for entertainment purposes only" message, and the content is intentionally absurd. Do not use these to impersonate real institutions, deceive anyone, or produce documents that could be mistaken for legitimate records.
 
 The `/play` command downloads audio from third-party platforms. Use it only with content you have the right to download and play. Respect platform terms of service and content licenses.

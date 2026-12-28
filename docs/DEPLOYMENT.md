@@ -55,10 +55,10 @@ The Discord application's Interactions Endpoint URL must point to the deployed W
 The `/paper` syntax is:
 
 ```text
-/paper type:<template> user1:<required member> user2:<optional member> field:<optional text> achievement:<optional text>
+/paper type:<template> user1:<required member> user2:<optional member> field:<optional text> achievement:<optional text> style:<Classic or Fancy>
 ```
 
-`user2` is optional for single-person templates; for `adoption` (where `user2` is the cat), `divorce`, `friendship` and `marriage` it is required by the handler. For other templates, omitting it uses the first member for both person slots. `field` and `achievement` use template-appropriate defaults when omitted. Re-register commands after changing this definition.
+`user2` is optional for single-person templates; for `adoption` (where `user2` is the cat), `divorce`, `friendship` and `marriage` it is required by the handler. For other templates, omitting it uses the first member for both person slots. `style` defaults to Classic. `field` and `achievement` use template-appropriate defaults when omitted. Re-register commands after changing this definition.
 
 ## `/paper` troubleshooting
 
