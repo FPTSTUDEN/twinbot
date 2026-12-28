@@ -158,7 +158,7 @@ Press Ctrl+C to shut down gracefully — the reporter writes `offline` to KV bef
 
 The Worker-only mode runs comfortably on the **Workers Free tier** for most Discord servers. A small bot doing ~10k commands/month stays well under the free limits.
 
-Adding a VPS costs whatever the VPS costs (typically $5/mo for a small instance). Cloudflare Queues and KV usage is negligible — a few thousand operations per month for a small bot, well under free-tier limits.
+Adding a VPS costs whatever the VPS costs (typically $5/mo for a small instance). Cloudflare Queues usage is negligible for a small bot. KV writes are not if the VPS runs all day; see **KV write limit** below.
 
 ---
 
@@ -169,6 +169,10 @@ Adding a VPS costs whatever the VPS costs (typically $5/mo for a small instance)
 **Interaction shim.** When the VPS receives a forwarded interaction, it can't hand the raw payload to `discord.py` (which expects its own `discord.Interaction` objects). `interaction_shim.py` provides a minimal replacement that supports the subset of the API the command handlers use — `user`, `guild`, `response.defer()`, `response.send_message()`, `followup.send()`. It does **not** support `wait_for(...)` or persistent view timeouts.
 
 **KV caching.** KV reads are cached at the edge for up to 60 seconds. The VPS status flag is refreshed every 60 seconds with a 90-second TTL, so worst-case staleness after a crash is ~90 seconds. After that, the Worker returns "bot is offline" instead of deferring.
+
+**KV write limit.** The Workers Free plan allows 1,000 KV writes per day across the account. Each counted `/bonk`, `/hug`, `/slap` or `/highfive` uses one, and the VPS status reporter uses about 1,440 per day if it runs nonstop at the default 60-second refresh. Once the limit is reached, action GIFs still post but their counts stop going up, and the VPS flag expires, so voice and file commands report the bot as offline until the daily reset. If the VPS runs all day, set `VPS_STATUS_REFRESH=180` and `VPS_STATUS_TTL=270` in `.env` (about 480 writes per day). The trade-off is that a crashed VPS can look online for up to about 4.5 minutes, plus KV caching.
+
+**CPU limit.** The Workers Free plan allows 10 ms of CPU time per request, and drawing a paper takes over 100 ms in local tests, with some Fancy designs at 250 ms or more. If papers fail after a deploy, check the Worker logs for CPU limit errors first and try `style:Classic`.
 
 ---
 
