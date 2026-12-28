@@ -16,7 +16,7 @@ Worker bindings:
 | --- | --- |
 | `ASSETS` | Serves files from `worker/templates/`. |
 | `INTERACTION_QUEUE` | Sends stateful interactions to the queue. |
-| `VPS_STATUS` | Stores VPS status, manual override, and `action:*` counters. |
+| `VPS_STATUS` | Stores VPS status, manual override, `action:*` counters, and `court:*` convictions. |
 
 ## Command ownership
 
@@ -28,6 +28,8 @@ Commands are registered in `register_commands.py`, but the Worker intercepts:
 - `chat`: Worker/OpenAI-compatible API handling
 - `paper`: Worker SVG-to-PNG generation
 - `bonk`, `hug`, `slap`, `highfive`: `worker/actions.ts`; random GIF links from nekos.best, counters in KV, and a return button
+- `court`: `worker/court.ts`; jury vote with buttons, then a rendered verdict
+- `rapsheet`: `worker/rapsheet.ts`; totals the KV counters into a rendered record
 
 Changing a command name or option requires updating registration and Worker parsing/routing, followed by command synchronization.
 
@@ -41,6 +43,12 @@ Changing a command name or option requires updating registration and Worker pars
 6. Noto Serif buffers are supplied to `@cf-wasm/resvg`.
 7. Discord CDN images are fetched and supplied through resvg's `resolveImage` API.
 8. The SVG is rasterized to PNG and uploaded as a multipart webhook follow-up.
+
+## `/court` and `/rapsheet`
+
+An open case is stored only in its message: the charge, sentence and ballots are written into the embed and read back from `interaction.message` on each vote. Voting therefore uses no KV, but two votes landing at the same moment can lose one. A verdict is posted once per case, guarded by an in-memory set and, for guilty verdicts, the case ID saved in `court:<guild>:<user>`.
+
+Action counts are also saved as KV metadata, so `/rapsheet` can total a server from `list()` without reading each key. Both papers are drawn by `renderTemplate` in `worker/paper.ts` from `worker/templates/verdict.svg` and `rapsheet.svg`. Free text goes through `worker/text.ts`, which cleans, escapes and wraps it.
 
 ## Resolved member shape
 

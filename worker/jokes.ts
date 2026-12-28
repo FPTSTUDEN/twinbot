@@ -4,7 +4,9 @@ import type { TemplateName } from "./paper";
 // random per paper. "field" and "achievement" are only used when the user leaves
 // those options empty. SVG text does not wrap, so keep new lines about as long
 // as the existing ones in the same list.
-const JOKES: Record<TemplateName, Record<string, readonly string[]>> = {
+type JokeSet = TemplateName | "verdict" | "rapsheet";
+
+const JOKES: Record<JokeSet, Record<string, readonly string[]>> = {
   adoption: {
     duty: [
       "Admire all knocked-over items",
@@ -193,11 +195,59 @@ const JOKES: Record<TemplateName, Record<string, readonly string[]>> = {
       "reacting with the wrong emoji",
     ],
   },
+  // These two wrap over several lines, so length matters less.
+  verdict: {
+    // Used when the accuser did not ask for a sentence.
+    sentence: [
+      "30 days without the aux cord",
+      "To reply to every message within five minutes, for a week",
+      "Community service: explaining memes to someone's uncle",
+      "To order last and pay first, until further notice",
+      "Two weeks of light theme",
+      "A sincere apology, delivered as a voice note, with background noise",
+      "To sit in the middle seat on every car journey until spring",
+      "Loss of snack privileges, effective immediately",
+      "To watch the group's worst film suggestion without a phone",
+      "Life. Everyone gets that one",
+    ],
+    acquittal: [
+      "The defendant is free to go, but not to gloat.",
+      "Insufficient evidence. Excessive vibes.",
+      "The court still thinks it was them.",
+      "The accuser owes everyone five minutes of their life back.",
+      "Technically innocent, which is the most annoying kind.",
+      "The defendant may keep the fries.",
+      "All charges dropped, along with someone's phone.",
+      "The jury was bribed with memes, and they were good memes.",
+      "Released into the care of a slightly more responsible friend.",
+      "Not guilty. This time.",
+    ],
+  },
+  rapsheet: {
+    note: [
+      "Shows no remorse. Shows screenshots instead.",
+      "Claims it was “just a joke”. It was not.",
+      "Fled the scene by going offline.",
+      "Do not lend them a charger.",
+      "Confessed, then asked for snacks.",
+      "Lawyer is also a friend. Bad idea.",
+      "Blames lag for everything.",
+      "Smiled for the photo. Twice.",
+    ],
+    clean: [
+      "Nothing on file. Deeply suspicious.",
+      "Either an angel or very good at this.",
+      "No record. We checked under the sofa.",
+      "Too quiet. Keep watching.",
+      "Has done nothing. Ever, apparently.",
+      "Clean record. Give it a week.",
+    ],
+  },
 };
 
-export function pickJokes(templateName: TemplateName): Record<string, string> {
+export function pickJokes(name: JokeSet): Record<string, string> {
   return Object.fromEntries(
-    Object.entries(JOKES[templateName]).map(([key, lines]) => [
+    Object.entries(JOKES[name]).map(([key, lines]) => [
       key,
       lines[Math.floor(Math.random() * lines.length)],
     ])

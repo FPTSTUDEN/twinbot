@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1000" viewBox="0 0 760 1000">
+<rect x="0" y="0" width="760" height="1000" fill="#43190f"/>
+<rect x="8" y="-10" width="174" height="1020" fill="#54220f"/>
+<path d="M22 0V1000M168 0V1000" fill="none" stroke="#35120a" stroke-width="3"/>
+<path d="M26 0V1000M172 0V1000" fill="none" stroke="#7a3a1f" stroke-width="1.5"/>
+<rect x="198" y="-10" width="174" height="1020" fill="#54220f"/>
+<path d="M212 0V1000M358 0V1000" fill="none" stroke="#35120a" stroke-width="3"/>
+<path d="M216 0V1000M362 0V1000" fill="none" stroke="#7a3a1f" stroke-width="1.5"/>
+<rect x="388" y="-10" width="174" height="1020" fill="#54220f"/>
+<path d="M402 0V1000M548 0V1000" fill="none" stroke="#35120a" stroke-width="3"/>
+<path d="M406 0V1000M552 0V1000" fill="none" stroke="#7a3a1f" stroke-width="1.5"/>
+<rect x="578" y="-10" width="174" height="1020" fill="#54220f"/>
+<path d="M592 0V1000M738 0V1000" fill="none" stroke="#35120a" stroke-width="3"/>
+<path d="M596 0V1000M742 0V1000" fill="none" stroke="#7a3a1f" stroke-width="1.5"/>
+<rect x="38" y="36" width="692" height="936" fill="#1f0a05" fill-opacity=".55"/>
+<rect x="30" y="26" width="700" height="940" fill="#fbf2da"/>
+<rect x="42" y="38" width="676" height="916" fill="none" stroke="#b98a2f" stroke-width="4"/>
+<rect x="50" y="46" width="660" height="900" fill="none" stroke="#2a1a12" stroke-width="1.2"/>
+<g transform="translate(50 46) scale(1 1)"><path d="M0 0H58Q52 22 34 20Q38 36 20 34Q22 52 0 58z" fill="#b98a2f"/><path d="M6 6H42Q36 16 24 14Q26 26 14 24Q16 36 6 42z" fill="#fbf2da"/><circle cx="13" cy="13" r="4.5" fill="#a3221b"/></g>
+<g transform="translate(710 46) scale(-1 1)"><path d="M0 0H58Q52 22 34 20Q38 36 20 34Q22 52 0 58z" fill="#b98a2f"/><path d="M6 6H42Q36 16 24 14Q26 26 14 24Q16 36 6 42z" fill="#fbf2da"/><circle cx="13" cy="13" r="4.5" fill="#a3221b"/></g>
+<g transform="translate(50 946) scale(1 -1)"><path d="M0 0H58Q52 22 34 20Q38 36 20 34Q22 52 0 58z" fill="#b98a2f"/><path d="M6 6H42Q36 16 24 14Q26 26 14 24Q16 36 6 42z" fill="#fbf2da"/><circle cx="13" cy="13" r="4.5" fill="#a3221b"/></g>
+<g transform="translate(710 946) scale(-1 -1)"><path d="M0 0H58Q52 22 34 20Q38 36 20 34Q22 52 0 58z" fill="#b98a2f"/><path d="M6 6H42Q36 16 24 14Q26 26 14 24Q16 36 6 42z" fill="#fbf2da"/><circle cx="13" cy="13" r="4.5" fill="#a3221b"/></g>
+<path d="M346.0 104.0L337.0 104.0M346.7 96.9L331.1 93.6M348.9 90.2L340.7 86.5M352.5 84.0L339.5 74.6M357.2 78.7L351.2 72.0M363.0 74.6L355.0 60.7M369.5 71.7L366.7 63.1M376.4 70.2L374.8 54.3M383.6 70.2L384.5 61.2M390.5 71.7L395.5 56.4M397.0 74.6L401.5 66.8M402.8 78.7L413.5 66.8M407.5 84.0L414.8 78.7M411.1 90.2L425.7 83.7M413.3 96.9L422.1 95.1M414.0 104.0L430.0 104.0" fill="none" stroke="#b98a2f" stroke-width="2.2"/>
+<path d="M380 66V112M362 114H398M334 74Q380 60 426 74" fill="none" stroke="#2a1a12" stroke-width="4" stroke-linecap="round"/>
+<circle cx="380" cy="64" r="5" fill="#b98a2f" stroke="#2a1a12" stroke-width="1.5"/>
+<path d="M334 74l-15 26h30zM426 74l-15 26h30z" fill="none" stroke="#2a1a12" stroke-width="1.4"/>
+<path d="M316 100h36q-4 13-18 13t-18-13zM408 100h36q-4 13-18 13t-18-13z" fill="#b98a2f" stroke="#2a1a12" stroke-width="1.4"/>
+<path d="M322 95q10-9 20 0l6-5v11l-6-5q-10 8-20-1z" fill="#5b86a8" stroke="#2a1a12" stroke-width="1"/>
+<circle cx="327" cy="94.5" r="1.3" fill="#2a1a12"/>
+<g transform="rotate(12 426 90)"><rect x="420" y="80" width="12" height="20" fill="#2f3440" rx="2"/><rect x="422" y="83" width="8" height="12" fill="#9fd0e8"/></g>
+<text x="380" y="162" font-family="UnifrakturCook, EB Garamond, Noto Serif" font-size="41" fill="#2a1a12" text-anchor="middle" font-weight="bold">The High Court of the Group Chat</text>
+<text x="380" y="185" font-family="Archivo, Noto Serif" font-size="14" fill="#7a5a1c" text-anchor="middle" font-weight="bold" letter-spacing="3">DIVISION OF EXTREMELY MINOR OFFENCES</text>
+<path d="M74 198H686M74 203H686" fill="none" stroke="#2a1a12" stroke-width="1.5"/>
+<text x="76" y="222" font-family="Courier Prime, Noto Serif" font-size="17" fill="#2a1a12">Case no. {{case_id}}</text>
+<text x="684" y="222" font-family="Courier Prime, Noto Serif" font-size="17" fill="#2a1a12" text-anchor="end">{{date}}</text>
+<text x="158" y="338" font-family="EB Garamond, Noto Serif" font-size="104" fill="#a3221b" text-anchor="middle" font-weight="bold">{{guilty_votes}}</text>
+<text x="158" y="366" font-family="Archivo, Noto Serif" font-size="17" fill="#a3221b" text-anchor="middle" font-weight="bold" letter-spacing="2">GUILTY</text>
+<circle cx="124" cy="392" r="11" fill="{{guilty_pip1}}" stroke="#2a1a12" stroke-width="1.5"/>
+<circle cx="158" cy="392" r="11" fill="{{guilty_pip2}}" stroke="#2a1a12" stroke-width="1.5"/>
+<circle cx="192" cy="392" r="11" fill="{{guilty_pip3}}" stroke="#2a1a12" stroke-width="1.5"/>
+<text x="602" y="338" font-family="EB Garamond, Noto Serif" font-size="104" fill="#2c6e49" text-anchor="middle" font-weight="bold">{{innocent_votes}}</text>
+<text x="602" y="366" font-family="Archivo, Noto Serif" font-size="17" fill="#2c6e49" text-anchor="middle" font-weight="bold" letter-spacing="2">NOT GUILTY</text>
+<circle cx="568" cy="392" r="11" fill="{{innocent_pip1}}" stroke="#2a1a12" stroke-width="1.5"/>
+<circle cx="602" cy="392" r="11" fill="{{innocent_pip2}}" stroke="#2a1a12" stroke-width="1.5"/>
+<circle cx="636" cy="392" r="11" fill="{{innocent_pip3}}" stroke="#2a1a12" stroke-width="1.5"/>
+<rect x="272" y="240" width="216" height="196" fill="#6b3218" stroke="#2a1a12" stroke-width="3"/>
+<rect x="282" y="250" width="196" height="180" fill="#e9d9b0"/>
+<image href="{{avatar1}}" x="286" y="246" width="188" height="188"/>
+<g display="{{guilty_art}}"><rect x="292" y="246" width="9" height="190" fill="#5d6470"/><rect x="294" y="246" width="2.5" height="190" fill="#aab2bd"/><rect x="326" y="246" width="9" height="190" fill="#5d6470"/><rect x="328" y="246" width="2.5" height="190" fill="#aab2bd"/><rect x="360" y="246" width="9" height="190" fill="#5d6470"/><rect x="362" y="246" width="2.5" height="190" fill="#aab2bd"/><rect x="394" y="246" width="9" height="190" fill="#5d6470"/><rect x="396" y="246" width="2.5" height="190" fill="#aab2bd"/><rect x="428" y="246" width="9" height="190" fill="#5d6470"/><rect x="430" y="246" width="2.5" height="190" fill="#aab2bd"/><rect x="462" y="246" width="9" height="190" fill="#5d6470"/><rect x="464" y="246" width="2.5" height="190" fill="#aab2bd"/><rect x="276" y="262" width="208" height="9" fill="#5d6470"/><rect x="276" y="264" width="208" height="2.5" fill="#aab2bd"/></g>
+<g display="{{innocent_art}}"><ellipse cx="380" cy="238" rx="56" ry="13" fill="none" stroke="#8a6414" stroke-width="10"/><ellipse cx="380" cy="238" rx="56" ry="13" fill="none" stroke="#ffd95a" stroke-width="6"/><rect x="252" y="262" width="10" height="5" fill="#d94f70" transform="rotate(30 252 262)"/><rect x="240" y="300" width="10" height="5" fill="#2c8f6a" transform="rotate(-20 240 300)"/><rect x="256" y="410" width="10" height="5" fill="#e0a52e" transform="rotate(50 256 410)"/><rect x="500" y="256" width="10" height="5" fill="#3c7fc0" transform="rotate(-35 500 256)"/><rect x="508" y="300" width="10" height="5" fill="#d94f70" transform="rotate(15 508 300)"/><rect x="496" y="412" width="10" height="5" fill="#2c8f6a" transform="rotate(-50 496 412)"/><rect x="230" y="250" width="10" height="5" fill="#e0a52e" transform="rotate(70 230 250)"/><rect x="522" y="268" width="10" height="5" fill="#e0a52e" transform="rotate(40 522 268)"/></g>
+<path d="M256 424H504L496 452H264z" fill="#7a3a1f" stroke="#2a1a12" stroke-width="2.5"/>
+<path d="M262 430H498" fill="none" stroke="#a9623a" stroke-width="2.5"/>
+<text x="380" y="446" font-family="Archivo, Noto Serif" font-size="14" fill="#f6e3b2" text-anchor="middle" font-weight="bold" letter-spacing="3">THE DEFENDANT</text>
+<text x="380" y="498" font-family="EB Garamond, Noto Serif" font-size="38" fill="#2a1a12" text-anchor="middle" font-weight="bold">{{person1}}</text>
+<text x="380" y="524" font-family="EB Garamond, Noto Serif" font-size="18" fill="#5c463a" text-anchor="middle" font-style="italic">accused by {{accuser}}, in front of everyone</text>
+<rect x="76" y="546" width="608" height="94" fill="#f1e2b8" stroke="#b98a2f" stroke-width="1.5"/>
+<rect x="302" y="535" width="156" height="23" fill="#fbf2da" stroke="#b98a2f" stroke-width="1.5" rx="11"/>
+<text x="380" y="552" font-family="Archivo, Noto Serif" font-size="14" fill="#2a1a12" text-anchor="middle" font-weight="bold" letter-spacing="2">THE CHARGE</text>
+<text font-family="Courier Prime, Noto Serif" font-size="20.5" fill="#2a1a12" text-anchor="middle" font-weight="bold">{{charge}}</text>
+<g transform="translate(38 69) scale(.9) rotate(-4 380 704)"><rect x="150" y="657" width="460" height="90" fill="none" stroke="{{color}}" stroke-width="7" rx="8"/><rect x="161" y="668" width="438" height="68" fill="none" stroke="{{color}}" stroke-width="2" rx="3"/><text x="380" y="732" font-family="Courier Prime, Noto Serif" font-size="{{verdict_size}}" fill="{{color}}" text-anchor="middle" font-weight="bold" letter-spacing="4">{{verdict}}</text><path d="M156 690l22-3M560 742l34-5M300 660l40 3M590 672l16 2" fill="none" stroke="#fbf2da" stroke-width="3"/></g>
+<rect x="76" y="764" width="608" height="96" fill="{{color}}" rx="3"/>
+<rect x="82" y="770" width="596" height="84" fill="none" stroke="#f6dfa6" stroke-width="1.3"/>
+<text x="380" y="787" font-family="Archivo, Noto Serif" font-size="13" fill="#f6dfa6" text-anchor="middle" font-weight="bold" letter-spacing="3">{{outcome_label}}</text>
+<text font-family="Courier Prime, Noto Serif" font-size="20.5" fill="#fffaf0" text-anchor="middle" font-weight="bold">{{outcome}}</text>
+<text x="212" y="891" font-family="Caveat, Noto Serif" font-size="28" fill="#24457f" text-anchor="middle" font-weight="bold">Hon. Al Leged</text>
+<path d="M128 897H296" fill="none" stroke="#24457f" stroke-width="1.4"/>
+<text x="212" y="913" font-family="EB Garamond, Noto Serif" font-size="15.5" fill="#24457f" text-anchor="middle">Judge, Mostly Awake</text>
+<text x="548" y="891" font-family="Caveat, Noto Serif" font-size="28" fill="#24457f" text-anchor="middle" font-weight="bold">Justine Time</text>
+<path d="M464 897H632" fill="none" stroke="#24457f" stroke-width="1.4"/>
+<text x="548" y="913" font-family="EB Garamond, Noto Serif" font-size="15.5" fill="#24457f" text-anchor="middle">Clerk of Screenshots</text>
+<g transform="translate(0 -7) rotate(-32 380 900)"><rect x="376" y="898" width="70" height="8" fill="#8a4a26" stroke="#2a1a12" stroke-width="1.3" rx="4"/><rect x="354" y="882" width="30" height="40" fill="#7a3a1f" stroke="#2a1a12" stroke-width="1.5" rx="3"/><rect x="351" y="888" width="36" height="5" fill="#b98a2f"/><rect x="351" y="911" width="36" height="5" fill="#b98a2f"/></g>
+<text x="380" y="935" font-family="Courier Prime, Noto Serif" font-size="13.5" fill="#5c463a" text-anchor="middle">Parody document. For entertainment only.</text>
+</svg>

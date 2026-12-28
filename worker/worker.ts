@@ -19,7 +19,7 @@
  *
  * Required bindings:
  *   INTERACTION_QUEUE    — Cloudflare Queue producer
- *   VPS_STATUS           — KV namespace holding `vps_status` and action counters
+ *   VPS_STATUS           — KV namespace holding `vps_status`, action counters and convictions
  */
 
 import {
@@ -41,7 +41,14 @@ import {
   isActionButton,
   isActionCommand,
 } from "./actions";
+import {
+  COURT_COMMAND,
+  handleCourt,
+  handleCourtButton,
+  isCourtButton,
+} from "./court";
 import { handlePaper, PAPER_COMMAND } from "./paper";
+import { handleRapSheet, RAPSHEET_COMMAND } from "./rapsheet";
 import {
   CHAT_COMMAND,
   getChatMessage,
@@ -161,6 +168,9 @@ export default {
     if (interaction.type === MESSAGE_COMPONENT && isActionButton(interaction)) {
       return handleActionButton(interaction, env, ctx);
     }
+    if (interaction.type === MESSAGE_COMPONENT && isCourtButton(interaction)) {
+      return handleCourtButton(interaction, env, ctx);
+    }
 
     if (interaction.type !== APPLICATION_COMMAND) {
       return ephemeral("Unsupported interaction type.");
@@ -214,6 +224,16 @@ export default {
     // Action commands (/bonk, /hug, ...) — handled entirely in the Worker.
     if (isActionCommand(commandName)) {
       return handleAction(interaction, env, ctx);
+    }
+
+    if (commandName === COURT_COMMAND) {
+      return handleCourt(interaction, env);
+    }
+
+    // Rap sheet — total the action counters and upload the generated paper.
+    if (commandName === RAPSHEET_COMMAND) {
+      ctx.waitUntil(handleRapSheet(interaction, env));
+      return jsonResponse({ type: DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE });
     }
 
     // Paper command — load a template and upload the generated SVG directly.

@@ -33,6 +33,15 @@ export interface DiscordInteraction {
   guild_id?: string;
   member?: DiscordResolvedMember;
   user?: DiscordResolvedUser;
+  message?: {
+    id?: string;
+    embeds?: Array<{
+      author?: { name?: string };
+      thumbnail?: { url?: string };
+      fields?: Array<{ name: string; value: string }>;
+      footer?: { text?: string };
+    }>;
+  };
   data?: {
     name?: string;
     custom_id?: string;

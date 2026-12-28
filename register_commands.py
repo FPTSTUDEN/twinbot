@@ -137,6 +137,36 @@ def setup(bot: commands.Bot) -> None:
             "This command is handled by the edge Worker.", ephemeral=True
         )
 
+    @bot.tree.command(name="court", description="Put someone on trial by group chat")
+    @discord.app_commands.guild_only()
+    @discord.app_commands.describe(
+        defendant="Who is on trial",
+        charge="What they did",
+        sentence="Optional sentence if found guilty (default: the court decides)",
+    )
+    async def court(
+        interaction: discord.Interaction,
+        defendant: discord.Member,
+        # Keep the limits in step with MAX_TEXT in worker/court.ts.
+        charge: discord.app_commands.Range[str, 1, 100],
+        sentence: discord.app_commands.Range[str, 1, 100] = None,
+    ) -> None:
+        # The Worker intercepts this command before it reaches the Gateway.
+        await interaction.response.send_message(
+            "This command is handled by the edge Worker.", ephemeral=True
+        )
+
+    @bot.tree.command(name="rapsheet", description="Look up someone's criminal record")
+    @discord.app_commands.guild_only()
+    @discord.app_commands.describe(user="Whose record to pull")
+    async def rapsheet(
+        interaction: discord.Interaction, user: discord.Member
+    ) -> None:
+        # The Worker intercepts this command before it reaches the Gateway.
+        await interaction.response.send_message(
+            "This command is handled by the edge Worker.", ephemeral=True
+        )
+
     def add_action(name: str, description: str) -> None:
         @bot.tree.command(name=name, description=description)
         @discord.app_commands.describe(user="Who is on the receiving end")

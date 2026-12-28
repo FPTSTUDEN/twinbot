@@ -32,6 +32,10 @@ Optional add-ons (voice playback, persistent file storage, YouTube downloads) ca
 
 **Action GIFs** — `/bonk`, `/hug`, `/slap` and `/highfive` someone with a random anime GIF from [nekos.best](https://nekos.best). The bot keeps count, and the target gets a button to return the favour.
 
+**Court** — `/court @defendant charge:"microwaved fish"` puts someone on trial. The chat votes with buttons, the first side to 3 votes wins, and the bot posts an official-looking verdict. Add `sentence:` to propose your own punishment, or let the court invent one.
+
+**Rap sheet** — `/rapsheet @user` prints a criminal record with their bonks, slaps, hugs and high fives, favourite victim, convictions and threat level.
+
 **Quick search** — Text or image search from DuckDuckGo, right in Discord. Ephemeral can be toggled so your channel doesn't get spammed.
 
 **Status control** — Toggle the bot between online/offline modes from Discord itself. Useful as a manual kill switch.
@@ -170,7 +174,9 @@ Adding a VPS costs whatever the VPS costs (typically $5/mo for a small instance)
 
 **KV caching.** KV reads are cached at the edge for up to 60 seconds. The VPS status flag is refreshed every 60 seconds with a 90-second TTL, so worst-case staleness after a crash is ~90 seconds. After that, the Worker returns "bot is offline" instead of deferring.
 
-**KV write limit.** The Workers Free plan allows 1,000 KV writes per day across the account. Each counted `/bonk`, `/hug`, `/slap` or `/highfive` uses one, and the VPS status reporter uses about 1,440 per day if it runs nonstop at the default 60-second refresh. Once the limit is reached, action GIFs still post but their counts stop going up, and the VPS flag expires, so voice and file commands report the bot as offline until the daily reset. If the VPS runs all day, set `VPS_STATUS_REFRESH=180` and `VPS_STATUS_TTL=270` in `.env` (about 480 writes per day). The trade-off is that a crashed VPS can look online for up to about 4.5 minutes, plus KV caching.
+**KV write limit.** The Workers Free plan allows 1,000 KV writes per day across the account. Each counted `/bonk`, `/hug`, `/slap` or `/highfive` uses one, each guilty `/court` verdict uses one, and the VPS status reporter uses about 1,440 per day if it runs nonstop at the default 60-second refresh. Once the limit is reached, action GIFs still post but their counts stop going up, and the VPS flag expires, so voice and file commands report the bot as offline until the daily reset. If the VPS runs all day, set `VPS_STATUS_REFRESH=180` and `VPS_STATUS_TTL=270` in `.env` (about 480 writes per day). The trade-off is that a crashed VPS can look online for up to about 4.5 minutes, plus KV caching.
+
+KV list requests have a separate limit of 1,000 per day. `/rapsheet` uses one for every 1,000 pairs of people with a counter in that server, up to five. KV can take up to a minute to show new counts.
 
 **CPU limit.** The Workers Free plan allows 10 ms of CPU time per request, and drawing a paper takes over 100 ms in local tests, with some Fancy designs at 250 ms or more. If papers fail after a deploy, check the Worker logs for CPU limit errors first and try `style:Classic`.
 

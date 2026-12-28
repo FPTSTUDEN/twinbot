@@ -46,6 +46,12 @@ const ACTIONS: Record<string, Action> = {
   },
 };
 
+export const ACTION_NAMES = Object.keys(ACTIONS);
+
+export interface ActionMetadata {
+  count: number;
+}
+
 interface Gif {
   url: string;
   source?: string;
@@ -59,7 +65,7 @@ export function isActionButton(interaction: DiscordInteraction): boolean {
   return (interaction.data?.custom_id ?? "").startsWith(`${BUTTON_PREFIX}:`);
 }
 
-function callerId(interaction: DiscordInteraction): string {
+export function callerId(interaction: DiscordInteraction): string {
   // Discord sends `member` in servers and `user` in DMs.
   return interaction.member?.user?.id ?? interaction.user?.id ?? "";
 }
@@ -92,6 +98,10 @@ async function fetchGif(name: string, env: Env): Promise<Gif | undefined> {
   }
 }
 
+export function actionKeyPrefix(guildId: string): string {
+  return `action:${guildId}:`;
+}
+
 // KV has no atomic increment, so simultaneous actions can lose a count.
 async function nextCount(
   interaction: DiscordInteraction,
@@ -101,11 +111,15 @@ async function nextCount(
   env: Env,
   ctx: ExecutionContext
 ): Promise<number | undefined> {
-  const key = `action:${interaction.guild_id ?? "dm"}:${name}:${from}:${to}`;
+  const key = `${actionKeyPrefix(interaction.guild_id ?? "dm")}${name}:${from}:${to}`;
   try {
     const count = (Number(await env.VPS_STATUS.get(key)) || 0) + 1;
     ctx.waitUntil(
-      env.VPS_STATUS.put(key, String(count)).catch((error) =>
+      // The count is repeated as metadata so /rapsheet can total a whole server
+      // from list() without reading every key.
+      env.VPS_STATUS.put(key, String(count), {
+        metadata: { count } satisfies ActionMetadata,
+      }).catch((error) =>
         console.warn("action count not saved", String(error))
       )
     );

@@ -60,6 +60,12 @@ The `/paper` syntax is:
 
 `user2` is optional for single-person templates; for `adoption` (where `user2` is the cat), `divorce`, `friendship` and `marriage` it is required by the handler. For other templates, omitting it uses the first member for both person slots. `style` defaults to Classic. `field` and `achievement` use template-appropriate defaults when omitted. Re-register commands after changing this definition.
 
+The `/court` syntax is below. The 100-character limits are set in both `register_commands.py` and `worker/court.ts`.
+
+```text
+/court defendant:<required member> charge:<required text> sentence:<optional text>
+```
+
 ## `/paper` troubleshooting
 
 ### The image says `User xxxx`
