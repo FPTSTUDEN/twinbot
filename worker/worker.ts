@@ -16,6 +16,7 @@
  *   OPENAI_SYSTEM_PROMPT — optional system prompt for /chat
  *   OPENAI_REASONING_EFFORT — optional reasoning effort (provider/model-specific)
  *   GIF_API_CONTACT      — optional contact (URL or email) sent to the GIF API
+ *   COMMAND_ACCESS       — optional contents of users_list.csv (who may use what)
  *
  * Required bindings:
  *   INTERACTION_QUEUE    — Cloudflare Queue producer
@@ -41,6 +42,7 @@ import {
   isActionButton,
   isActionCommand,
 } from "./actions";
+import { canUseCommand } from "./access";
 import {
   COURT_COMMAND,
   handleCourt,
@@ -64,6 +66,10 @@ const PONG = 1;
 
 function interactionLabel(interaction: DiscordInteraction): string {
   return interaction.id ?? "unknown-interaction";
+}
+
+function accessDenied(commandName: string): Response {
+  return ephemeral(`🚫 You are not authorized to use \`/${commandName}\`.`);
 }
 
 // --- Signature verification ----------------------------------------------
@@ -166,6 +172,8 @@ export default {
     }
 
     if (interaction.type === MESSAGE_COMPONENT && isActionButton(interaction)) {
+      const action = interaction.data?.custom_id?.split(":")[1] ?? "";
+      if (!canUseCommand(interaction, action, env)) return accessDenied(action);
       return handleActionButton(interaction, env, ctx);
     }
     if (interaction.type === MESSAGE_COMPONENT && isCourtButton(interaction)) {
@@ -177,6 +185,13 @@ export default {
     }
 
     const commandName = interaction.data?.name ?? "";
+    if (!canUseCommand(interaction, commandName, env)) {
+      console.warn("command denied", {
+        interactionId: interactionLabel(interaction),
+        command: commandName,
+      });
+      return accessDenied(commandName);
+    }
 
     if (commandName === CHAT_COMMAND) {
       console.log("chat command routed", {

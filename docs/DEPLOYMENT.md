@@ -29,6 +29,20 @@ Optional secrets are `OPENAI_MODEL`, `OPENAI_SYSTEM_PROMPT`, `OPENAI_REASONING_E
 
 `DISCORD_TOKEN` is the bot token. The Worker uses it server-side to look up users and fetch avatar files when interaction-resolved data is incomplete. It is not the interaction token and must not be sent in a response.
 
+### Command access
+
+The VPS reads `users_list.csv` from disk. The Worker reads the same format from an optional secret, so the user IDs stay out of git. Upload it again after every change:
+
+```powershell
+Get-Content ..\users_list.csv -Raw | npx wrangler secret put COMMAND_ACCESS
+```
+
+- `command,everyone` opens a command to everyone; `command,<id>;<id>` limits it to those users, including on "Bonk back" style buttons.
+- On the VPS, a command that is not listed is denied. On the Worker, it keeps its default: open to everyone, except `set-status`, which needs the Manage Server permission.
+- Discord also hides `set-status` from members without Manage Server. To let a listed user without that permission see it, allow them under Server Settings > Integrations.
+- Commands handled by the VPS are checked by both.
+- Secrets are limited to 5 KB, enough for roughly 200 user IDs.
+
 ## Deploy and register commands
 
 Dry-run first:

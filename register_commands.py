@@ -34,6 +34,7 @@ def setup(bot: commands.Bot) -> None:
         name="set-status",
         description="Manually set the bot's status flag (handled by the edge Worker)",
     )
+    @discord.app_commands.default_permissions(manage_guild=True)
     @discord.app_commands.describe(status="online, offline, or auto")
     @discord.app_commands.choices(
         status=[

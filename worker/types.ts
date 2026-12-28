@@ -7,6 +7,7 @@ export interface Env {
   OPENAI_SYSTEM_PROMPT?: string;
   OPENAI_REASONING_EFFORT?: string;
   GIF_API_CONTACT?: string;
+  COMMAND_ACCESS?: string;
   INTERACTION_QUEUE: Queue;
   VPS_STATUS: KVNamespace;
   ASSETS: Fetcher;
@@ -31,7 +32,7 @@ export interface DiscordInteraction {
   token?: string;
   application_id?: string;
   guild_id?: string;
-  member?: DiscordResolvedMember;
+  member?: DiscordResolvedMember & { permissions?: string };
   user?: DiscordResolvedUser;
   message?: {
     id?: string;
