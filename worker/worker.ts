@@ -15,10 +15,11 @@
  *   OPENAI_MODEL         — optional model name (defaults to gpt-4o-mini)
  *   OPENAI_SYSTEM_PROMPT — optional system prompt for /chat
  *   OPENAI_REASONING_EFFORT — optional reasoning effort (provider/model-specific)
+ *   GIF_API_CONTACT      — optional contact (URL or email) sent to the GIF API
  *
  * Required bindings:
  *   INTERACTION_QUEUE    — Cloudflare Queue producer
- *   VPS_STATUS           — KV namespace holding `vps_status`
+ *   VPS_STATUS           — KV namespace holding `vps_status` and action counters
  */
 
 import {
@@ -34,6 +35,12 @@ import {
 } from "./responses";
 import { handleSetStatus, STATUS_KEY } from "./status";
 import { handleQuickSearch } from "./quicksearch";
+import {
+  handleAction,
+  handleActionButton,
+  isActionButton,
+  isActionCommand,
+} from "./actions";
 import { handlePaper, PAPER_COMMAND } from "./paper";
 import {
   CHAT_COMMAND,
@@ -45,6 +52,7 @@ import type { DiscordInteraction, Env } from "./types";
 
 const PING = 1;
 const APPLICATION_COMMAND = 2;
+const MESSAGE_COMPONENT = 3;
 const PONG = 1;
 
 function interactionLabel(interaction: DiscordInteraction): string {
@@ -150,6 +158,10 @@ export default {
       return jsonResponse({ type: PONG });
     }
 
+    if (interaction.type === MESSAGE_COMPONENT && isActionButton(interaction)) {
+      return handleActionButton(interaction, env, ctx);
+    }
+
     if (interaction.type !== APPLICATION_COMMAND) {
       return ephemeral("Unsupported interaction type.");
     }
@@ -197,6 +209,11 @@ export default {
     // Quicksearch command — handled entirely in the Worker.
     if (commandName === QUICKSEARCH_COMMAND) {
       return handleQuickSearch(interaction);
+    }
+
+    // Action commands (/bonk, /hug, ...) — handled entirely in the Worker.
+    if (isActionCommand(commandName)) {
+      return handleAction(interaction, env, ctx);
     }
 
     // Paper command — load a template and upload the generated SVG directly.

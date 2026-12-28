@@ -30,6 +30,8 @@ Optional add-ons (voice playback, persistent file storage, YouTube downloads) ca
 
 **Parody papers** — Generate fake certificates that look official at a glance and contain obvious humor. Marriage, divorce, adoption, nobel, doctorate, friendship, employee of the month, wanted poster and more — each with its own template, colors, seals, and checkbox lists of absurd obligations.
 
+**Action GIFs** — `/bonk`, `/hug`, `/slap` and `/highfive` someone with a random anime GIF from [nekos.best](https://nekos.best). The bot keeps count, and the target gets a button to return the favour.
+
 **Quick search** — Text or image search from DuckDuckGo, right in Discord. Ephemeral can be toggled so your channel doesn't get spammed.
 
 **Status control** — Toggle the bot between online/offline modes from Discord itself. Useful as a manual kill switch.

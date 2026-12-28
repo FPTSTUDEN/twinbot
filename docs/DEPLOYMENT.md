@@ -25,7 +25,7 @@ npx wrangler secret put OPENAI_API_KEY
 npx wrangler secret put OPENAI_BASE_URL
 ```
 
-Optional secrets are `OPENAI_MODEL`, `OPENAI_SYSTEM_PROMPT`, and `OPENAI_REASONING_EFFORT`.
+Optional secrets are `OPENAI_MODEL`, `OPENAI_SYSTEM_PROMPT`, `OPENAI_REASONING_EFFORT`, and `GIF_API_CONTACT` (a URL or email that identifies you to the nekos.best GIF API, which recommends one).
 
 `DISCORD_TOKEN` is the bot token. The Worker uses it server-side to look up users and fetch avatar files when interaction-resolved data is incomplete. It is not the interaction token and must not be sent in a response.
 

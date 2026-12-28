@@ -1,0 +1,244 @@
+import {
+  CHANNEL_MESSAGE_WITH_SOURCE,
+  UPDATE_MESSAGE,
+  ephemeral,
+  jsonResponse,
+} from "./responses";
+import type { DiscordInteraction, Env } from "./types";
+
+const DISCORD_API = "https://discord.com/api/v10";
+const GIF_API = "https://nekos.best/api/v2";
+// Leaves room for KV and the reply inside Discord's three-second limit.
+const GIF_TIMEOUT_MS = 1500;
+const MISFIRE_CHANCE = 0.05;
+const BUTTON_PREFIX = "action";
+
+interface Action {
+  emoji: string;
+  noun: string;
+  past: string;
+  button: string;
+  misfire?: string;
+}
+
+// Keys are both the slash command names and the nekos.best GIF categories.
+const ACTIONS: Record<string, Action> = {
+  bonk: {
+    emoji: "🔨",
+    noun: "Bonk",
+    past: "bonked",
+    button: "Bonk back",
+    misfire: "swung, missed, and bonked themselves instead of",
+  },
+  hug: { emoji: "🤗", noun: "Hug", past: "hugged", button: "Hug back" },
+  slap: {
+    emoji: "👋",
+    noun: "Slap",
+    past: "slapped",
+    button: "Slap back",
+    misfire: "wound up too hard and slapped themselves instead of",
+  },
+  highfive: {
+    emoji: "🙌",
+    noun: "High five",
+    past: "high-fived",
+    button: "High-five back",
+  },
+};
+
+interface Gif {
+  url: string;
+  source?: string;
+}
+
+export function isActionCommand(commandName: string): boolean {
+  return Object.hasOwn(ACTIONS, commandName);
+}
+
+export function isActionButton(interaction: DiscordInteraction): boolean {
+  return (interaction.data?.custom_id ?? "").startsWith(`${BUTTON_PREFIX}:`);
+}
+
+function callerId(interaction: DiscordInteraction): string {
+  // Discord sends `member` in servers and `user` in DMs.
+  return interaction.member?.user?.id ?? interaction.user?.id ?? "";
+}
+
+// nekos.best forbids downloading or rehosting its GIFs and publishing cached
+// API responses, so ask for a random one each time and only link to it.
+async function fetchGif(name: string, env: Env): Promise<Gif | undefined> {
+  const contact = env.GIF_API_CONTACT ? ` (${env.GIF_API_CONTACT})` : "";
+  try {
+    const response = await fetch(`${GIF_API}/${name}`, {
+      headers: { "User-Agent": `discord-action-commands/1.0${contact}` },
+      signal: AbortSignal.timeout(GIF_TIMEOUT_MS),
+    });
+    if (!response.ok) throw new Error(`GIF API returned ${response.status}.`);
+    const body = (await response.json()) as {
+      results?: Array<{ url?: string; anime_name?: string }>;
+    };
+    const gif = body.results?.[0];
+    if (!gif?.url?.startsWith("https://nekos.best/")) {
+      throw new Error("GIF API returned no usable URL.");
+    }
+    return { url: gif.url, source: gif.anime_name };
+  } catch (error) {
+    // The message still works as plain text.
+    console.warn("action GIF unavailable", {
+      action: name,
+      error: error instanceof Error ? error.message : String(error),
+    });
+    return undefined;
+  }
+}
+
+// KV has no atomic increment, so simultaneous actions can lose a count.
+async function nextCount(
+  interaction: DiscordInteraction,
+  name: string,
+  from: string,
+  to: string,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<number | undefined> {
+  const key = `action:${interaction.guild_id ?? "dm"}:${name}:${from}:${to}`;
+  try {
+    const count = (Number(await env.VPS_STATUS.get(key)) || 0) + 1;
+    ctx.waitUntil(
+      env.VPS_STATUS.put(key, String(count)).catch((error) =>
+        console.warn("action count not saved", String(error))
+      )
+    );
+    return count;
+  } catch (error) {
+    console.warn("action count unavailable", String(error));
+    return undefined;
+  }
+}
+
+async function actionMessage(
+  interaction: DiscordInteraction,
+  name: string,
+  from: string,
+  to: string,
+  targetIsBot: boolean,
+  env: Env,
+  ctx: ExecutionContext
+) {
+  const action = ACTIONS[name];
+  const self = from === to;
+  const misfired =
+    !self && Boolean(action.misfire) && Math.random() < MISFIRE_CHANCE;
+
+  const [gif, count] = await Promise.all([
+    fetchGif(name, env),
+    self || misfired
+      ? undefined
+      : nextCount(interaction, name, from, to, env, ctx),
+  ]);
+
+  let content: string;
+  if (self) {
+    content = `${action.emoji} <@${from}> ${action.past} themselves. Nobody asked, but it's on file.`;
+  } else if (misfired) {
+    content = `${action.emoji} <@${from}> ${action.misfire} <@${to}>.`;
+  } else {
+    content = `${action.emoji} <@${from}> ${action.past} <@${to}>!`;
+    if (count) content += ` *${action.noun} no. ${count} on record.*`;
+  }
+
+  const credit = gif?.source ? `From ${gif.source}, via nekos.best` : "Via nekos.best";
+  return {
+    content,
+    // Only ping the target, never the person using the command.
+    allowed_mentions: { users: self ? [] : [to] },
+    embeds: gif
+      ? [{ image: { url: gif.url }, footer: { text: credit.slice(0, 2048) } }]
+      : [],
+    // Bots can't press buttons.
+    components:
+      self || targetIsBot
+        ? []
+        : [
+            {
+              type: 1,
+              components: [
+                {
+                  type: 2,
+                  style: 2,
+                  label: action.button,
+                  // The first ID is the only user allowed to press it.
+                  custom_id: `${BUTTON_PREFIX}:${name}:${to}:${from}`,
+                },
+              ],
+            },
+          ],
+  };
+}
+
+export async function handleAction(
+  interaction: DiscordInteraction,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const name = interaction.data?.name ?? "";
+  const from = callerId(interaction);
+  const to = String(
+    interaction.data?.options?.find((option) => option.name === "user")
+      ?.value ?? ""
+  );
+  if (!from || !to) return ephemeral("⚠️ Please select a Discord user.");
+
+  const targetIsBot = Boolean(interaction.data?.resolved?.users?.[to]?.bot);
+  return jsonResponse({
+    type: CHANNEL_MESSAGE_WITH_SOURCE,
+    data: await actionMessage(interaction, name, from, to, targetIsBot, env, ctx),
+  });
+}
+
+export function handleActionButton(
+  interaction: DiscordInteraction,
+  env: Env,
+  ctx: ExecutionContext
+): Response {
+  const [, name, from, to] = (interaction.data?.custom_id ?? "").split(":");
+  if (!name || !isActionCommand(name) || !from || !to) {
+    return ephemeral("⚠️ This button no longer works.");
+  }
+  if (callerId(interaction) !== from) {
+    return ephemeral("⚠️ Only the person on the receiving end can do that.");
+  }
+
+  // Remove the used button in the reply, then post the return as a new message.
+  ctx.waitUntil(sendReturn(interaction, name, from, to, env, ctx));
+  return jsonResponse({ type: UPDATE_MESSAGE, data: { components: [] } });
+}
+
+async function sendReturn(
+  interaction: DiscordInteraction,
+  name: string,
+  from: string,
+  to: string,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<void> {
+  try {
+    const message = await actionMessage(interaction, name, from, to, false, env, ctx);
+    const response = await fetch(
+      `${DISCORD_API}/webhooks/${interaction.application_id}/${interaction.token}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(message),
+      }
+    );
+    if (!response.ok) {
+      throw new Error(`Discord action follow-up returned ${response.status}.`);
+    }
+  } catch (error) {
+    console.error("action return failed", {
+      interactionId: interaction.id ?? "unknown-interaction",
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
+}

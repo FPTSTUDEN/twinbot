@@ -131,6 +131,22 @@ def setup(bot: commands.Bot) -> None:
             "This command is handled by the edge Worker.", ephemeral=True
         )
 
+    def add_action(name: str, description: str) -> None:
+        @bot.tree.command(name=name, description=description)
+        @discord.app_commands.describe(user="Who is on the receiving end")
+        async def action(
+            interaction: discord.Interaction, user: discord.Member
+        ) -> None:
+            # The Worker intercepts this command before it reaches the Gateway.
+            await interaction.response.send_message(
+                "This command is handled by the edge Worker.", ephemeral=True
+            )
+
+    add_action("bonk", "Bonk someone")
+    add_action("hug", "Hug someone")
+    add_action("slap", "Slap someone")
+    add_action("highfive", "High-five someone")
+
 
 async def _register(token: str) -> None:
     """Connect, sync the command tree once, and disconnect."""

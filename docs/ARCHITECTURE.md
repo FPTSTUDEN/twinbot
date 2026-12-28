@@ -16,7 +16,7 @@ Worker bindings:
 | --- | --- |
 | `ASSETS` | Serves files from `worker/templates/`. |
 | `INTERACTION_QUEUE` | Sends stateful interactions to the queue. |
-| `VPS_STATUS` | Stores VPS status and manual override. |
+| `VPS_STATUS` | Stores VPS status, manual override, and `action:*` counters. |
 
 ## Command ownership
 
@@ -27,6 +27,7 @@ Commands are registered in `register_commands.py`, but the Worker intercepts:
 - `quicksearch`: Worker search handling
 - `chat`: Worker/OpenAI-compatible API handling
 - `paper`: Worker SVG-to-PNG generation
+- `bonk`, `hug`, `slap`, `highfive`: `worker/actions.ts`; random GIF links from nekos.best, counters in KV, and a return button
 
 Changing a command name or option requires updating registration and Worker parsing/routing, followed by command synchronization.
 

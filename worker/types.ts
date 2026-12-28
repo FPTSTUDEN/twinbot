@@ -6,6 +6,7 @@ export interface Env {
   OPENAI_MODEL?: string;
   OPENAI_SYSTEM_PROMPT?: string;
   OPENAI_REASONING_EFFORT?: string;
+  GIF_API_CONTACT?: string;
   INTERACTION_QUEUE: Queue;
   VPS_STATUS: KVNamespace;
   ASSETS: Fetcher;
@@ -16,6 +17,7 @@ export interface DiscordResolvedUser {
   username?: string;
   global_name?: string | null;
   avatar?: string | null;
+  bot?: boolean;
 }
 
 export interface DiscordResolvedMember {
@@ -29,9 +31,13 @@ export interface DiscordInteraction {
   token?: string;
   application_id?: string;
   guild_id?: string;
+  member?: DiscordResolvedMember;
+  user?: DiscordResolvedUser;
   data?: {
     name?: string;
+    custom_id?: string;
     options?: Array<{ name: string; value?: string | number }>;
+    resolved?: { users?: Record<string, DiscordResolvedUser> };
   };
   resolved?: {
     users?: Record<string, DiscordResolvedUser>;
