@@ -34,6 +34,7 @@ def setup(bot: commands.Bot) -> None:
         name="set-status",
         description="Manually set the bot's status flag (handled by the edge Worker)",
     )
+    @discord.app_commands.default_permissions(manage_guild=True)
     @discord.app_commands.describe(status="online, offline, or auto")
     @discord.app_commands.choices(
         status=[
@@ -101,6 +102,7 @@ def setup(bot: commands.Bot) -> None:
         ),
         field="Optional field, discipline, or role",
         achievement="Optional achievement or contribution",
+        style="Paper design (default: Classic)",
     )
     @discord.app_commands.choices(
         type=[
@@ -115,7 +117,12 @@ def setup(bot: commands.Bot) -> None:
             discord.app_commands.Choice(name="Marriage", value="marriage"),
             discord.app_commands.Choice(name="Napper", value="napper"),
             discord.app_commands.Choice(name="Nobel Prize", value="nobel"),
-        ]
+            discord.app_commands.Choice(name="Wanted Poster", value="wanted"),
+        ],
+        style=[
+            discord.app_commands.Choice(name="Classic", value="classic"),
+            discord.app_commands.Choice(name="Fancy", value="fancy"),
+        ],
     )
     async def paper(
         interaction: discord.Interaction,
@@ -124,11 +131,91 @@ def setup(bot: commands.Bot) -> None:
         user2: discord.Member = None,
         field: str = None,
         achievement: str = None,
+        style: discord.app_commands.Choice[str] = None,
     ) -> None:
         # The Worker intercepts this command before it reaches the Gateway.
         await interaction.response.send_message(
             "This command is handled by the edge Worker.", ephemeral=True
         )
+
+    @bot.tree.command(name="court", description="Put someone on trial by group chat")
+    @discord.app_commands.guild_only()
+    @discord.app_commands.describe(
+        defendant="Who is on trial",
+        charge="What they did",
+        sentence="Optional sentence if found guilty (default: the court decides)",
+    )
+    async def court(
+        interaction: discord.Interaction,
+        defendant: discord.Member,
+        # Keep the limits in step with MAX_TEXT in worker/court.ts.
+        charge: discord.app_commands.Range[str, 1, 100],
+        sentence: discord.app_commands.Range[str, 1, 100] = None,
+    ) -> None:
+        # The Worker intercepts this command before it reaches the Gateway.
+        await interaction.response.send_message(
+            "This command is handled by the edge Worker.", ephemeral=True
+        )
+
+    @bot.tree.command(name="rapsheet", description="Look up someone's criminal record")
+    @discord.app_commands.guild_only()
+    @discord.app_commands.describe(user="Whose record to pull")
+    async def rapsheet(
+        interaction: discord.Interaction, user: discord.Member
+    ) -> None:
+        # The Worker intercepts this command before it reaches the Gateway.
+        await interaction.response.send_message(
+            "This command is handled by the edge Worker.", ephemeral=True
+        )
+
+    @bot.tree.command(
+        name="corrupt", description="Abuse your power over someone's rap sheet"
+    )
+    @discord.app_commands.guild_only()
+    @discord.app_commands.default_permissions(manage_guild=True)
+    @discord.app_commands.describe(
+        user="Whose record to tamper with",
+        how="What kind of corruption",
+        charge="Optional made-up charge, only used with Frame",
+    )
+    @discord.app_commands.choices(
+        how=[
+            discord.app_commands.Choice(name="Frame (fake conviction)", value="frame"),
+            discord.app_commands.Choice(name="Pardon (lose the file)", value="pardon"),
+            discord.app_commands.Choice(name="Inflate (more bonks)", value="inflate"),
+            discord.app_commands.Choice(
+                name="Launder (slaps become high fives)", value="launder"
+            ),
+            discord.app_commands.Choice(name="Undo (restore the truth)", value="undo"),
+        ]
+    )
+    async def corrupt(
+        interaction: discord.Interaction,
+        user: discord.Member,
+        how: discord.app_commands.Choice[str],
+        # Keep the limit in step with MAX_CHARGE in worker/corrupt.ts.
+        charge: discord.app_commands.Range[str, 1, 100] = None,
+    ) -> None:
+        # The Worker intercepts this command before it reaches the Gateway.
+        await interaction.response.send_message(
+            "This command is handled by the edge Worker.", ephemeral=True
+        )
+
+    def add_action(name: str, description: str) -> None:
+        @bot.tree.command(name=name, description=description)
+        @discord.app_commands.describe(user="Who is on the receiving end")
+        async def action(
+            interaction: discord.Interaction, user: discord.Member
+        ) -> None:
+            # The Worker intercepts this command before it reaches the Gateway.
+            await interaction.response.send_message(
+                "This command is handled by the edge Worker.", ephemeral=True
+            )
+
+    add_action("bonk", "Bonk someone")
+    add_action("hug", "Hug someone")
+    add_action("slap", "Slap someone")
+    add_action("highfive", "High-five someone")
 
 
 async def _register(token: str) -> None:

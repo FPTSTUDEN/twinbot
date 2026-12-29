@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720">
+<defs>
+<linearGradient id="pk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f24b82"/><stop offset="1" stop-color="#d42766"/></linearGradient>
+<clipPath id="av1"><circle cx="146" cy="278" r="58"/></clipPath>
+<clipPath id="av2"><circle cx="646" cy="408" r="58"/></clipPath>
+</defs>
+<rect x="0" y="0" width="1000" height="720" fill="#2d1657"/>
+<path d="M474.6 27l2.5 6.5M686.9 14.8l7 0.4M822.6 18.3l-3.7 6M476.3 38.4l0.8 7M998.5 669.1l-6.5 2.5M214.1 12.8l-4 5.7M347.5 16l7 0.4M124.7 701.6l-1.8 6.8M594.2 19.4l-6.9 1.2M785.4 705.1l-0.8 7M800.9 691.7l-5.7 4.1M211.2 669.2l6.9 0.9M6.2 686.9l-2.9 6.4M962.6 16.2l3.2 6.2" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" stroke-opacity=".8"/>
+<path d="M996.6 698.9l-3.9 5.8M60.8 36.8l-7 0.2M384.6 3.2l-7 0.5M43.5 9.8l5.9 3.7M548.9 8.9l-6.7 1.9M131.7 35.7l5.7 4.1M710.1 36.3l-6.7 1.9M71.7 672l6.3 3M7.7 15.7l-3.9 5.8M761.3 17l-7 0.6M285.6 696.7l-5.8 3.9M399.6 32.7l-6.1 3.5M810.3 677.5l-6.8 1.6M231.7 18.1l-6.8 1.5" fill="none" stroke="#4fd8d2" stroke-width="5" stroke-linecap="round" stroke-opacity=".8"/>
+<path d="M601.5 23.2l-7 0.5M423.8 18.9l-0.9 6.9M695.9 681.3l-2.2 6.6M6.7 705l5.9 3.7M353.7 28l1.1 6.9M534.9 32l-4.3 5.5M90.5 701.4l2.9 6.4M296.1 675l6.1 3.4M553.9 27.9l3.7 5.9M789.4 675.1l-3 6.3M109.7 710.6l-7 0.4M981.5 31.4l-2.3 6.6M28.2 34.1l0.2 7M31 28.1l-2 6.7" fill="none" stroke="#ff7fb0" stroke-width="5" stroke-linecap="round" stroke-opacity=".8"/>
+<path d="M367.7 14.9l6.8 1.6M882 23.2l-1.2 6.9M113.8 10.9l7 0.6M725.9 685.7l4.4 5.4M794.9 21.1l-7 0.4M417.7 24.4l-1.7 6.8M188.9 706.1l-2.6 6.5M29.7 20.5l6.9 1.2M464.6 25l0.9 6.9M499.9 15.7l0.5 7M842.7 705.6l1.7 6.8M915 709.2l-6.1 3.5M102.3 693.7l6.7 2.1M855.5 713.9l-1.1 6.9" fill="none" stroke="#fff7e6" stroke-width="5" stroke-linecap="round" stroke-opacity=".8"/>
+<rect x="39" y="63" width="940" height="604" fill="#160a2b"/>
+<rect x="30" y="52" width="940" height="604" fill="#fff7e6"/>
+<rect x="30" y="52" width="724" height="604" fill="url(#pk)"/>
+<path d="M392 355L754 355L754 402.7zM392 355L754 452L754 504.9zM392 355L754 564L754 632.8zM392 355L693 656L623 656zM392 355L565.8 656L516.7 656zM392 355L472.7 656L431.6 656zM392 355L392 656L352.4 656zM392 355L311.3 656L267.3 656zM392 355L218.2 656L161 656zM392 355L91 656L30 656L30 632.8zM392 355L30 564L30 504.9zM392 355L30 452L30 402.7zM392 355L30 355L30 307.3zM392 355L30 258L30 205.1zM392 355L30 146L30 77.2zM392 355L89 52L159.5 52zM392 355L217.1 52L266.5 52zM392 355L310.8 52L352.1 52zM392 355L392 52L431.9 52zM392 355L473.2 52L517.5 52zM392 355L566.9 52L624.5 52zM392 355L695 52L754 52L754 77.2zM392 355L754 146L754 205.1zM392 355L754 258L754 307.3z" fill="#ff6d9d" fill-opacity=".36"/>
+<path d="M38 60h0M746 648h0M38 71h0M746 637h0M38 82h0M746 626h0M38 93h0M746 615h0M38 104h0M746 604h0M38 115h0M746 593h0M38 126h0M746 582h0M38 137h0M746 571h0M38 148h0M746 560h0M38 159h0M746 549h0M38 170h0M746 538h0M38 181h0M746 527h0M38 192h0M746 516h0M38 203h0M746 505h0M51 60h0M733 648h0M51 71h0M733 637h0M51 82h0M733 626h0M51 93h0M733 615h0M51 104h0M733 604h0M51 115h0M733 593h0M51 126h0M733 582h0M51 137h0M733 571h0M51 148h0M733 560h0M51 159h0M733 549h0M51 170h0M733 538h0M51 181h0M733 527h0M51 192h0M733 516h0M64 60h0M720 648h0M64 71h0M720 637h0M64 82h0M720 626h0M64 93h0M720 615h0M64 104h0M720 604h0M64 115h0M720 593h0M64 126h0M720 582h0M64 137h0M720 571h0M64 148h0M720 560h0M64 159h0M720 549h0M64 170h0M720 538h0M64 181h0M720 527h0M77 60h0M707 648h0M77 71h0M707 637h0M77 82h0M707 626h0M77 93h0M707 615h0M77 104h0M707 604h0M77 115h0M707 593h0M77 126h0M707 582h0M77 137h0M707 571h0M77 148h0M707 560h0M77 159h0M707 549h0M77 170h0M707 538h0M90 60h0M694 648h0M90 71h0M694 637h0M90 82h0M694 626h0M90 93h0M694 615h0M90 104h0M694 604h0M90 115h0M694 593h0M90 126h0M694 582h0M90 137h0M694 571h0M90 148h0M694 560h0M90 159h0M694 549h0M103 60h0M681 648h0M103 71h0M681 637h0M103 82h0M681 626h0M103 93h0M681 615h0M103 104h0M681 604h0M103 115h0M681 593h0M103 126h0M681 582h0M103 137h0M681 571h0M103 148h0M681 560h0M116 60h0M668 648h0M116 71h0M668 637h0M116 82h0M668 626h0M116 93h0M668 615h0M116 104h0M668 604h0M116 115h0M668 593h0M116 126h0M668 582h0M116 137h0M668 571h0M129 60h0M655 648h0M129 71h0M655 637h0M129 82h0M655 626h0M129 93h0M655 615h0M129 104h0M655 604h0M129 115h0M655 593h0M129 126h0M655 582h0M142 60h0M642 648h0M142 71h0M642 637h0M142 82h0M642 626h0M142 93h0M642 615h0M142 104h0M642 604h0M142 115h0M642 593h0M155 60h0M629 648h0M155 71h0M629 637h0M155 82h0M629 626h0M155 93h0M629 615h0M155 104h0M629 604h0M168 60h0M616 648h0M168 71h0M616 637h0M168 82h0M616 626h0M168 93h0M616 615h0M181 60h0M603 648h0M181 71h0M603 637h0M181 82h0M603 626h0M194 60h0M590 648h0M194 71h0M590 637h0M207 60h0M577 648h0" fill="none" stroke="#b3164f" stroke-width="5" stroke-linecap="round" stroke-opacity=".55"/>
+<path d="M30 62.6a11 11 0 0 1 0 22zM970 62.6a11 11 0 0 0 0 22zM30 105.7a11 11 0 0 1 0 22zM970 105.7a11 11 0 0 0 0 22zM30 148.9a11 11 0 0 1 0 22zM970 148.9a11 11 0 0 0 0 22zM30 192a11 11 0 0 1 0 22zM970 192a11 11 0 0 0 0 22zM30 235.1a11 11 0 0 1 0 22zM970 235.1a11 11 0 0 0 0 22zM30 278.3a11 11 0 0 1 0 22zM970 278.3a11 11 0 0 0 0 22zM30 321.4a11 11 0 0 1 0 22zM970 321.4a11 11 0 0 0 0 22zM30 364.6a11 11 0 0 1 0 22zM970 364.6a11 11 0 0 0 0 22zM30 407.7a11 11 0 0 1 0 22zM970 407.7a11 11 0 0 0 0 22zM30 450.9a11 11 0 0 1 0 22zM970 450.9a11 11 0 0 0 0 22zM30 494a11 11 0 0 1 0 22zM970 494a11 11 0 0 0 0 22zM30 537.1a11 11 0 0 1 0 22zM970 537.1a11 11 0 0 0 0 22zM30 580.3a11 11 0 0 1 0 22zM970 580.3a11 11 0 0 0 0 22zM30 623.4a11 11 0 0 1 0 22zM970 623.4a11 11 0 0 0 0 22zM734 52a20 20 0 0 0 40 0zM734 656a20 20 0 0 1 40 0z" fill="#2d1657"/>
+<rect x="64" y="72" width="662" height="564" fill="none" stroke="#ffd23f" stroke-width="3" rx="16"/>
+<rect x="71" y="79" width="648" height="550" fill="none" stroke="#ffd23f" stroke-width="1.2" rx="12"/>
+<path d="M224 88H568L552 109L568 130H224L240 109z" fill="#ffd23f"/>
+<text x="396" y="118" font-family="Archivo, Noto Serif" font-size="25" fill="#2b1650" text-anchor="middle" font-weight="bold" letter-spacing="5">ADMIT TWO</text>
+<path d="M266 99L268.4 105.8L275.5 105.9L269.8 110.2L271.9 117.1L266 113L260.1 117.1L262.2 110.2L256.5 105.9L263.6 105.8zM526 99L528.4 105.8L535.5 105.9L529.8 110.2L531.9 117.1L526 113L520.1 117.1L522.2 110.2L516.5 105.9L523.6 105.8z" fill="#e63973"/>
+<text x="400" y="189" font-family="Archivo, Noto Serif" font-size="47" fill="#8d0f40" text-anchor="middle" font-weight="bold">Best Friends Forever Pass</text>
+<text x="396" y="185" font-family="Archivo, Noto Serif" font-size="47" fill="#fff" text-anchor="middle" font-weight="bold">Best Friends Forever Pass</text>
+<rect x="155" y="249" width="562" height="68" fill="#8d0f40" rx="34"/>
+<rect x="150" y="244" width="562" height="68" fill="#fff7e6" stroke="#2b1650" stroke-width="3" rx="34"/>
+<circle cx="150" cy="283" r="64" fill="#8d0f40"/>
+<circle cx="146" cy="278" r="58" fill="#ddd"/>
+<image href="{{avatar1}}" x="88" y="220" width="116" height="116" clip-path="url(#av1)"/>
+<circle cx="146" cy="278" r="60" fill="none" stroke="#ffd23f" stroke-width="6"/>
+<circle cx="146" cy="278" r="64" fill="none" stroke="#2b1650" stroke-width="2.5"/>
+<rect x="85" y="379" width="562" height="68" fill="#8d0f40" rx="34"/>
+<rect x="80" y="374" width="562" height="68" fill="#fff7e6" stroke="#2b1650" stroke-width="3" rx="34"/>
+<circle cx="650" cy="413" r="64" fill="#8d0f40"/>
+<circle cx="646" cy="408" r="58" fill="#ddd"/>
+<image href="{{avatar2}}" x="588" y="350" width="116" height="116" clip-path="url(#av2)"/>
+<circle cx="646" cy="408" r="60" fill="none" stroke="#ffd23f" stroke-width="6"/>
+<circle cx="646" cy="408" r="64" fill="none" stroke="#2b1650" stroke-width="2.5"/>
+<text x="456" y="288" font-family="Archivo, Noto Serif" font-size="25.5" fill="#2b1650" text-anchor="middle" font-weight="bold">{{person1}}</text>
+<text x="336" y="418" font-family="Archivo, Noto Serif" font-size="25.5" fill="#2b1650" text-anchor="middle" font-weight="bold">{{person2}}</text>
+<path d="M396 307L403.2 317L414.5 312L415.8 324.2L428 325.5L423 336.8L433 344L423 351.2L428 362.5L415.8 363.8L414.5 376L403.2 371L396 381L388.8 371L377.5 376L376.2 363.8L364 362.5L369 351.2L359 344L369 336.8L364 325.5L376.2 324.2L377.5 312L388.8 317z" fill="#ffd23f" stroke="#2b1650" stroke-width="2.5"/>
+<path d="M396 326V362M378 344H414" fill="none" stroke="#2b1650" stroke-width="8"/>
+<text x="396" y="503" font-family="Archivo, Noto Serif" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="4">GOOD FOR</text>
+<text x="398.5" y="542.5" font-family="Archivo, Noto Serif" font-size="37" fill="#8d0f40" text-anchor="middle" font-weight="bold">{{perk}}</text>
+<text x="396" y="540" font-family="Archivo, Noto Serif" font-size="37" fill="#ffd23f" text-anchor="middle" font-weight="bold">{{perk}}</text>
+<text x="396" y="573" font-family="EB Garamond, Noto Serif" font-size="21" fill="#fff" text-anchor="middle">plus borrowed chargers and saying “five minutes away” from bed.</text>
+<text x="396" y="608" font-family="EB Garamond, Noto Serif" font-size="19" fill="#ffe3ee" text-anchor="middle" font-style="italic">Issued {{date}}. No expiry, no escape.</text>
+<path d="M754 84V626" fill="none" stroke="#2b1650" stroke-width="4" stroke-dasharray="2 13" stroke-linecap="round"/>
+<text x="860" y="106" font-family="Archivo, Noto Serif" font-size="21" fill="#2b1650" text-anchor="middle" font-weight="bold">KEEP THIS</text>
+<text x="860" y="131" font-family="Archivo, Noto Serif" font-size="21" fill="#2b1650" text-anchor="middle" font-weight="bold">STUB</text>
+<path d="M856 268C776 222 784 154 826 158C842 160 850 172 855 182L846 200L862 216L848 236L860 250z" fill="#e63973" stroke="#2b1650" stroke-width="3"/>
+<path d="M868 268C948 222 938 154 896 158C880 160 872 172 867 182L858 200L874 216L860 236L872 250z" fill="#ffd23f" stroke="#2b1650" stroke-width="3"/>
+<text x="822" y="204" font-family="Archivo, Noto Serif" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">BE</text>
+<text x="828" y="223" font-family="Archivo, Noto Serif" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">FRI</text>
+<text x="899" y="204" font-family="Archivo, Noto Serif" font-size="17" fill="#2b1650" text-anchor="middle" font-weight="bold">ST</text>
+<text x="897" y="223" font-family="Archivo, Noto Serif" font-size="14" fill="#2b1650" text-anchor="middle" font-weight="bold">ENDS</text>
+<path d="M822 158q-10-12-24-8M900 158q10-12 24-8" fill="none" stroke="#2b1650" stroke-width="2.5"/>
+<path d="M796 292h128v3h-128zM796 298h128v6h-128zM796 306h128v3h-128zM796 313h128v2h-128zM796 317h128v3h-128zM796 322h128v3h-128zM796 328h128v2h-128zM796 333h128v6h-128zM796 342h128v6h-128zM796 351h128v3h-128zM796 357h128v2h-128zM796 362h128v3h-128zM796 367h128v4h-128zM796 375h128v6h-128zM796 384h128v6h-128zM796 394h128v2h-128zM796 400h128v4h-128zM796 406h128v2h-128zM796 411h128v6h-128zM796 419h128v2h-128zM796 424h128v3h-128zM796 431h128v2h-128zM796 436h128v3h-128zM796 443h128v3h-128zM796 450h128v2h-128zM796 456h128v2h-128zM796 461h128v3h-128zM796 466h128v6h-128zM796 476h128v6h-128zM796 485h128v4h-128zM796 492h128v3h-128zM796 497h128v2h-128zM796 503h128v4h-128zM796 511h128v4h-128zM796 519h128v6h-128z" fill="#2b1650"/>
+<text x="860" y="552" font-family="Courier Prime, Noto Serif" font-size="17" fill="#2b1650" text-anchor="middle">No.</text>
+<text x="860" y="574" font-family="Courier Prime, Noto Serif" font-size="18" fill="#2b1650" text-anchor="middle" font-weight="bold">{{case_id}}</text>
+<path d="M820 594L822.4 600.8L829.5 600.9L823.8 605.2L825.9 612.1L820 608L814.1 612.1L816.2 605.2L810.5 600.9L817.6 600.8zM860 594L862.4 600.8L869.5 600.9L863.8 605.2L865.9 612.1L860 608L854.1 612.1L856.2 605.2L850.5 600.9L857.6 600.8zM900 594L902.4 600.8L909.5 600.9L903.8 605.2L905.9 612.1L900 608L894.1 612.1L896.2 605.2L890.5 600.9L897.6 600.8z" fill="#e63973"/>
+<rect x="330" y="677" width="340" height="28" fill="#2b1650" rx="14"/>
+<text x="500" y="696.5" font-family="Archivo, Noto Serif" font-size="15" fill="#fff" text-anchor="middle">Parody document. For entertainment only.</text>
+</svg>

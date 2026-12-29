@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1000" viewBox="0 0 760 1000">
+<defs>
+
+</defs>
+<rect x="0" y="0" width="760" height="1000" fill="#2f5586"/>
+<path d="M722 26H746V990H22V966H722z" fill="#213d63"/>
+<path d="M14 16H738V952L706 982H14z" fill="#faf9f3"/>
+<path d="M738 952L706 982L710 950z" fill="#cfd3d6"/>
+<path d="M74 16V982M79 16V982" fill="none" stroke="#d0584f" stroke-width="1.4"/>
+<path d="M722 16V952" fill="none" stroke="#d0584f" stroke-width="1.2"/>
+<g font-family="Courier Prime, Noto Serif" font-size="14" fill="#8a8d98" text-anchor="end"><text x="62" y="52">1</text><text x="62" y="85">2</text><text x="62" y="118">3</text><text x="62" y="151">4</text><text x="62" y="184">5</text><text x="62" y="217">6</text><text x="62" y="250">7</text><text x="62" y="283">8</text><text x="62" y="316">9</text><text x="62" y="349">10</text><text x="62" y="382">11</text><text x="62" y="415">12</text><text x="62" y="448">13</text><text x="62" y="481">14</text><text x="62" y="514">15</text><text x="62" y="547">16</text><text x="62" y="580">17</text><text x="62" y="613">18</text><text x="62" y="646">19</text><text x="62" y="679">20</text><text x="62" y="712">21</text><text x="62" y="745">22</text><text x="62" y="778">23</text><text x="62" y="811">24</text><text x="62" y="844">25</text><text x="62" y="877">26</text><text x="62" y="910">27</text><text x="62" y="943">28</text></g>
+<path d="M92 34l26-8" fill="none" stroke="#7d828c" stroke-width="4" stroke-linecap="round"/>
+<path d="M93 33l24-7.5" fill="none" stroke="#d8dbe0" stroke-width="1.5"/>
+<circle cx="400" cy="38" r="5" fill="#1b1c22"/>
+<path d="M400 40V92M380 95H420M348 58L452 46" fill="none" stroke="#1b1c22" stroke-width="4"/>
+<path d="M348 58l-15 24h30zM452 46l-15 24h30z" fill="none" stroke="#1b1c22" stroke-width="1.5"/>
+<path d="M330 82h36q-4 12-18 12t-18-12zM434 70h36q-4 12-18 12t-18-12z" fill="#1b1c22"/>
+<path d="M452 69c-13-9-8-17-2-14l2 3 2-3c6-3 11 5-2 14z" fill="#b3261e"/>
+<rect x="337" y="70" width="22" height="11" fill="#c9a24a" stroke="#1b1c22" stroke-width="1.2"/>
+<text x="400" y="120" font-family="EB Garamond, Noto Serif" font-size="18" fill="#1b1c22" text-anchor="middle" font-weight="bold" letter-spacing="1.5">IN THE FAMILY COURT OF PETTY GRIEVANCES</text>
+<text x="400" y="168" font-family="EB Garamond, Noto Serif" font-size="52" fill="#1b1c22" text-anchor="middle" font-weight="bold">Final Decree of Divorce</text>
+<path d="M96 184H704" fill="none" stroke="#1b1c22" stroke-width="3.5"/>
+<path d="M96 213H704" fill="none" stroke="#1b1c22" stroke-width="1.5"/>
+<text x="98" y="204" font-family="Courier Prime, Noto Serif" font-size="17" fill="#1b1c22">Case no. {{case_id}}</text>
+<text x="702" y="204" font-family="Courier Prime, Noto Serif" font-size="17" fill="#1b1c22" text-anchor="end">Filed: far too late</text>
+<g transform="translate(182 231) rotate(-5 100 98)">
+<rect x="4" y="5" width="190" height="196" fill="#d3d1ca"/>
+<rect x="0" y="0" width="212" height="196" fill="#fff" stroke="#c9c9c4" stroke-width="1"/>
+<image href="{{avatar1}}" x="12" y="4" width="188" height="188"/>
+<path d="M12 1H200V12H12zM12 184H200V195H12z" fill="#fff"/>
+<path d="M213 0L202.7 0L195.2 14L180 28L204.6 42L180 56L182.6 70L186.8 84L205 98L199.7 112L182.5 126L185.5 140L182.9 154L203.9 168L183.9 182L186.6 196L213 196z" fill="#fff"/>
+<path d="M216 -3L210.7 0L203.8 14L190 28L212.4 42L190 56L192.4 70L196.2 84L212.7 98L207.9 112L192.3 126L195 140L192.6 154L211.7 168L193.5 182L196 196L216 202z" fill="#faf9f3"/>
+<path d="M210.7 0L203.8 14L190 28L212.4 42L190 56L192.4 70L196.2 84L212.7 98L207.9 112L192.3 126L195 140L192.6 154L211.7 168L193.5 182L196 196" fill="none" stroke="#b5b4ad" stroke-width="1.2"/>
+</g>
+<g transform="translate(420 231) rotate(5 100 98)">
+<rect x="6" y="5" width="198" height="196" fill="#d3d1ca"/>
+<rect x="-12" y="0" width="212" height="196" fill="#fff" stroke="#c9c9c4" stroke-width="1"/>
+<image href="{{avatar2}}" x="0" y="4" width="188" height="188"/>
+<path d="M0 1H188V12H0zM0 184H188V195H0z" fill="#fff"/>
+<path d="M-13 0L20.7 0L13.2 14L-2 28L22.6 42L-2 56L0.6 70L4.8 84L23 98L17.7 112L0.5 126L3.5 140L0.9 154L21.9 168L1.9 182L4.6 196L-13 196z" fill="#fff"/>
+<path d="M-16 -3L10.7 0L3.8 14L-10 28L12.4 42L-10 56L-7.6 70L-3.8 84L12.7 98L7.9 112L-7.7 126L-5 140L-7.4 154L11.7 168L-6.5 182L-4 196L-16 204z" fill="#faf9f3"/>
+<path d="M10.7 0L3.8 14L-10 28L12.4 42L-10 56L-7.6 70L-3.8 84L12.7 98L7.9 112L-7.7 126L-5 140L-7.4 154L11.7 168L-6.5 182L-4 196" fill="none" stroke="#b5b4ad" stroke-width="1.2"/>
+</g>
+<g transform="translate(6 10) rotate(8 640 236)"><rect x="592" y="216" width="100" height="44" rx="4" fill="#ffd84a" stroke="#a8810f"/>
+<text x="642" y="234" font-family="Courier Prime, Noto Serif" font-size="14" fill="#1b1c22" text-anchor="middle" font-weight="bold">EXHIBIT</text>
+<text x="642" y="254" font-family="Courier Prime, Noto Serif" font-size="20" fill="#1b1c22" text-anchor="middle" font-weight="bold">A</text>
+</g>
+<text x="98" y="476" font-family="Courier Prime, Noto Serif" font-size="29" fill="#1b1c22" font-weight="bold">{{person1}}</text>
+<text x="98" y="496" font-family="Courier Prime, Noto Serif" font-size="16" fill="#555a66">Petitioner, tired</text>
+<text x="98" y="524" font-family="EB Garamond, Noto Serif" font-size="24" fill="#b3261e" font-weight="bold" font-style="italic">v.</text>
+<text x="98" y="552" font-family="Courier Prime, Noto Serif" font-size="29" fill="#1b1c22" font-weight="bold">{{person2}}</text>
+<text x="98" y="572" font-family="Courier Prime, Noto Serif" font-size="16" fill="#555a66">Respondent, also tired</text>
+<path d="M690 452q9 14 0 28m0 4q9 14 0 28m0 4q9 14 0 28m0 4q9 14 0 28" fill="none" stroke="#1b1c22" stroke-width="2"/>
+<path d="M96 586H704" fill="none" stroke="#1b1c22" stroke-width="1.5"/>
+<text x="98" y="614" font-family="Courier Prime, Noto Serif" font-size="18" fill="#1b1c22">The Court finds they are no longer required to:</text>
+<rect x="100" y="628" width="16" height="16" fill="#fff" stroke="#1b1c22" stroke-width="1.5"/>
+<path d="M101 633l6 9q5-14 17-21" fill="none" stroke="#24457f" stroke-width="3"/>
+<text x="130" y="642" font-family="Courier Prime, Noto Serif" font-size="18" fill="#1b1c22">Reply “u too”</text>
+<rect x="100" y="657" width="16" height="16" fill="#fff" stroke="#1b1c22" stroke-width="1.5"/>
+<path d="M101 662l6 9q5-14 17-21" fill="none" stroke="#24457f" stroke-width="3"/>
+<text x="130" y="671" font-family="Courier Prime, Noto Serif" font-size="18" fill="#1b1c22">Share fries</text>
+<rect x="100" y="686" width="16" height="16" fill="#fff" stroke="#1b1c22" stroke-width="1.5"/>
+<path d="M101 691l6 9q5-14 17-21" fill="none" stroke="#24457f" stroke-width="3"/>
+<text x="130" y="700" font-family="Courier Prime, Noto Serif" font-size="18" fill="#1b1c22">Pretend to like each other’s playlists</text>
+<rect x="100" y="715" width="16" height="16" fill="#fff" stroke="#1b1c22" stroke-width="1.5"/>
+<path d="M101 720l6 9q5-14 17-21" fill="none" stroke="#24457f" stroke-width="3"/>
+<text x="130" y="729" font-family="Courier Prime, Noto Serif" font-size="18" fill="#1b1c22">Ask “what do you want to eat?”</text>
+<path d="M94 754L704 750L706 798L96 803z" fill="#ffe873"/>
+<text x="102" y="770" font-family="Courier Prime, Noto Serif" font-size="14" fill="#b3261e" font-weight="bold">GROUNDS FOR DIVORCE</text>
+<text x="102" y="792" font-family="Courier Prime, Noto Serif" font-size="21.5" fill="#1b1c22" font-weight="bold">{{reason}}</text>
+<text x="98" y="832" font-family="Courier Prime, Noto Serif" font-size="18" fill="#1b1c22">Effective: {{date}}</text>
+<text x="98" y="864" font-family="Courier Prime, Noto Serif" font-size="30" fill="#1b1c22" font-weight="bold">SO ORDERED.</text>
+<g transform="translate(0 6) rotate(-7 575 838)">
+<rect x="460" y="810" width="230" height="56" fill="none" stroke="#b3261e" stroke-width="5" rx="5"/>
+<rect x="467" y="817" width="216" height="42" fill="none" stroke="#b3261e" stroke-width="1.5" rx="2"/>
+<text x="575" y="849" font-family="Courier Prime, Noto Serif" font-size="37" fill="#b3261e" text-anchor="middle" font-weight="bold">APPROVED</text>
+<path d="M462 838l12-1M676 832l14-2M590 813l30 2" fill="none" stroke="#f8f6ee" stroke-width="2.5"/>
+</g>
+<text x="222" y="912" font-family="Caveat, Noto Serif" font-size="32" fill="#24457f" text-anchor="middle" font-weight="bold">Hon. I. M. Done</text>
+<path d="M102 921H342" fill="none" stroke="#24457f" stroke-width="1.5"/>
+<text x="222" y="941" font-family="EB Garamond, Noto Serif" font-size="17" fill="#24457f" text-anchor="middle">Judge of Last Straws</text>
+<text x="560" y="912" font-family="Caveat, Noto Serif" font-size="32" fill="#24457f" text-anchor="middle" font-weight="bold">P. Aperwork</text>
+<path d="M440 921H680" fill="none" stroke="#24457f" stroke-width="1.5"/>
+<text x="560" y="941" font-family="EB Garamond, Noto Serif" font-size="17" fill="#24457f" text-anchor="middle">Clerk of the Court</text>
+<text x="395" y="970" font-family="Courier Prime, Noto Serif" font-size="14.5" fill="#444852" text-anchor="middle">Parody document. For entertainment only.</text>
+</svg>

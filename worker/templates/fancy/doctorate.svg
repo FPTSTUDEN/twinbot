@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720">
+<defs>
+<linearGradient id="mh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a444a"/><stop offset="0.6" stop-color="#12727b"/><stop offset="1" stop-color="#1b8d8c"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="1000" height="720" fill="#fdfdfa"/>
+<rect x="0" y="0" width="1000" height="104" fill="url(#mh)"/>
+<path d="M480 96L490 96L500 96L510 95.9L520 95.9L530 95.8L540 95.5L550 95.1L560 94.4L570 93.3L580 91.6L590 89.3L600 86.4L610 83L620 79.3L630 75.8L640 72.7L650 70.7L660 70L670 70.7L680 72.7L690 75.8L700 79.3L710 83L720 86.4L730 89.3L740 91.6L750 93.2L760 94.2L770 94.6L780 94.4L790 93.3L800 91.3L810 88.4L820 85.4L830 82.9L840 82L850 82.9L860 85.4L870 88.5L880 91.4L890 93.5L900 94.8L910 95.5L920 95.8L930 95.9L940 96L950 96L960 96L970 96L980 96L990 96L1000 96M480 91L490 91L500 91L510 91L520 91L530 91L540 90.9L550 90.8L560 90.5L570 90.1L580 89.4L590 88.2L600 86.5L610 84.1L620 81L630 77.3L640 73.2L650 69.2L660 65.6L670 63.1L680 62L690 62.5L700 64.5L710 67.7L720 71.6L730 75.7L740 79.6L750 82.8L760 85.2L770 86.4L780 86.3L790 84.9L800 82.2L810 78.9L820 76.1L830 74.9L840 75.8L850 78.5L860 82.1L870 85.4L880 88L890 89.6L900 90.4L910 90.8L920 90.9L930 91L940 91L950 91L960 91L970 91L980 91L990 91L1000 91M480 86L490 86L500 86L510 86L520 86L530 86L540 86L550 86L560 85.9L570 85.8L580 85.6L590 85.1L600 84.4L610 83.3L620 81.5L630 79L640 75.7L650 71.8L660 67.3L670 62.8L680 58.7L690 55.7L700 54.1L710 54.3L720 56.2L730 59.4L740 63.5L750 67.7L760 71.4L770 73.7L780 74.3L790 73L800 70.7L810 68.3L820 67.3L830 68.4L840 71.4L850 75.5L860 79.3L870 82.3L880 84.2L890 85.3L900 85.7L910 85.9L920 86L930 86L940 86L950 86L960 86L970 86L980 86L990 86L1000 86M480 81L490 81L500 81L510 81L520 81L530 81L540 81L550 81L560 81L570 81L580 80.9L590 80.8L600 80.6L610 80.2L620 79.5L630 78.3L640 76.5L650 74L660 70.6L670 66.4L680 61.6L690 56.6L700 52L710 48.4L720 46.3L730 46L740 47.4L750 49.9L760 52.8L770 55L780 56L790 55.9L800 55.6L810 56.2L820 58.7L830 62.9L840 68L850 72.8L860 76.4L870 78.8L880 80.1L890 80.7L900 80.9L910 81L920 81L930 81L940 81L950 81L960 81L970 81L980 81L990 81L1000 81M480 76L490 76L500 76L510 76L520 76L530 76L540 76L550 76L560 76L570 76L580 76L590 76L600 75.9L610 75.8L620 75.6L630 75.2L640 74.5L650 73.4L660 71.6L670 69L680 65.5L690 61.1L700 56L710 50.5L720 45.3L730 40.8L740 37.4L750 35.1L760 33.7L770 32.9L780 32.6L790 33.5L800 36.3L810 41.5L820 48.6L830 56.4L840 63.4L850 68.8L860 72.3L870 74.3L880 75.3L890 75.7L900 75.9L910 76L920 76L930 76L940 76L950 76L960 76L970 76L980 76L990 76L1000 76M480 71L490 71L500 71L510 71L520 71L530 71L540 71L550 71L560 71L570 71L580 71L590 71L600 71L610 71L620 70.9L630 70.8L640 70.6L650 70.2L660 69.6L670 68.5L680 66.7L690 64.1L700 60.4L710 55.8L720 50L730 43.4L740 36.1L750 28.4L760 20.8L770 14.4L780 10.6L790 10.7L800 15.5L810 24.2L820 35L830 45.6L840 54.6L850 61.1L860 65.4L870 68L880 69.4L890 70.2L900 70.6L910 70.8L920 70.9L930 71L940 71L950 71L960 71L970 71L980 71L990 71L1000 71M480 66L490 66L500 66L510 66L520 66L530 66L540 66L550 66L560 66L570 66L580 66L590 66L600 66L610 66L620 66L630 66L640 65.9L650 65.8L660 65.7L670 65.3L680 64.6L690 63.5L700 61.7L710 58.7L720 54.3L730 47.9L740 39.2L750 28.4L760 16.6L770 5.8L780 -1.6L790 -3.7L800 0.1L810 8.3L820 18.9L830 29.7L840 39.3L850 47.2L860 53.2L870 57.7L880 60.8L890 62.9L900 64.3L910 65.1L920 65.5L930 65.8L940 65.9L950 66L960 66L970 66L980 66L990 66L1000 66M480 61L490 61L500 61L510 61L520 61L530 61L540 61L550 61L560 61L570 61L580 61L590 61L600 61L610 61L620 61L630 61L640 61L650 61L660 60.9L670 60.8L680 60.6L690 60.2L700 59.3L710 57.4L720 54L730 48.3L740 39.9L750 29L760 17.2L770 6.5L780 -0.9L790 -4L800 -2.9L810 1L820 6.7L830 13.2L840 20.3L850 27.5L860 34.7L870 41.3L880 47L890 51.5L900 55L910 57.4L920 58.9L930 59.9L940 60.4L950 60.7L960 60.9L970 60.9L980 61L990 61L1000 61M480 56L490 56L500 56L510 56L520 56L530 56L540 56L550 56L560 56L570 56L580 56L590 56L600 56L610 56L620 56L630 56L640 56L650 56L660 56L670 55.9L680 55.8L690 55.4L700 54.5L710 52.5L720 48.7L730 42.8L740 34.7L750 25.6L760 17.3L770 11.2L780 7.9L790 6.8L800 6.4L810 5.7L820 4.8L830 4.4L840 5.4L850 8.4L860 13.3L870 19.7L880 26.8L890 33.8L900 40L910 45.1L920 49L930 51.7L940 53.5L950 54.6L960 55.3L970 55.7L980 55.8L990 55.9L1000 56M480 51L490 51L500 51L510 51L520 51L530 51L540 51L550 51L560 51L570 51L580 51L590 51L600 51L610 51L620 51L630 51L640 51L650 51L660 51L670 50.9L680 50.6L690 49.8L700 48.1L710 44.8L720 39.6L730 32.6L740 25L750 18.7L760 15.3L770 15.4L780 17.6L790 19.9L800 20.2L810 17.8L820 13.1L830 7.4L840 2.2L850 -1.2L860 -2L870 0.1L880 4.7L890 11.1L900 18.5L910 26L920 32.8L930 38.4L940 42.8L950 46L960 48.1L970 49.4L980 50.2L990 50.6L1000 50.8M480 46L490 46L500 46L510 46L520 46L530 46L540 46L550 46L560 46L570 46L580 46L590 46L600 46L610 46L620 46L630 46L640 46L650 46L660 45.9L670 45.6L680 44.9L690 43.2L700 40L710 34.8L720 27.7L730 20.1L740 14L750 11.5L760 13.2L770 18.3L780 24.3L790 28.9L800 30.5L810 28.8L820 24.3L830 17.6L840 10L850 2.4L860 -4.1L870 -8.5L880 -10L890 -8.5L900 -4.1L910 2.4L920 10.1L930 18L940 25.4L950 31.6L960 36.5L970 40.1L980 42.5L990 44.1L1000 45" fill="none" stroke="#9fe0dc" stroke-width="1.1" stroke-opacity=".42"/>
+<text x="56" y="62" font-family="EB Garamond, Noto Serif" font-size="47" fill="#fff" font-weight="bold">The Journal of Unread Theses</text>
+<text x="57" y="89" font-family="EB Garamond, Noto Serif" font-size="18" fill="#d5f0ee" font-style="italic">Vol. {{year}}, No. 1  ·  Circulation: the author’s mother</text>
+<rect x="860" y="16" width="96" height="72" fill="#fff" rx="3"/>
+<path d="M868 22h3v46h-3zM874 22h3v46h-3zM880 22h1.5v46h-1.5zM883.5 22h2v46h-2zM888.5 22h1.5v46h-1.5zM891.5 22h1.5v46h-1.5zM895 22h4v46h-4zM900.5 22h4v46h-4zM907.5 22h1.5v46h-1.5zM912 22h2v46h-2zM915.5 22h2v46h-2zM919.5 22h3v46h-3zM924 22h4v46h-4zM929.5 22h1.5v46h-1.5zM932.5 22h4v46h-4zM938 22h2v46h-2zM941.5 22h1.5v46h-1.5zM944.5 22h2v46h-2z" fill="#14181a"/>
+<text x="908" y="83" font-family="Courier Prime, Noto Serif" font-size="11" fill="#14181a" text-anchor="middle">ISSN ZZZZ-0000</text>
+<g transform="rotate(-90 28 420)">
+<text x="28" y="424" font-family="Courier Prime, Noto Serif" font-size="15" fill="#8b979a" text-anchor="middle">unRead:{{case_id}}v9_final_FINAL  [lol.WHY]</text>
+</g>
+<rect x="56" y="120" width="330" height="26" fill="#0f5c63" rx="3"/>
+<text x="68" y="138.5" font-family="Archivo, Noto Serif" font-size="15" fill="#fff" font-weight="bold">PEER REVIEWED BY ONE TIRED FRIEND</text>
+<path d="M824 128v-3a6 6 0 0 1 12 0v3" fill="none" stroke="#c77a12" stroke-width="3"/>
+<rect x="820" y="128" width="20" height="15" fill="#c77a12" rx="2"/>
+<text x="944" y="140" font-family="Archivo, Noto Serif" font-size="13.5" fill="#a8650a" text-anchor="end" font-weight="bold">Closed access</text>
+<text x="56" y="200" font-family="EB Garamond, Noto Serif" font-size="41" fill="#14181a" font-weight="bold">Doctor of {{field}}</text>
+<rect x="56" y="220" width="116" height="116" fill="#fff" stroke="#0f5c63" stroke-width="3"/>
+<image href="{{avatar1}}" x="60" y="224" width="108" height="108"/>
+<text x="192" y="264" font-family="EB Garamond, Noto Serif" font-size="42" fill="#0f5c63" font-weight="bold">{{person1}}</text>
+<text x="192" y="293" font-family="EB Garamond, Noto Serif" font-size="20" fill="#535c60" font-style="italic">Department of Very Specific Knowledge (honorary)</text>
+<text x="192" y="320" font-family="EB Garamond, Noto Serif" font-size="17" fill="#535c60">Corresponding author. Has never corresponded.</text>
+<rect x="530" y="308" width="20" height="14" fill="none" stroke="#535c60" stroke-width="1.5"/>
+<path d="M530 308l10 8 10-8" fill="none" stroke="#535c60" stroke-width="1.5"/>
+<rect x="56" y="352" width="888" height="104" fill="#e6f3f3"/>
+<rect x="56" y="352" width="7" height="104" fill="#0f5c63"/>
+<text x="80" y="382" font-family="EB Garamond, Noto Serif" font-size="22" fill="#0f5c63" font-weight="bold">Abstract</text>
+<text x="172" y="382" font-family="EB Garamond, Noto Serif" font-size="21" fill="#14181a">The candidate is hereby awarded a doctorate for</text>
+<text x="80" y="424" font-family="EB Garamond, Noto Serif" font-size="29" fill="#14181a" font-weight="bold">{{achievement}}.</text>
+<path d="M80 436q90-7 180 0t180-1" fill="none" stroke="#d1322b" stroke-width="2.6"/>
+<text x="56" y="489" font-family="EB Garamond, Noto Serif" font-size="20" fill="#0f5c63" font-weight="bold">1. Methods and Results</text>
+<text x="56" y="515" font-family="EB Garamond, Noto Serif" font-size="19" fill="#14181a">Methods included guessing and confident nodding.</text>
+<text x="56" y="540" font-family="EB Garamond, Noto Serif" font-size="19" fill="#14181a">Results were significant to at least one person</text>
+<text x="56" y="565" font-family="EB Garamond, Noto Serif" font-size="19" fill="#14181a">(p &lt; vibes). Limitations: the entire thing.</text>
+<text x="56" y="596" font-family="EB Garamond, Noto Serif" font-size="18" fill="#535c60" font-style="italic">Conferred {{date}}</text>
+<rect x="500" y="470" width="444" height="142" fill="#fff" stroke="#b9cccd" stroke-width="1.2"/>
+<path d="M548 500H800M548 522H800M548 544H800M548 566H800" fill="none" stroke="#dfe9e9" stroke-width="1.2"/>
+<rect x="562" y="570" width="32" height="16" fill="#0f5c63"/>
+<path d="M578 561v18M572 561h12M572 579h12" fill="none" stroke="#14181a" stroke-width="1.4"/>
+<rect x="610" y="560" width="32" height="26" fill="#0f5c63"/>
+<path d="M626 551v18M620 551h12M620 569h12" fill="none" stroke="#14181a" stroke-width="1.4"/>
+<rect x="658" y="548" width="32" height="38" fill="#0f5c63"/>
+<path d="M674 539v18M668 539h12M668 557h12" fill="none" stroke="#14181a" stroke-width="1.4"/>
+<rect x="706" y="530" width="32" height="56" fill="#0f5c63"/>
+<path d="M722 521v18M716 521h12M716 539h12" fill="none" stroke="#14181a" stroke-width="1.4"/>
+<rect x="754" y="504" width="32" height="82" fill="#e08a1e"/>
+<path d="M770 495v18M764 495h12M764 513h12" fill="none" stroke="#14181a" stroke-width="1.4"/>
+<text x="556" y="488" font-family="EB Garamond, Noto Serif" font-size="16" fill="#0f5c63" font-weight="bold">Fig. 1. Confidence over time</text>
+<text x="674" y="604" font-family="Archivo, Noto Serif" font-size="12.5" fill="#535c60" text-anchor="middle">hours spent on this</text>
+<g transform="rotate(-90 534 535)">
+<text x="534" y="539" font-family="Archivo, Noto Serif" font-size="12.5" fill="#535c60" text-anchor="middle">confidence</text>
+</g>
+<g transform="rotate(-6 875 525)">
+<text x="876" y="520" font-family="Caveat, Noto Serif" font-size="23" fill="#d1322b" text-anchor="middle" font-weight="bold">axis starts</text>
+<text x="876" y="542" font-family="Caveat, Noto Serif" font-size="23" fill="#d1322b" text-anchor="middle" font-weight="bold">where??</text>
+</g>
+<path d="M836 552q-14 24-34 28m10-9l-10 9 13 5" fill="none" stroke="#d1322b" stroke-width="2.4"/>
+<g transform="rotate(-4 860 392)">
+<text x="846" y="386" font-family="Caveat, Noto Serif" font-size="26" fill="#d1322b" text-anchor="middle" font-weight="bold">citation needed!!</text>
+</g>
+<g fill="none" stroke="#8a5a2b"><path d="M962.3 238.6Q964.5 250 962.2 261.4Q959.9 272.7 952.5 281.4Q945 290 935.8 296.2Q926.7 302.4 915.8 305.7Q905 309.1 893.8 306.7Q882.5 304.3 873.1 297.8Q863.6 291.4 857.8 281.7Q852 272 849.3 261Q846.7 250 848.9 238.8Q851.1 227.7 857.5 218.2Q863.8 208.8 873.5 203.1Q883.2 197.4 894.1 194.8Q905 192.2 916 194.5Q927.1 196.7 936.8 202.6Q946.5 208.5 953.3 217.8Q960 227.2 962.3 238.6z" stroke-width="6" stroke-opacity=".2"/><path d="M956.6 239.2Q958.3 251 955.4 262.2Q952.5 273.4 946 283.1Q939.4 292.9 928.4 297Q917.4 301 905.8 301.9Q894.2 302.8 883.7 297.4Q873.3 292 866.6 282.6Q859.8 273.2 856.4 262.1Q853 251 856.4 239.9Q859.9 228.8 866.5 219.3Q873.1 209.8 883.9 205.4Q894.6 201 906 201Q917.4 200.9 928.1 205.4Q938.9 209.8 946.9 218.6Q954.9 227.4 956.6 239.2z" stroke-width="2" stroke-opacity=".28"/></g>
+<circle cx="832" cy="306" r="4" fill="#8a5a2b" fill-opacity=".25"/>
+<circle cx="844" cy="318" r="2.5" fill="#8a5a2b" fill-opacity=".25"/>
+<text x="200" y="650" font-family="Caveat, Noto Serif" font-size="32" fill="#26315f" text-anchor="middle" font-weight="bold">Dr. R. E. Ceipt</text>
+<path d="M70 659H330" fill="none" stroke="#26315f" stroke-width="1.5"/>
+<text x="200" y="679" font-family="EB Garamond, Noto Serif" font-size="17" fill="#26315f" text-anchor="middle">Chief Editor</text>
+<text x="800" y="650" font-family="Caveat, Noto Serif" font-size="32" fill="#26315f" text-anchor="middle" font-weight="bold">L. Aundry</text>
+<path d="M670 659H930" fill="none" stroke="#26315f" stroke-width="1.5"/>
+<text x="800" y="679" font-family="EB Garamond, Noto Serif" font-size="17" fill="#26315f" text-anchor="middle">Reviewer Number Two</text>
+<circle cx="500" cy="652" r="29" fill="none" stroke="#0f5c63" stroke-width="3"/>
+<circle cx="500" cy="652" r="23" fill="none" stroke="#0f5c63" stroke-width="1.2"/>
+<path d="M482 648l18-8 18 8-18 8zM490 653v8q10 6 20 0v-8M518 648v12" fill="#0f5c63" stroke="#0f5c63" stroke-width="1.5"/>
+<text x="500" y="706" font-family="EB Garamond, Noto Serif" font-size="16" fill="#535c60" text-anchor="middle">Parody document. For entertainment only.</text>
+</svg>

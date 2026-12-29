@@ -15,10 +15,13 @@
  *   OPENAI_MODEL         — optional model name (defaults to gpt-4o-mini)
  *   OPENAI_SYSTEM_PROMPT — optional system prompt for /chat
  *   OPENAI_REASONING_EFFORT — optional reasoning effort (provider/model-specific)
+ *   GIF_API_CONTACT      — optional contact (URL or email) sent to the GIF API
+ *   COMMAND_ACCESS       — optional contents of users_list.csv (who may use what)
  *
  * Required bindings:
  *   INTERACTION_QUEUE    — Cloudflare Queue producer
- *   VPS_STATUS           — KV namespace holding `vps_status`
+ *   VPS_STATUS           — KV namespace holding `vps_status`, action counters,
+ *                          convictions and /corrupt changes
  */
 
 import {
@@ -34,7 +37,22 @@ import {
 } from "./responses";
 import { handleSetStatus, STATUS_KEY } from "./status";
 import { handleQuickSearch } from "./quicksearch";
+import {
+  handleAction,
+  handleActionButton,
+  isActionButton,
+  isActionCommand,
+} from "./actions";
+import { canUseCommand } from "./access";
+import { CORRUPT_COMMAND, handleCorrupt } from "./corrupt";
+import {
+  COURT_COMMAND,
+  handleCourt,
+  handleCourtButton,
+  isCourtButton,
+} from "./court";
 import { handlePaper, PAPER_COMMAND } from "./paper";
+import { handleRapSheet, RAPSHEET_COMMAND } from "./rapsheet";
 import {
   CHAT_COMMAND,
   getChatMessage,
@@ -45,10 +63,15 @@ import type { DiscordInteraction, Env } from "./types";
 
 const PING = 1;
 const APPLICATION_COMMAND = 2;
+const MESSAGE_COMPONENT = 3;
 const PONG = 1;
 
 function interactionLabel(interaction: DiscordInteraction): string {
   return interaction.id ?? "unknown-interaction";
+}
+
+function accessDenied(commandName: string): Response {
+  return ephemeral(`🚫 You are not authorized to use \`/${commandName}\`.`);
 }
 
 // --- Signature verification ----------------------------------------------
@@ -150,11 +173,27 @@ export default {
       return jsonResponse({ type: PONG });
     }
 
+    if (interaction.type === MESSAGE_COMPONENT && isActionButton(interaction)) {
+      const action = interaction.data?.custom_id?.split(":")[1] ?? "";
+      if (!canUseCommand(interaction, action, env)) return accessDenied(action);
+      return handleActionButton(interaction, env, ctx);
+    }
+    if (interaction.type === MESSAGE_COMPONENT && isCourtButton(interaction)) {
+      return handleCourtButton(interaction, env, ctx);
+    }
+
     if (interaction.type !== APPLICATION_COMMAND) {
       return ephemeral("Unsupported interaction type.");
     }
 
     const commandName = interaction.data?.name ?? "";
+    if (!canUseCommand(interaction, commandName, env)) {
+      console.warn("command denied", {
+        interactionId: interactionLabel(interaction),
+        command: commandName,
+      });
+      return accessDenied(commandName);
+    }
 
     if (commandName === CHAT_COMMAND) {
       console.log("chat command routed", {
@@ -197,6 +236,25 @@ export default {
     // Quicksearch command — handled entirely in the Worker.
     if (commandName === QUICKSEARCH_COMMAND) {
       return handleQuickSearch(interaction);
+    }
+
+    // Action commands (/bonk, /hug, ...) — handled entirely in the Worker.
+    if (isActionCommand(commandName)) {
+      return handleAction(interaction, env, ctx);
+    }
+
+    if (commandName === COURT_COMMAND) {
+      return handleCourt(interaction, env);
+    }
+
+    if (commandName === CORRUPT_COMMAND) {
+      return handleCorrupt(interaction, env);
+    }
+
+    // Rap sheet — total the action counters and upload the generated paper.
+    if (commandName === RAPSHEET_COMMAND) {
+      ctx.waitUntil(handleRapSheet(interaction, env));
+      return jsonResponse({ type: DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE });
     }
 
     // Paper command — load a template and upload the generated SVG directly.

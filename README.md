@@ -28,7 +28,27 @@ Optional add-ons (voice playback, persistent file storage, YouTube downloads) ca
 
 ## ✨ What it does
 
-**Parody papers** — Generate fake certificates that look official at a glance and contain obvious humor. Marriage, divorce, adoption, nobel, doctorate, friendship, employee of the month — each with its own template, colors, seals, and checkbox lists of absurd obligations.
+**Parody papers** — Generate fake certificates that look official at a glance and contain obvious humor. Marriage, divorce, adoption, nobel, doctorate, friendship, employee of the month, wanted poster and more — each with its own template, colors, seals, and checkbox lists of absurd obligations.
+
+**Action GIFs** — `/bonk`, `/hug`, `/slap` and `/highfive` someone with a random anime GIF from [nekos.best](https://nekos.best). The bot keeps count, and the target gets a button to return the favour.
+
+**Court** — `/court @defendant charge:"microwaved fish"` puts someone on trial. The chat votes with buttons, the first side to 3 votes wins, and the bot posts an official-looking verdict. Add `sentence:` to propose your own punishment, or let the court invent one.
+
+**Rap sheet** — `/rapsheet @user` prints a criminal record with their bonks, slaps, hugs and high fives, favourite victim, convictions and threat level.
+
+**Corruption** — `/corrupt @user` lets anyone with Manage Server frame, pardon or launder a rap sheet. It is always announced, leaves a stamp on the sheet, backfires 1 time in 10, and can be undone because the real counts are never touched.
+
+**Who can use what** — list commands in `users_list.csv` (see `users_list.csv.example`), then upload it to the Worker from `worker/` in PowerShell. Run this again after every change:
+
+```powershell
+Get-Content ..\users_list.csv -Raw | npx wrangler secret put COMMAND_ACCESS
+```
+
+Or in Bash, from the repository root:
+
+```bash
+(cd worker && npx wrangler secret put COMMAND_ACCESS < ../users_list.csv)
+```
 
 **Quick search** — Text or image search from DuckDuckGo, right in Discord. Ephemeral can be toggled so your channel doesn't get spammed.
 
@@ -70,15 +90,18 @@ That's it. No VPS. No Python. No daemon.
 
 Templates are plain SVG files in `worker/templates/`. Each uses `{{placeholder}}` markers for the parts that change (names, avatars, dates, custom fields).
 
-**Previewing:** open `worker/templates/preview.html` in a browser. You get live-editable fields — change the names, pick a paper type, watch the preview update. Drop two square PNGs named `avatar1.png` and `avatar2.png` into the folder to see avatars render.
+**Styles:** papers use the classic designs in `worker/templates/` by default. `/paper style:Fancy` uses the more detailed versions in `worker/templates/fancy/`, which have the same file names and take longer to render.
+
+**Joke pools:** each template can have its own list of random one-liners in `worker/jokes.ts`. Every key is a `{{placeholder}}` in that template, and one line is picked per paper. `field` and `achievement` pools are only used when the user leaves those options empty.
 
 **Adding a new type:**
-1. Copy an existing `.svg`, adjust the layout.
-2. Add it to `worker/templates/`.
-3. Import it in `worker/papers.ts`, add it to the `TEMPLATES` map.
-4. Register the choice in `bot.py` under `/paper`.
+1. Copy an existing `.svg` in `worker/templates/` and adjust the layout. Add a version with the same file name in `worker/templates/fancy/` too, or `style:Fancy` will fail for that type.
+2. Add its file name (without `.svg`) to `TEMPLATE_NAMES` in `worker/paper.ts`. If it needs two people, add it to `PAIR_TEMPLATES` too.
+3. Add an entry for it in `worker/jokes.ts` (use `{}` if it has no random lines).
+4. Add the choice under `/paper` in `register_commands.py`.
+5. Run `npx wrangler deploy` from `worker/`, then `python register_commands.py` from the repository root.
 
-**Parody disclaimer:** Every generated document includes a "for entertainment only" footer. These are meant to be funny, not to fool anyone. Please don't use them to impersonate real institutions.
+**Parody disclaimer:** Every paper is posted with a "for entertainment purposes only" message, and all Fancy papers also have a footer saying so. These are meant to be funny, not to fool anyone. Please don't use them to impersonate real institutions.
 
 ---
 
@@ -153,7 +176,7 @@ Press Ctrl+C to shut down gracefully — the reporter writes `offline` to KV bef
 
 The Worker-only mode runs comfortably on the **Workers Free tier** for most Discord servers. A small bot doing ~10k commands/month stays well under the free limits.
 
-Adding a VPS costs whatever the VPS costs (typically $5/mo for a small instance). Cloudflare Queues and KV usage is negligible — a few thousand operations per month for a small bot, well under free-tier limits.
+Adding a VPS costs whatever the VPS costs (typically $5/mo for a small instance). Cloudflare Queues usage is negligible for a small bot. KV writes are not if the VPS runs all day; see **KV write limit** below.
 
 ---
 
@@ -165,6 +188,12 @@ Adding a VPS costs whatever the VPS costs (typically $5/mo for a small instance)
 
 **KV caching.** KV reads are cached at the edge for up to 60 seconds. The VPS status flag is refreshed every 60 seconds with a 90-second TTL, so worst-case staleness after a crash is ~90 seconds. After that, the Worker returns "bot is offline" instead of deferring.
 
+**KV write limit.** The Workers Free plan allows 1,000 KV writes per day across the account. Each counted `/bonk`, `/hug`, `/slap` or `/highfive` uses one, each guilty `/court` verdict and each `/corrupt` uses one, and the VPS status reporter uses about 1,440 per day if it runs nonstop at the default 60-second refresh. Once the limit is reached, action GIFs still post but their counts stop going up, and the VPS flag expires, so voice and file commands report the bot as offline until the daily reset. If the VPS runs all day, set `VPS_STATUS_REFRESH=180` and `VPS_STATUS_TTL=270` in `.env` (about 480 writes per day). The trade-off is that a crashed VPS can look online for up to about 4.5 minutes, plus KV caching.
+
+KV list requests have a separate limit of 1,000 per day. `/rapsheet` uses one for every 1,000 pairs of people with a counter in that server, up to five. KV can take up to a minute to show new counts.
+
+**CPU limit.** The Workers Free plan allows 10 ms of CPU time per request, and drawing a paper takes over 100 ms in local tests, with some Fancy designs at 250 ms or more. If papers fail after a deploy, check the Worker logs for CPU limit errors first and try `style:Classic`.
+
 ---
 
 ## 📄 License
@@ -175,6 +204,6 @@ MIT — see `LICENSE`.
 
 ## ⚠️ Disclaimer
 
-The `/paper` command generates **parody documents for entertainment**. Every generated document includes a "for entertainment only" footer, and the content is intentionally absurd. Do not use these to impersonate real institutions, deceive anyone, or produce documents that could be mistaken for legitimate records.
+The `/paper` command generates **parody documents for entertainment**. Every paper is posted with a "for entertainment purposes only" message, and the content is intentionally absurd. Do not use these to impersonate real institutions, deceive anyone, or produce documents that could be mistaken for legitimate records.
 
 The `/play` command downloads audio from third-party platforms. Use it only with content you have the right to download and play. Respect platform terms of service and content licenses.

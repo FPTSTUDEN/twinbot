@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720">
+<rect x="0" y="0" width="1000" height="720" fill="#47535c"/>
+<path d="M0 0H1000V46H0z" fill="#3a454d"/>
+<path d="M0 90H1000M0 180H1000M0 270H1000M0 360H1000M0 450H1000M0 540H1000M0 630H1000" fill="none" stroke="#414c55" stroke-width="2"/>
+<path d="M36 60Q36 32 60 32H330Q348 32 354 52L358 62H984V706H36z" fill="#1d2328" fill-opacity=".45"/>
+<path d="M24 52Q24 22 48 22H318Q336 22 342 42L346 52H972V694H24z" fill="#dcb36a" stroke="#9b7430" stroke-width="2"/>
+<path d="M24 64H972V694H24z" fill="#e8c684"/>
+<path d="M24 64H972" fill="none" stroke="#b98f48" stroke-width="1.5"/>
+<text x="48" y="49" font-family="Archivo, Noto Serif" font-size="19" fill="#6b4a14" font-weight="bold">FILE {{case_id}}: DO NOT FEED</text>
+<g display="{{tampered}}" transform="rotate(1.2 690 38)">
+<rect x="455" y="13" width="478" height="56" fill="#1d2328" fill-opacity=".4"/>
+<rect x="450" y="8" width="478" height="56" fill="#a3221b" stroke="#fdfbf4" stroke-width="2.5"/>
+<text x="689" y="34" font-family="Archivo, Noto Serif" font-size="21" fill="#fdfbf4" text-anchor="middle" font-weight="bold" letter-spacing="1">RECORDS ADJUSTED BY MANAGEMENT</text>
+<text x="689" y="55" font-family="Archivo, Noto Serif" font-size="15.5" fill="#ffd9c9" text-anchor="middle">Signed, {{tampered_by}}. Trust the process.</text>
+</g>
+<rect x="406" y="84" width="556" height="600" fill="#b08c4c" fill-opacity=".5"/>
+<rect x="400" y="78" width="556" height="600" fill="#fdfbf4"/>
+<rect x="400" y="78" width="556" height="72" fill="#23262b"/>
+<text x="424" y="132" font-family="Archivo, Noto Serif" font-size="50" fill="#fdfbf4" font-weight="bold">RAP SHEET</text>
+<text x="936" y="112" font-family="Archivo, Noto Serif" font-size="15" fill="#f2c14e" text-anchor="end" font-weight="bold" letter-spacing="1">GROUP CHAT POLICE</text>
+<text x="936" y="134" font-family="Archivo, Noto Serif" font-size="15" fill="#c9ced4" text-anchor="end">Records Division (one drawer)</text>
+<text x="424" y="172" font-family="Archivo, Noto Serif" font-size="12" fill="#7b8088" font-weight="bold">NAME</text>
+<text x="424" y="200" font-family="Archivo, Noto Serif" font-size="28" fill="#23262b" font-weight="bold">{{person1}}</text>
+<path d="M424 210H932" fill="none" stroke="#23262b" stroke-width="1.6"/>
+<text x="424" y="234" font-family="Archivo, Noto Serif" font-size="12.5" fill="#7b8088" font-weight="bold">OFFENCE</text>
+<text x="770" y="234" font-family="Archivo, Noto Serif" font-size="12.5" fill="#a3221b" text-anchor="middle" font-weight="bold">COMMITTED</text>
+<text x="884" y="234" font-family="Archivo, Noto Serif" font-size="12.5" fill="#24457f" text-anchor="middle" font-weight="bold">SUFFERED</text>
+<rect x="414" y="244" width="528" height="32" fill="#f1ecdd"/>
+<text x="424" y="267" font-family="Courier Prime, Noto Serif" font-size="19" fill="#23262b">Bonking</text>
+<text x="770" y="268" font-family="Courier Prime, Noto Serif" font-size="23" fill="#a3221b" text-anchor="middle" font-weight="bold">{{bonk_given}}</text>
+<text x="884" y="268" font-family="Courier Prime, Noto Serif" font-size="23" fill="#24457f" text-anchor="middle" font-weight="bold">{{bonk_received}}</text>
+<text x="424" y="299" font-family="Courier Prime, Noto Serif" font-size="19" fill="#23262b">Slapping</text>
+<text x="770" y="300" font-family="Courier Prime, Noto Serif" font-size="23" fill="#a3221b" text-anchor="middle" font-weight="bold">{{slap_given}}</text>
+<text x="884" y="300" font-family="Courier Prime, Noto Serif" font-size="23" fill="#24457f" text-anchor="middle" font-weight="bold">{{slap_received}}</text>
+<rect x="414" y="308" width="528" height="32" fill="#f1ecdd"/>
+<text x="424" y="331" font-family="Courier Prime, Noto Serif" font-size="19" fill="#23262b">Hugging without a permit</text>
+<text x="770" y="332" font-family="Courier Prime, Noto Serif" font-size="23" fill="#a3221b" text-anchor="middle" font-weight="bold">{{hug_given}}</text>
+<text x="884" y="332" font-family="Courier Prime, Noto Serif" font-size="23" fill="#24457f" text-anchor="middle" font-weight="bold">{{hug_received}}</text>
+<text x="424" y="363" font-family="Courier Prime, Noto Serif" font-size="19" fill="#23262b">Aggravated high-fiving</text>
+<text x="770" y="364" font-family="Courier Prime, Noto Serif" font-size="23" fill="#a3221b" text-anchor="middle" font-weight="bold">{{highfive_given}}</text>
+<text x="884" y="364" font-family="Courier Prime, Noto Serif" font-size="23" fill="#24457f" text-anchor="middle" font-weight="bold">{{highfive_received}}</text>
+<path d="M424 382H932" fill="none" stroke="#c9c3b2" stroke-width="1.5"/>
+<text x="424" y="402" font-family="Archivo, Noto Serif" font-size="12.5" fill="#7b8088" font-weight="bold">FAVOURITE VICTIM</text>
+<text x="424" y="430" font-family="Archivo, Noto Serif" font-size="24" fill="#23262b" font-weight="bold">{{victim}}</text>
+<text x="884" y="402" font-family="Archivo, Noto Serif" font-size="12.5" fill="#7b8088" text-anchor="middle" font-weight="bold">CONVICTIONS</text>
+<text x="884" y="438" font-family="Archivo, Noto Serif" font-size="36" fill="#a3221b" text-anchor="middle" font-weight="bold">{{convictions}}</text>
+<path d="M424 452H932" fill="none" stroke="#c9c3b2" stroke-width="1.5"/>
+<text x="424" y="472" font-family="Archivo, Noto Serif" font-size="12.5" fill="#7b8088" font-weight="bold">MOST RECENT CHARGE</text>
+<text font-family="Courier Prime, Noto Serif" font-size="16.8" fill="#23262b" font-weight="bold">{{charge}}</text>
+<path d="M424 556H932" fill="none" stroke="#c9c3b2" stroke-width="1.5"/>
+<text x="424" y="577" font-family="Archivo, Noto Serif" font-size="12.5" fill="#7b8088" font-weight="bold">THREAT LEVEL</text>
+<text x="932" y="580" font-family="Archivo, Noto Serif" font-size="23" fill="#23262b" text-anchor="end" font-weight="bold">{{threat}}</text>
+<rect x="424.0" y="592" width="98" height="26" fill="{{meter1}}" stroke="#23262b" stroke-width="1.5"/>
+<rect x="526.4" y="592" width="98" height="26" fill="{{meter2}}" stroke="#23262b" stroke-width="1.5"/>
+<rect x="628.8" y="592" width="98" height="26" fill="{{meter3}}" stroke="#23262b" stroke-width="1.5"/>
+<rect x="731.2" y="592" width="98" height="26" fill="{{meter4}}" stroke="#23262b" stroke-width="1.5"/>
+<rect x="833.6" y="592" width="98" height="26" fill="{{meter5}}" stroke="#23262b" stroke-width="1.5"/>
+<text x="424" y="644" font-family="Courier Prime, Noto Serif" font-size="14.5" fill="#5b616a">Printed {{date}}. Return to the group chat.</text>
+<text x="424" y="665" font-family="Courier Prime, Noto Serif" font-size="14.5" fill="#5b616a">Parody document. For entertainment only.</text>
+<g transform="rotate(-2 212 300)">
+<rect x="60" y="88" width="316" height="446" fill="#8f6d31" fill-opacity=".5"/>
+<rect x="52" y="80" width="320" height="448" fill="#fff"/>
+<rect x="66" y="94" width="292" height="420" fill="#c3ccd2"/>
+<path d="M66 126H358" fill="none" stroke="#7d8890" stroke-width="2"/>
+<path d="M66 157H358" fill="none" stroke="#a7b2b9" stroke-width="1"/>
+<text x="72" y="121" font-family="Archivo, Noto Serif" font-size="12" fill="#5a656d" font-weight="bold">7 memes</text>
+<path d="M66 188H358" fill="none" stroke="#7d8890" stroke-width="2"/>
+<path d="M66 219H358" fill="none" stroke="#a7b2b9" stroke-width="1"/>
+<text x="72" y="183" font-family="Archivo, Noto Serif" font-size="12" fill="#5a656d" font-weight="bold">6 memes</text>
+<path d="M66 250H358" fill="none" stroke="#7d8890" stroke-width="2"/>
+<path d="M66 281H358" fill="none" stroke="#a7b2b9" stroke-width="1"/>
+<text x="72" y="245" font-family="Archivo, Noto Serif" font-size="12" fill="#5a656d" font-weight="bold">5 memes</text>
+<path d="M66 312H358" fill="none" stroke="#7d8890" stroke-width="2"/>
+<path d="M66 343H358" fill="none" stroke="#a7b2b9" stroke-width="1"/>
+<text x="72" y="307" font-family="Archivo, Noto Serif" font-size="12" fill="#5a656d" font-weight="bold">4 memes</text>
+<path d="M66 374H358" fill="none" stroke="#7d8890" stroke-width="2"/>
+<path d="M66 405H358" fill="none" stroke="#a7b2b9" stroke-width="1"/>
+<text x="72" y="369" font-family="Archivo, Noto Serif" font-size="12" fill="#5a656d" font-weight="bold">3 memes</text>
+<rect x="126" y="142" width="230" height="230" fill="#23262b"/>
+<image href="{{avatar1}}" x="131" y="147" width="220" height="220"/>
+<rect x="82" y="398" width="260" height="102" fill="#15181c" stroke="#5a656d" stroke-width="2" rx="4"/>
+<text x="212" y="424" font-family="Archivo, Noto Serif" font-size="17" fill="#f2c14e" text-anchor="middle" font-weight="bold" letter-spacing="2">GROUP CHAT P.D.</text>
+<text x="212" y="458" font-family="Courier Prime, Noto Serif" font-size="31" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="3">{{case_id}}</text>
+<text x="212" y="484" font-family="Courier Prime, Noto Serif" font-size="16" fill="#c9ced4" text-anchor="middle">{{date}}</text>
+</g>
+<path d="M288 60v52a13 13 0 0 0 26 0V54a9 9 0 0 0-18 0v52" fill="none" stroke="#59636b" stroke-width="4" stroke-linecap="round"/>
+<g transform="rotate(1.5 212 610)"><rect x="56" y="556" width="320" height="122" fill="#9b7430" fill-opacity=".4"/><rect x="50" y="550" width="320" height="120" fill="#fff2a0"/><text x="354" y="658" font-family="Archivo, Noto Serif" font-size="14" fill="#8a7420" text-anchor="end" font-weight="bold">Officer on duty</text><text font-family="Caveat, Noto Serif" font-size="29" fill="#24457f" text-anchor="middle" font-weight="bold">{{note}}</text></g>
+<g transform="rotate(-9 262 536)"><rect x="150" y="512" width="224" height="46" fill="#fdfbf4" fill-opacity=".88" stroke="{{stamp_color}}" stroke-width="4.5" rx="5"/><text x="262" y="545" font-family="Courier Prime, Noto Serif" font-size="24" fill="{{stamp_color}}" text-anchor="middle" font-weight="bold">{{stamp}}</text></g>
+</svg>

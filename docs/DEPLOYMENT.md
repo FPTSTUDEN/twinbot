@@ -25,9 +25,30 @@ npx wrangler secret put OPENAI_API_KEY
 npx wrangler secret put OPENAI_BASE_URL
 ```
 
-Optional secrets are `OPENAI_MODEL`, `OPENAI_SYSTEM_PROMPT`, and `OPENAI_REASONING_EFFORT`.
+Optional secrets are `OPENAI_MODEL`, `OPENAI_SYSTEM_PROMPT`, `OPENAI_REASONING_EFFORT`, and `GIF_API_CONTACT` (a URL or email that identifies you to the nekos.best GIF API, which recommends one).
 
 `DISCORD_TOKEN` is the bot token. The Worker uses it server-side to look up users and fetch avatar files when interaction-resolved data is incomplete. It is not the interaction token and must not be sent in a response.
+
+### Command access
+
+The VPS reads `users_list.csv` from disk. The Worker reads the same format from an optional secret, so the user IDs stay out of git. Upload it again after every change:
+
+```powershell
+Get-Content ..\users_list.csv -Raw | npx wrangler secret put COMMAND_ACCESS
+```
+
+Or in Bash, from the repository root:
+
+```bash
+(cd worker && npx wrangler secret put COMMAND_ACCESS < ../users_list.csv)
+```
+
+- `command,everyone` opens a command to everyone; `command,<id>;<id>` limits it to those users, including on "Bonk back" style buttons.
+- `managers` stands for anyone with Manage Server and can be mixed with IDs, as in `corrupt,managers;<id>`. Listing only IDs for `set-status` or `corrupt` locks out other managers. It works for commands the Worker handles; the VPS ignores it.
+- On the VPS, a command that is not listed is denied. On the Worker, it keeps its default: open to everyone, except `set-status` and `corrupt`, which need the Manage Server permission.
+- Discord also hides both from members without Manage Server. To let a listed user without that permission see one, add them to that command under Server Settings > Integrations > the bot.
+- Commands handled by the VPS are checked by both.
+- Secrets are limited to 5 KB, enough for roughly 200 user IDs.
 
 ## Deploy and register commands
 
@@ -55,10 +76,16 @@ The Discord application's Interactions Endpoint URL must point to the deployed W
 The `/paper` syntax is:
 
 ```text
-/paper type:<template> user1:<required member> user2:<optional member> field:<optional text> achievement:<optional text>
+/paper type:<template> user1:<required member> user2:<optional member> field:<optional text> achievement:<optional text> style:<Classic or Fancy>
 ```
 
-`user2` is optional for single-person templates; for `adoption` (where `user2` is the cat), `divorce`, `friendship` and `marriage` it is required by the handler. For other templates, omitting it uses the first member for both person slots. `field` and `achievement` use template-appropriate defaults when omitted. Re-register commands after changing this definition.
+`user2` is optional for single-person templates; for `adoption` (where `user2` is the cat), `divorce`, `friendship` and `marriage` it is required by the handler. For other templates, omitting it uses the first member for both person slots. `style` defaults to Classic. `field` and `achievement` use template-appropriate defaults when omitted. Re-register commands after changing this definition.
+
+The `/court` syntax is below. The 100-character limits are set in both `register_commands.py` and `worker/court.ts`.
+
+```text
+/court defendant:<required member> charge:<required text> sentence:<optional text>
+```
 
 ## `/paper` troubleshooting
 
