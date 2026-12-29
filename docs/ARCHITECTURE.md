@@ -16,7 +16,7 @@ Worker bindings:
 | --- | --- |
 | `ASSETS` | Serves files from `worker/templates/`. |
 | `INTERACTION_QUEUE` | Sends stateful interactions to the queue. |
-| `VPS_STATUS` | Stores VPS status, manual override, `action:*` counters, `court:*` convictions, and `corrupt:*` changes. |
+| `VPS_STATUS` | Stores VPS status, manual override, `action:*` counters, `court:*` convictions, `corrupt:*` changes, and the last `gazette:*` issue. |
 
 ## Command ownership
 
@@ -30,6 +30,7 @@ Commands are registered in `register_commands.py`, but the Worker intercepts:
 - `bonk`, `hug`, `slap`, `highfive`: `worker/actions.ts`; random GIF links from nekos.best, counters in KV, and a return button
 - `court`: `worker/court.ts`; jury vote with buttons, then a rendered verdict
 - `rapsheet`: `worker/rapsheet.ts`; totals the KV counters into a rendered record
+- `gazette`: `worker/gazette.ts`; picks stories from the KV records and renders a front page
 - `corrupt`: `worker/corrupt.ts`; admin-only fake changes stored in `corrupt:<guild>:<user>` and applied only when a rap sheet is printed
 
 Changing a command name or option requires updating registration and Worker parsing/routing, followed by command synchronization.
@@ -50,6 +51,10 @@ Changing a command name or option requires updating registration and Worker pars
 An open case is stored only in its message: the charge, sentence and ballots are written into the embed and read back from `interaction.message` on each vote. Voting therefore uses no KV, but two votes landing at the same moment can lose one. A verdict is posted once per case, guarded by an in-memory set and, for guilty verdicts, the case ID saved in `court:<guild>:<user>`.
 
 Action counts are also saved as KV metadata, so `/rapsheet` can total a server from `list()` without reading each key. Both papers are drawn by `renderTemplate` in `worker/paper.ts` from `worker/templates/verdict.svg` and `rapsheet.svg`. Free text goes through `worker/text.ts`, which cleans, escapes and wraps it.
+
+## `/gazette`
+
+Actions, convictions and `/corrupt` changes save names, times and charges as KV metadata (types in `worker/records.ts`, limited to 1,024 bytes), so an issue is built from `list()` without extra writes. Records from before that fall back to reading a few values and asking Discord for a few names; anyone still unknown is "an unnamed resident". Stories are scored by type and age, and anything already covered by the last issue drops down. `gazette:<guild>` keeps only the issue number, time and real totals, which the trends compare against.
 
 ## Resolved member shape
 

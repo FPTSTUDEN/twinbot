@@ -21,7 +21,8 @@
  * Required bindings:
  *   INTERACTION_QUEUE    — Cloudflare Queue producer
  *   VPS_STATUS           — KV namespace holding `vps_status`, action counters,
- *                          convictions and /corrupt changes
+ *                          convictions, /corrupt changes and the
+ *                          last /gazette issue
  */
 
 import {
@@ -51,6 +52,7 @@ import {
   handleCourtButton,
   isCourtButton,
 } from "./court";
+import { GAZETTE_COMMAND, handleGazette } from "./gazette";
 import { handlePaper, PAPER_COMMAND } from "./paper";
 import { handleRapSheet, RAPSHEET_COMMAND } from "./rapsheet";
 import {
@@ -254,6 +256,12 @@ export default {
     // Rap sheet — total the action counters and upload the generated paper.
     if (commandName === RAPSHEET_COMMAND) {
       ctx.waitUntil(handleRapSheet(interaction, env));
+      return jsonResponse({ type: DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE });
+    }
+
+    // Gazette — print a front page from the stored records.
+    if (commandName === GAZETTE_COMMAND) {
+      ctx.waitUntil(handleGazette(interaction, env));
       return jsonResponse({ type: DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE });
     }
 

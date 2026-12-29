@@ -36,6 +36,7 @@ export interface DiscordInteraction {
   user?: DiscordResolvedUser;
   message?: {
     id?: string;
+    mentions?: DiscordResolvedUser[];
     embeds?: Array<{
       author?: { name?: string };
       thumbnail?: { url?: string };

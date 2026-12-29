@@ -1,4 +1,4 @@
-import { ACTION_NAMES, actionKeyPrefix, type ActionMetadata } from "./actions";
+import { ACTION_NAMES, actionKeyPrefix } from "./actions";
 import { readCorruption, type Corruption } from "./corrupt";
 import { readConviction, type Conviction } from "./court";
 import { pickJokes } from "./jokes";
@@ -13,6 +13,7 @@ import {
   sendTextFollowup,
   userName,
 } from "./paper";
+import { listRecords, type ActionMetadata } from "./records";
 import { cleanText, svgLines } from "./text";
 import type { DiscordInteraction, Env } from "./types";
 
@@ -47,7 +48,6 @@ async function readRecord(
   const given: Record<string, number> = {};
   const received: Record<string, number> = {};
   const victims = new Map<string, number>();
-  const prefix = actionKeyPrefix(guildId);
 
   const files = Promise.all([
     readConviction(guildId, userId, env),
@@ -56,23 +56,18 @@ async function readRecord(
   // Awaited below; this stops a failed list from leaving it unhandled.
   files.catch(() => {});
 
-  let cursor: string | undefined;
-  for (let page = 0; page < MAX_LIST_PAGES; page++) {
-    const result = await env.VPS_STATUS.list<ActionMetadata>({ prefix, cursor });
-    for (const { name, metadata } of result.keys) {
-      const [action, from, to] = name.slice(prefix.length).split(":");
-      const count = metadata?.count ?? 0;
-      if (from === userId) {
-        given[action] = (given[action] ?? 0) + count;
-        victims.set(to, (victims.get(to) ?? 0) + count);
-      } else if (to === userId) {
-        received[action] = (received[action] ?? 0) + count;
-      }
-    }
-    if (result.list_complete) break;
-    cursor = result.cursor;
-    if (page === MAX_LIST_PAGES - 1) {
-      console.warn("rap sheet is incomplete: too many action records", { guildId });
+  for (const { id, metadata } of await listRecords<ActionMetadata>(
+    actionKeyPrefix(guildId),
+    MAX_LIST_PAGES,
+    env
+  )) {
+    const [action, from, to] = id.split(":");
+    const count = metadata?.count ?? 0;
+    if (from === userId) {
+      given[action] = (given[action] ?? 0) + count;
+      victims.set(to, (victims.get(to) ?? 0) + count);
+    } else if (to === userId) {
+      received[action] = (received[action] ?? 0) + count;
     }
   }
 

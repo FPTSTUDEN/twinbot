@@ -71,3 +71,95 @@ export function svgLines(
     )
     .join("");
 }
+
+/** Shorten text to a number of UTF-8 bytes without splitting a character. */
+export function clipBytes(value: string, max: number): string {
+  const encoder = new TextEncoder();
+  if (encoder.encode(value).length <= max) return value;
+  let size = 3; // The ellipsis.
+  let result = "";
+  for (const character of value) {
+    size += encoder.encode(character).length;
+    if (size > max) break;
+    result += character;
+  }
+  return `${result.trimEnd()}…`;
+}
+
+// Character widths in ems, rounded up, measured with resvg.
+type FontWidths = ReadonlyArray<readonly [number, string]>;
+export const ARCHIVO_BOLD: FontWidths = [
+  [0.25, " `"], [0.3, "'/\\ijl|’"], [0.35, "!,-.:;I[]ft"], [0.4, "()r{}"],
+  [0.5, "*\"“”–"], [0.6, "_vyz#$0123456789Laceksx"], [0.65, "+<=>?FJT^bdghnopqu~ß"],
+  [0.75, "EPSVYZÉABCDKRUX"], [0.8, "&HNOQw"], [0.9, "GMm"], [1, "%W…"], [1.05, "@"],
+];
+export const GARAMOND: FontWidths = [
+  [0.2, " '`"], [0.25, "!,.:;ijl’"], [0.35, "-|\"()*IJ[]frst"], [0.4, "/?\\aez{}"],
+  [0.45, "$cgvxy“”"], [0.5, "#0123456789S^_ko~"], [0.55, "Fbdhnpquß–"],
+  [0.6, "+<=>BELPYÉ"], [0.7, "%ZAKTVw…"], [0.75, "@CGRUX"], [0.85, "&DNOQmH"], [0.95, "MW"],
+];
+export const GARAMOND_BOLD: FontWidths = [
+  [0.25, " ',.;`’"], [0.3, "!:ijl|"], [0.4, "()-\"*?IJ[]st{}"], [0.45, "/\\acefrz“”"],
+  [0.55, "#$Svy0123456789<>F^bgkoqux~"], [0.65, "ELZ_dhnpÉß+=BP–"], [0.75, "TY%ACGUV…"],
+  [0.85, "&@DKOQRXwHNm"], [0.95, "M"], [1.05, "W"],
+];
+const UNKNOWN_WIDTH = 1;
+
+function measure(value: string, font: FontWidths): number {
+  let width = 0;
+  for (const character of value) {
+    width += font.find(([, set]) => set.includes(character))?.[0] ?? UNKNOWN_WIDTH;
+  }
+  return width;
+}
+
+/** Like wrapText, but `width` is in ems of a proportional font. */
+function wrapMeasured(value: string, font: FontWidths, width: number): string[] {
+  const lines: string[] = [];
+  let line = "";
+  for (const word of value.split(" ")) {
+    const joined = line ? `${line} ${word}` : word;
+    if (measure(joined, font) <= width) {
+      line = joined;
+      continue;
+    }
+    if (line) lines.push(line);
+    line = "";
+    for (const character of word) {
+      if (line && measure(line + character, font) > width) {
+        lines.push(line);
+        line = "";
+      }
+      line += character;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/**
+ * Wrap text at the first of `sizes` that fits the box, or cut it short at the
+ * last one. `leading` is the line height as a multiple of the size.
+ */
+export function fitText(
+  value: string,
+  font: FontWidths,
+  box: { width: number; height: number; sizes: readonly number[]; leading: number }
+): { lines: string[]; size: number; cut: boolean } {
+  for (const size of box.sizes) {
+    const lines = wrapMeasured(value, font, box.width / size);
+    if (lines.length * size * box.leading <= box.height) {
+      return { lines, size, cut: false };
+    }
+  }
+  const size = box.sizes[box.sizes.length - 1];
+  const width = box.width / size;
+  const lines = wrapMeasured(value, font, width).slice(
+    0,
+    Math.max(1, Math.floor(box.height / (size * box.leading)))
+  );
+  let last = Array.from(lines[lines.length - 1]);
+  while (last.length && measure(`${last.join("")}…`, font) > width) last = last.slice(0, -1);
+  lines[lines.length - 1] = `${last.join("").trimEnd()}…`;
+  return { lines, size, cut: true };
+}

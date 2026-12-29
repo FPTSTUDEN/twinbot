@@ -169,6 +169,16 @@ def setup(bot: commands.Bot) -> None:
         )
 
     @bot.tree.command(
+        name="gazette", description="Print a tabloid about this server's latest scandals"
+    )
+    @discord.app_commands.guild_only()
+    async def gazette(interaction: discord.Interaction) -> None:
+        # The Worker intercepts this command before it reaches the Gateway.
+        await interaction.response.send_message(
+            "This command is handled by the edge Worker.", ephemeral=True
+        )
+
+    @bot.tree.command(
         name="corrupt", description="Abuse your power over someone's rap sheet"
     )
     @discord.app_commands.guild_only()

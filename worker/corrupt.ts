@@ -2,6 +2,7 @@ import { callerId } from "./actions";
 import { addConviction, readConviction } from "./court";
 import { pickJokes } from "./jokes";
 import { clip, optionValue, userName } from "./paper";
+import { clipCharge, personIn, type Person } from "./records";
 import {
   CHANNEL_MESSAGE_WITH_SOURCE,
   ephemeral,
@@ -13,6 +14,8 @@ import type { DiscordInteraction, Env } from "./types";
 export const CORRUPT_COMMAND = "corrupt";
 
 const BACKFIRE_CHANCE = 0.1;
+/** Case IDs of admins caught by a backfire start with this. */
+export const INTERNAL_AFFAIRS = "IA-";
 // Keep in step with max_length in register_commands.py.
 const MAX_CHARGE = 100;
 
@@ -32,8 +35,22 @@ export interface Corruption {
   framedAfter?: string;
 }
 
+/** What the latest /corrupt did, kept as KV metadata for /gazette. */
+export interface CorruptionMetadata extends Person {
+  how: string;
+  at: number;
+  by: string;
+  charge?: string;
+  extraBonks?: number;
+  pardoned?: number;
+}
+
+export function corruptionKeyPrefix(guildId: string): string {
+  return `corrupt:${guildId}:`;
+}
+
 function corruptionKey(guildId: string, userId: string): string {
-  return `corrupt:${guildId}:${userId}`;
+  return corruptionKeyPrefix(guildId) + userId;
 }
 
 export function readCorruption(
@@ -91,7 +108,8 @@ export async function handleCorrupt(
         guildId,
         adminId,
         "Tampering with official group chat records",
-        `IA-${interaction.id ?? crypto.randomUUID()}`,
+        `${INTERNAL_AFFAIRS}${interaction.id ?? crypto.randomUUID()}`,
+        personIn(interaction, adminId),
         env
       );
       return announce(
@@ -146,7 +164,16 @@ export async function handleCorrupt(
         return ephemeral("⚠️ Unknown kind of corruption.");
     }
 
-    await env.VPS_STATUS.put(key, JSON.stringify(next));
+    const metadata: CorruptionMetadata = {
+      how,
+      at: Date.now(),
+      by: next.by,
+      charge: next.charge && clipCharge(next.charge),
+      extraBonks: next.extraBonks,
+      pardoned: next.pardoned,
+      ...personIn(interaction, userId),
+    };
+    await env.VPS_STATUS.put(key, JSON.stringify(next), { metadata });
     return announce(message, userId);
   } catch (error) {
     console.error("corruption failed", {

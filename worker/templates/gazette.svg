@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1000" viewBox="0 0 760 1000">
+<rect width="760" height="1000" fill="#2e5750"/>
+<path d="M0 60H760M0 180H760M0 300H760M0 420H760M0 540H760M0 660H760M0 780H760M0 900H760M10 0V1000M750 0V1000" stroke="#3d6b63" stroke-width="16" fill="none"/>
+<path d="M32 28H744V988H32z" fill="#12211e" fill-opacity=".45"/>
+<path d="M28 24H740V984H28z" fill="#d9d1bd"/>
+<path d="M24 18H736V942L700 980H24z" fill="#f6f1e3"/>
+<path d="M736 942L700 980L704 948z" fill="#cfc6af" stroke="#a89f88" stroke-width="1"/>
+<rect x="40" y="34" width="680" height="106" fill="#c8201f"/>
+<path d="M40 34H720V41H40zM40 133H720V140H40z" fill="#9c1413"/>
+<rect x="50" y="48" width="110" height="78" fill="#fff"/><rect x="600" y="48" width="110" height="78" fill="#ffd83b"/>
+<text x="105" y="60" font-family="Archivo, Noto Serif" font-size="11" fill="#c8201f" text-anchor="middle" font-weight="bold" letter-spacing="1">WEATHER</text>
+<g transform="translate(0 -2.5)"><circle cx="94" cy="82" r="10" fill="#f2b51d"/><path d="M94 67v-3M80 82h-3M84 72l-2-2M104 72l2-2" stroke="#f2b51d" stroke-width="2.5"/><path d="M92 96a7 7 0 0 1 1-14a10 10 0 0 1 18-2a8 8 0 0 1 4 16z" fill="#8fa3b3"/></g>
+<text font-family="EB Garamond, Noto Serif" font-size="13.5" fill="#1f1c1a" text-anchor="middle">{{weather}}</text>
+<text x="655" y="66" font-family="Archivo, Noto Serif" font-size="12" fill="#1f1c1a" text-anchor="middle" font-weight="bold" letter-spacing="1">PRICE</text>
+<text x="655" y="95" font-family="Archivo, Noto Serif" font-size="17" fill="#c8201f" text-anchor="middle" font-weight="bold">{{price}}</text>
+<text x="655" y="115" font-family="EB Garamond, Noto Serif" font-size="12.5" fill="#1f1c1a" text-anchor="middle" font-style="italic">(no refunds)</text>
+<text x="380" y="60" font-family="Archivo, Noto Serif" font-size="15" fill="#ffd83b" text-anchor="middle" font-weight="bold" letter-spacing="6">THE</text>
+<text x="383" y="111" font-family="Archivo, Noto Serif" font-size="53" fill="#7d0f0e" text-anchor="middle" font-weight="bold" font-style="italic">BONK GAZETTE</text>
+<text x="380" y="108" font-family="Archivo, Noto Serif" font-size="53" fill="#fff" text-anchor="middle" font-weight="bold" font-style="italic">BONK GAZETTE</text>
+<text x="380" y="129" font-family="EB Garamond, Noto Serif" font-size="15" fill="#ffe9c9" text-anchor="middle" font-style="italic">If it happened, somebody screenshotted it</text>
+<path d="M40 146H720M40 170H720" stroke="#1f1c1a" stroke-width="1.5"/>
+<text x="44" y="163" font-family="Archivo, Noto Serif" font-size="13" fill="#1f1c1a" font-weight="bold">ISSUE No. {{issue}}</text>
+<text x="380" y="163" font-family="Archivo, Noto Serif" font-size="13" fill="#1f1c1a" text-anchor="middle">{{date}}</text>
+<text x="716" y="163" font-family="Archivo, Noto Serif" font-size="13" fill="#c8201f" text-anchor="end" font-weight="bold">FAKE NEWS, REAL BONKS</text>
+<path d="M44 190H150M610 190H716" stroke="#c8201f" stroke-width="2.5"/>
+<text x="380" y="195" font-family="Archivo, Noto Serif" font-size="15" fill="#c8201f" text-anchor="middle" font-weight="bold" letter-spacing="3">{{kicker}}</text>
+<text font-family="Archivo, Noto Serif" font-size="{{headline_size}}" fill="#1f1c1a" text-anchor="middle" font-weight="bold">{{headline}}</text>
+<rect x="44" y="372" width="262" height="262" fill="#1f1c1a"/><rect x="50" y="378" width="250" height="250" fill="#b9b3a3"/>
+<path d="M175 430a42 42 0 1 1-.1 0zM95 628q0-86 80-86t80 86z" fill="#928c7d"/>
+{{photo}}
+<g display="{{quiet_art}}"><rect x="50" y="378" width="250" height="250" fill="#e6c98d"/><path d="M50 540Q110 500 175 536T300 520V628H50z" fill="#c99a56"/><path d="M50 582Q130 556 190 584T300 576V628H50z" fill="#b38242"/><circle cx="246" cy="424" r="22" fill="#f6efd9"/><path d="M92 560V470q0-9 8-9t8 9V560zM76 486q0-6 6-6t6 6v14h8v10H84q-8 0-8-8zM124 476q0-6-6-6t-6 6v14h-8v10h12q8 0 8-8z" fill="#4f7a4a"/><g fill="none" stroke="#6d4a22" stroke-width="2.6"><circle cx="206" cy="566" r="30"/><ellipse cx="206" cy="566" rx="30" ry="13"/><ellipse cx="206" cy="566" rx="13" ry="30"/><ellipse cx="206" cy="566" rx="28" ry="17" transform="rotate(45 206 566)"/><ellipse cx="206" cy="566" rx="28" ry="17" transform="rotate(-45 206 566)"/><path d="M240 540h34M246 554h42M242 580h28" stroke-width="2"/></g></g>
+<path d="M62 368h52l-6 12h-52zM236 368h52l-6 12h-52z" fill="#fff7c9" fill-opacity=".85"/>
+<text font-family="EB Garamond, Noto Serif" font-size="{{caption_size}}" fill="#4c463e" font-style="italic">{{caption}}</text>
+<text font-family="EB Garamond, Noto Serif" font-size="{{lead_size}}" fill="#1f1c1a">{{lead_body}}</text>
+<g display="{{quote_art}}"><path d="M326 {{quote_rule}}H716M326 633H716" stroke="#c8201f" stroke-width="2.5"/><text font-family="EB Garamond, Noto Serif" font-size="{{quote_size}}" fill="#c8201f" text-anchor="middle" font-weight="bold">{{quote}}</text></g>
+<path d="M40 664H720" stroke="#1f1c1a" stroke-width="4"/><path d="M264 674V850M494 674V850" stroke="#a89f88" stroke-width="1.2"/>
+<text x="44" y="688" font-family="Archivo, Noto Serif" font-size="12.5" fill="#c8201f" font-weight="bold" letter-spacing="1.5">{{side1_kicker}}</text>
+<text font-family="EB Garamond, Noto Serif" font-size="{{side1_headline_size}}" fill="#1f1c1a" font-weight="bold">{{side1_headline}}</text>
+<text font-family="EB Garamond, Noto Serif" font-size="{{side1_size}}" fill="#1f1c1a">{{side1_body}}</text>
+<text x="274" y="688" font-family="Archivo, Noto Serif" font-size="12.5" fill="#c8201f" font-weight="bold" letter-spacing="1.5">{{side2_kicker}}</text>
+<text font-family="EB Garamond, Noto Serif" font-size="{{side2_headline_size}}" fill="#1f1c1a" font-weight="bold">{{side2_headline}}</text>
+<text font-family="EB Garamond, Noto Serif" font-size="{{side2_size}}" fill="#1f1c1a">{{side2_body}}</text>
+<text x="504" y="688" font-family="Archivo, Noto Serif" font-size="12.5" fill="#c8201f" font-weight="bold" letter-spacing="1.5">{{side3_kicker}}</text>
+<text font-family="EB Garamond, Noto Serif" font-size="{{side3_headline_size}}" fill="#1f1c1a" font-weight="bold">{{side3_headline}}</text>
+<text font-family="EB Garamond, Noto Serif" font-size="{{side3_size}}" fill="#1f1c1a">{{side3_body}}</text>
+<rect x="40" y="858" width="680" height="48" fill="#1f1c1a"/><rect x="40" y="858" width="92" height="48" fill="#ffd83b"/>
+<text x="86" y="879" font-family="Archivo, Noto Serif" font-size="16" fill="#1f1c1a" text-anchor="middle" font-weight="bold">BONK</text>
+<text x="86" y="896" font-family="Archivo, Noto Serif" font-size="16" fill="#1f1c1a" text-anchor="middle" font-weight="bold">INDEX</text>
+<text x="146" y="876" font-family="Archivo, Noto Serif" font-size="12" fill="#ffd83b" font-weight="bold" letter-spacing="1">BONKS</text>
+<text x="146" y="899" font-family="Archivo, Noto Serif" font-size="23" fill="#fff" font-weight="bold">{{bonk_total}}</text>
+<text x="276" y="899" font-family="Archivo, Noto Serif" font-size="12.5" fill="#d6cfbe" text-anchor="end">{{bonk_trend}}</text>
+<text x="292" y="876" font-family="Archivo, Noto Serif" font-size="12" fill="#ffd83b" font-weight="bold" letter-spacing="1">SLAPS</text>
+<text x="292" y="899" font-family="Archivo, Noto Serif" font-size="23" fill="#fff" font-weight="bold">{{slap_total}}</text>
+<text x="422" y="899" font-family="Archivo, Noto Serif" font-size="12.5" fill="#d6cfbe" text-anchor="end">{{slap_trend}}</text>
+<text x="438" y="876" font-family="Archivo, Noto Serif" font-size="12" fill="#ffd83b" font-weight="bold" letter-spacing="1">HUGS</text>
+<text x="438" y="899" font-family="Archivo, Noto Serif" font-size="23" fill="#fff" font-weight="bold">{{hug_total}}</text>
+<text x="568" y="899" font-family="Archivo, Noto Serif" font-size="12.5" fill="#d6cfbe" text-anchor="end">{{hug_trend}}</text>
+<text x="584" y="876" font-family="Archivo, Noto Serif" font-size="12" fill="#ffd83b" font-weight="bold" letter-spacing="1">HIGH FIVES</text>
+<text x="584" y="899" font-family="Archivo, Noto Serif" font-size="23" fill="#fff" font-weight="bold">{{highfive_total}}</text>
+<text x="714" y="899" font-family="Archivo, Noto Serif" font-size="12.5" fill="#d6cfbe" text-anchor="end">{{highfive_trend}}</text>
+<rect x="44" y="913" width="328" height="50" fill="none" stroke="#8f8772" stroke-width="1.2"/>
+<text x="56" y="926" font-family="Archivo, Noto Serif" font-size="11.5" fill="#c8201f" font-weight="bold" letter-spacing="1.5">CLASSIFIEDS</text>
+<text font-family="EB Garamond, Noto Serif" font-size="15" fill="#1f1c1a">{{classified}}</text>
+<rect x="388" y="913" width="306" height="50" fill="none" stroke="#8f8772" stroke-width="1.2"/>
+<text x="400" y="926" font-family="Archivo, Noto Serif" font-size="11.5" fill="#c8201f" font-weight="bold" letter-spacing="1.5">CORRECTION</text>
+<text font-family="EB Garamond, Noto Serif" font-size="15" fill="#1f1c1a">{{correction}}</text>
+<text x="372" y="975" font-family="Archivo, Noto Serif" font-size="12.5" fill="#5d564a" text-anchor="middle">Parody document. For entertainment only.</text>
+</svg>
