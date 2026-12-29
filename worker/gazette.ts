@@ -1,4 +1,5 @@
 import { ACTION_NAMES, actionKeyPrefix } from "./actions";
+import { codenameKeyPrefix, type CodenameMetadata } from "./codename";
 import {
   INTERNAL_AFFAIRS,
   corruptionKeyPrefix,
@@ -77,6 +78,8 @@ interface News {
   actions: Array<{ action: string; from: string; to: string; count: number }>;
   convictions: Array<{ userId: string } & ConvictionMetadata>;
   corruption: Array<{ userId: string } & CorruptionMetadata>;
+  /** Who gave a codename is left out, so no story can leak it. */
+  codenames: Array<{ userId: string; codename: string; at: number }>;
   residents: Map<string, Resident>;
 }
 
@@ -89,7 +92,7 @@ function guessHow(old: Corruption): string {
 async function readNews(guildId: string, env: Env): Promise<News> {
   const convictionPrefix = convictionKeyPrefix(guildId);
   const corruptionPrefix = corruptionKeyPrefix(guildId);
-  const [actionRecords, convictionRecords, corruptionRecords] =
+  const [actionRecords, convictionRecords, corruptionRecords, codenameRecords] =
     await Promise.all([
       listRecords<ActionMetadata>(
         actionKeyPrefix(guildId),
@@ -98,6 +101,7 @@ async function readNews(guildId: string, env: Env): Promise<News> {
       ),
       listRecords<ConvictionMetadata>(convictionPrefix, MAX_CASE_PAGES, env),
       listRecords<CorruptionMetadata>(corruptionPrefix, MAX_CASE_PAGES, env),
+      listRecords<CodenameMetadata>(codenameKeyPrefix(guildId), 1, env),
     ]);
 
   const residents = new Map<string, Resident & { at: number }>();
@@ -147,7 +151,14 @@ async function readNews(guildId: string, env: Env): Promise<News> {
     meet(id, details.at, details.name, details.face);
     corruption.push({ userId: id, ...details });
   }
-  return { actions, convictions, corruption, residents };
+  const codenames: News["codenames"] = [];
+  for (const { id, metadata } of codenameRecords) {
+    // Records without metadata are people who opted out.
+    if (!metadata) continue;
+    meet(id, metadata.at, metadata.name, metadata.face);
+    codenames.push({ userId: id, codename: metadata.codename, at: metadata.at });
+  }
+  return { actions, convictions, corruption, codenames, residents };
 }
 
 // --- Writing the stories --------------------------------------------------
@@ -291,6 +302,31 @@ function corruptionStories(
         };
     }
   });
+}
+
+function codenameStories(
+  news: News,
+  freshness: (at: number) => number
+): Story[] {
+  return news.codenames.map(({ userId, codename, at }) => ({
+    kind: "codename",
+    kicker: "SPY NEWS",
+    score: 75 + freshness(at),
+    people: [userId],
+    write: (name) => ({
+      headline: pick([
+        `${name} is leading a double life`,
+        `Who is “${codename}”?`,
+        `Secret files name ${name}`,
+      ]),
+      body: [
+        `Secret files seen by this paper call ${name} “${codename}”.`,
+        `Nobody will say who came up with it.`,
+        `Our source whispered “it wasn't me” and left through a window.`,
+        `${name} may accuse a suspect with /unmask.`,
+      ],
+    }),
+  }));
 }
 
 function actionStories(news: News, totals: Totals, last?: LastIssue): Story[] {
@@ -500,6 +536,7 @@ function chooseStories(news: News, totals: Totals, last?: LastIssue): Story[] {
   const ranked = [
     ...courtStories(news, freshness),
     ...corruptionStories(news, freshness),
+    ...codenameStories(news, freshness),
     ...actionStories(news, totals, last),
   ].sort((a, b) => b.score - a.score);
 

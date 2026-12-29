@@ -16,7 +16,7 @@ Worker bindings:
 | --- | --- |
 | `ASSETS` | Serves files from `worker/templates/`. |
 | `INTERACTION_QUEUE` | Sends stateful interactions to the queue. |
-| `VPS_STATUS` | Stores VPS status, manual override, `action:*` counters, `court:*` convictions, `corrupt:*` changes, and the last `gazette:*` issue. |
+| `VPS_STATUS` | Stores VPS status, manual override, `action:*` counters, `court:*` convictions, `corrupt:*` changes, the last `gazette:*` issue, and `codename:*` records. |
 
 ## Command ownership
 
@@ -31,6 +31,7 @@ Commands are registered in `register_commands.py`, but the Worker intercepts:
 - `court`: `worker/court.ts`; jury vote with buttons, then a rendered verdict
 - `rapsheet`: `worker/rapsheet.ts`; totals the KV counters into a rendered record
 - `gazette`: `worker/gazette.ts`; picks stories from the KV records and renders a front page
+- `codename`, `unmask`: `worker/codename.ts`; one record per named person in `codename:<guild>:<user>`, expiring after 30 days. The giver is stored for limits, guesses and `/codename inspect`, and must not appear anywhere else
 - `corrupt`: `worker/corrupt.ts`; admin-only fake changes stored in `corrupt:<guild>:<user>` and applied only when a rap sheet is printed
 
 Changing a command name or option requires updating registration and Worker parsing/routing, followed by command synchronization.

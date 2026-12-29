@@ -45,6 +45,12 @@ import {
   isActionCommand,
 } from "./actions";
 import { canUseCommand } from "./access";
+import {
+  CODENAME_COMMAND,
+  UNMASK_COMMAND,
+  handleCodename,
+  handleUnmask,
+} from "./codename";
 import { CORRUPT_COMMAND, handleCorrupt } from "./corrupt";
 import {
   COURT_COMMAND,
@@ -247,6 +253,13 @@ export default {
 
     if (commandName === COURT_COMMAND) {
       return handleCourt(interaction, env);
+    }
+
+    if (commandName === CODENAME_COMMAND) {
+      return handleCodename(interaction, env);
+    }
+    if (commandName === UNMASK_COMMAND) {
+      return handleUnmask(interaction, env);
     }
 
     if (commandName === CORRUPT_COMMAND) {

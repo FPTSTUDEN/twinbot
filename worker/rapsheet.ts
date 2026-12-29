@@ -1,4 +1,5 @@
 import { ACTION_NAMES, actionKeyPrefix } from "./actions";
+import { readCodename } from "./codename";
 import { readCorruption, type Corruption } from "./corrupt";
 import { readConviction, type Conviction } from "./court";
 import { pickJokes } from "./jokes";
@@ -38,6 +39,7 @@ interface RapRecord {
   victimId?: string;
   conviction?: Conviction | null;
   corruption?: Corruption | null;
+  codename?: string;
 }
 
 async function readRecord(
@@ -52,6 +54,7 @@ async function readRecord(
   const files = Promise.all([
     readConviction(guildId, userId, env),
     readCorruption(guildId, userId, env),
+    readCodename(guildId, userId, env),
   ]);
   // Awaited below; this stops a failed list from leaving it unhandled.
   files.catch(() => {});
@@ -72,8 +75,8 @@ async function readRecord(
   }
 
   const victimId = [...victims].sort((a, b) => b[1] - a[1])[0]?.[0];
-  const [conviction, corruption] = await files;
-  return { given, received, victimId, conviction, corruption };
+  const [conviction, corruption, codename] = await files;
+  return { given, received, victimId, conviction, corruption, codename };
 }
 
 /** Apply /corrupt to a record. Only the printed sheet changes. */
@@ -137,7 +140,7 @@ export async function handleRapSheet(
       return;
     }
 
-    const { received, victimId, corruption } = record;
+    const { received, victimId, corruption, codename } = record;
     const { given, convictions, charge = "None. Yet." } = applyCorruption(record);
     const [suspect, victim] = await Promise.all([
       resolvedUser(interaction, userId, env),
@@ -164,6 +167,7 @@ export async function handleRapSheet(
       avatar1: avatarUrl(suspect),
       date: escapeXml(displayDate()),
       case_id: escapeXml(userId.slice(-8)),
+      alias: codename ? escapeXml(`ALIAS “${codename}”`) : "",
       victim: escapeXml(victim ? cleanText(userName(victim)) : "Nobody"),
       convictions: String(convictions),
       charge: svgLines(charge, 424, 509, 21, 50, 3),
