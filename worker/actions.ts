@@ -4,6 +4,7 @@ import {
   ephemeral,
   jsonResponse,
 } from "./responses";
+import { personIn, type ActionMetadata } from "./records";
 import type { DiscordInteraction, Env } from "./types";
 
 const DISCORD_API = "https://discord.com/api/v10";
@@ -49,10 +50,6 @@ const ACTIONS: Record<string, Action> = {
 };
 
 export const ACTION_NAMES = Object.keys(ACTIONS);
-
-export interface ActionMetadata {
-  count: number;
-}
 
 interface GifEmbed {
   image: { url: string };
@@ -119,12 +116,18 @@ async function nextCount(
   const key = `${actionKeyPrefix(interaction.guild_id ?? "dm")}${name}:${from}:${to}`;
   try {
     const count = (Number(await env.VPS_STATUS.get(key)) || 0) + 1;
+    const giver = personIn(interaction, from);
+    // The count is repeated as metadata so /rapsheet and /gazette can cover a
+    // whole server from list() without reading every key.
+    const metadata: ActionMetadata = {
+      count,
+      at: Date.now(),
+      from: giver.name,
+      to: personIn(interaction, to).name,
+      face: giver.face,
+    };
     ctx.waitUntil(
-      // The count is repeated as metadata so /rapsheet can total a whole server
-      // from list() without reading every key.
-      env.VPS_STATUS.put(key, String(count), {
-        metadata: { count } satisfies ActionMetadata,
-      }).catch((error) =>
+      env.VPS_STATUS.put(key, String(count), { metadata }).catch((error) =>
         console.warn("action count not saved", String(error))
       )
     );

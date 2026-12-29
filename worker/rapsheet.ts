@@ -1,4 +1,5 @@
-import { ACTION_NAMES, actionKeyPrefix, type ActionMetadata } from "./actions";
+import { ACTION_NAMES, actionKeyPrefix } from "./actions";
+import { readCodename } from "./codename";
 import { readCorruption, type Corruption } from "./corrupt";
 import { readConviction, type Conviction } from "./court";
 import { pickJokes } from "./jokes";
@@ -13,6 +14,7 @@ import {
   sendTextFollowup,
   userName,
 } from "./paper";
+import { listRecords, type ActionMetadata } from "./records";
 import { cleanText, svgLines } from "./text";
 import type { DiscordInteraction, Env } from "./types";
 
@@ -37,6 +39,7 @@ interface RapRecord {
   victimId?: string;
   conviction?: Conviction | null;
   corruption?: Corruption | null;
+  codename?: string;
 }
 
 async function readRecord(
@@ -47,38 +50,33 @@ async function readRecord(
   const given: Record<string, number> = {};
   const received: Record<string, number> = {};
   const victims = new Map<string, number>();
-  const prefix = actionKeyPrefix(guildId);
 
   const files = Promise.all([
     readConviction(guildId, userId, env),
     readCorruption(guildId, userId, env),
+    readCodename(guildId, userId, env),
   ]);
   // Awaited below; this stops a failed list from leaving it unhandled.
   files.catch(() => {});
 
-  let cursor: string | undefined;
-  for (let page = 0; page < MAX_LIST_PAGES; page++) {
-    const result = await env.VPS_STATUS.list<ActionMetadata>({ prefix, cursor });
-    for (const { name, metadata } of result.keys) {
-      const [action, from, to] = name.slice(prefix.length).split(":");
-      const count = metadata?.count ?? 0;
-      if (from === userId) {
-        given[action] = (given[action] ?? 0) + count;
-        victims.set(to, (victims.get(to) ?? 0) + count);
-      } else if (to === userId) {
-        received[action] = (received[action] ?? 0) + count;
-      }
-    }
-    if (result.list_complete) break;
-    cursor = result.cursor;
-    if (page === MAX_LIST_PAGES - 1) {
-      console.warn("rap sheet is incomplete: too many action records", { guildId });
+  for (const { id, metadata } of await listRecords<ActionMetadata>(
+    actionKeyPrefix(guildId),
+    MAX_LIST_PAGES,
+    env
+  )) {
+    const [action, from, to] = id.split(":");
+    const count = metadata?.count ?? 0;
+    if (from === userId) {
+      given[action] = (given[action] ?? 0) + count;
+      victims.set(to, (victims.get(to) ?? 0) + count);
+    } else if (to === userId) {
+      received[action] = (received[action] ?? 0) + count;
     }
   }
 
   const victimId = [...victims].sort((a, b) => b[1] - a[1])[0]?.[0];
-  const [conviction, corruption] = await files;
-  return { given, received, victimId, conviction, corruption };
+  const [conviction, corruption, codename] = await files;
+  return { given, received, victimId, conviction, corruption, codename };
 }
 
 /** Apply /corrupt to a record. Only the printed sheet changes. */
@@ -142,7 +140,7 @@ export async function handleRapSheet(
       return;
     }
 
-    const { received, victimId, corruption } = record;
+    const { received, victimId, corruption, codename } = record;
     const { given, convictions, charge = "None. Yet." } = applyCorruption(record);
     const [suspect, victim] = await Promise.all([
       resolvedUser(interaction, userId, env),
@@ -169,6 +167,7 @@ export async function handleRapSheet(
       avatar1: avatarUrl(suspect),
       date: escapeXml(displayDate()),
       case_id: escapeXml(userId.slice(-8)),
+      alias: codename ? escapeXml(`ALIAS “${codename}”`) : "",
       victim: escapeXml(victim ? cleanText(userName(victim)) : "Nobody"),
       convictions: String(convictions),
       charge: svgLines(charge, 424, 509, 21, 50, 3),

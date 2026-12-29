@@ -28,7 +28,7 @@ function parseAccess(csv: string): Map<string, "everyone" | Set<string>> {
   return access;
 }
 
-function managesServer(interaction: DiscordInteraction): boolean {
+export function managesServer(interaction: DiscordInteraction): boolean {
   try {
     const permissions = BigInt(interaction.member?.permissions ?? "0");
     return (permissions & (ADMINISTRATOR | MANAGE_GUILD)) !== 0n;

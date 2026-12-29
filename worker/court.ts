@@ -19,6 +19,7 @@ import {
   ephemeral,
   jsonResponse,
 } from "./responses";
+import { clipCharge, clipName, type ConvictionMetadata, type Person } from "./records";
 import { cleanText, escapeMarkdown, svgLines, unescapeMarkdown } from "./text";
 import type { DiscordInteraction, Env } from "./types";
 
@@ -60,8 +61,12 @@ export function isCourtButton(interaction: DiscordInteraction): boolean {
   return (interaction.data?.custom_id ?? "").startsWith(`${BUTTON_PREFIX}:`);
 }
 
+export function convictionKeyPrefix(guildId: string): string {
+  return `court:${guildId}:`;
+}
+
 function convictionKey(guildId: string, userId: string): string {
-  return `court:${guildId}:${userId}`;
+  return convictionKeyPrefix(guildId) + userId;
 }
 
 // --- Case state -----------------------------------------------------------
@@ -243,12 +248,21 @@ export async function addConviction(
   userId: string,
   charge: string,
   caseId: string,
+  person: Person,
   env: Env
 ): Promise<boolean> {
   const previous = await readConviction(guildId, userId, env);
   if (previous?.caseId === caseId) return false;
   const next: Conviction = { count: (previous?.count ?? 0) + 1, charge, caseId };
-  await env.VPS_STATUS.put(convictionKey(guildId, userId), JSON.stringify(next));
+  const metadata: ConvictionMetadata = {
+    ...next,
+    charge: clipCharge(charge),
+    at: Date.now(),
+    ...person,
+  };
+  await env.VPS_STATUS.put(convictionKey(guildId, userId), JSON.stringify(next), {
+    metadata,
+  });
   return true;
 }
 
@@ -264,6 +278,11 @@ async function recordConviction(
       courtCase.defendantId,
       courtCase.charge,
       courtCase.id,
+      {
+        name: clipName(courtCase.defendantName),
+        // The embed keeps the avatar as a URL; default avatars have no hash.
+        face: courtCase.avatar.match(/\/avatars\/\d+\/(\w+)\.png/)?.[1] ?? "",
+      },
       env
     );
   } catch (error) {

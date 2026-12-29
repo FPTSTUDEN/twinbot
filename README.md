@@ -38,6 +38,10 @@ Optional add-ons (voice playback, persistent file storage, YouTube downloads) ca
 
 **Corruption** — `/corrupt @user` lets anyone with Manage Server frame, pardon or launder a rap sheet. It is always announced, leaves a stamp on the sheet, backfires 1 time in 10, and can be undone because the real counts are never touched.
 
+**Gazette** — `/gazette` prints a tabloid front page from what really happened in the server: convictions, corruption, feuds and bonk totals, with trends since the last issue. Quiet servers get filler news. A new issue can be printed every 6 hours.
+
+**Codenames** — `/codename give @user` secretly names someone. The name leaks through their rap sheet and the Gazette, but not who chose it. They get one `/unmask` guess a week: right exposes the culprit, wrong keeps the name. Anyone can remove their own with `/codename drop`, which also blocks new ones for 30 days, and server managers can see who gave one with `/codename inspect`.
+
 **Who can use what** — list commands in `users_list.csv` (see `users_list.csv.example`), then upload it to the Worker from `worker/` in PowerShell. Run this again after every change:
 
 ```powershell
@@ -188,9 +192,9 @@ Adding a VPS costs whatever the VPS costs (typically $5/mo for a small instance)
 
 **KV caching.** KV reads are cached at the edge for up to 60 seconds. The VPS status flag is refreshed every 60 seconds with a 90-second TTL, so worst-case staleness after a crash is ~90 seconds. After that, the Worker returns "bot is offline" instead of deferring.
 
-**KV write limit.** The Workers Free plan allows 1,000 KV writes per day across the account. Each counted `/bonk`, `/hug`, `/slap` or `/highfive` uses one, each guilty `/court` verdict and each `/corrupt` uses one, and the VPS status reporter uses about 1,440 per day if it runs nonstop at the default 60-second refresh. Once the limit is reached, action GIFs still post but their counts stop going up, and the VPS flag expires, so voice and file commands report the bot as offline until the daily reset. If the VPS runs all day, set `VPS_STATUS_REFRESH=180` and `VPS_STATUS_TTL=270` in `.env` (about 480 writes per day). The trade-off is that a crashed VPS can look online for up to about 4.5 minutes, plus KV caching.
+**KV write limit.** The Workers Free plan allows 1,000 KV writes per day across the account. Each counted `/bonk`, `/hug`, `/slap` or `/highfive` uses one, each guilty `/court` verdict, each `/corrupt`, each `/gazette` issue and each codename change or `/unmask` guess uses one, and the VPS status reporter uses about 1,440 per day if it runs nonstop at the default 60-second refresh. Once the limit is reached, action GIFs still post but their counts stop going up, and the VPS flag expires, so voice and file commands report the bot as offline until the daily reset. If the VPS runs all day, set `VPS_STATUS_REFRESH=180` and `VPS_STATUS_TTL=270` in `.env` (about 480 writes per day). The trade-off is that a crashed VPS can look online for up to about 4.5 minutes, plus KV caching.
 
-KV list requests have a separate limit of 1,000 per day. `/rapsheet` uses one for every 1,000 pairs of people with a counter in that server, up to five. KV can take up to a minute to show new counts.
+KV list requests have a separate limit of 1,000 per day. `/rapsheet` uses one for every 1,000 pairs of people with a counter in that server, up to five. `/gazette` normally uses four per issue, and up to ten in a very busy server. `/codename give` uses one. KV can take up to a minute to show new counts.
 
 **CPU limit.** The Workers Free plan allows 10 ms of CPU time per request, and drawing a paper takes over 100 ms in local tests, with some Fancy designs at 250 ms or more. If papers fail after a deploy, check the Worker logs for CPU limit errors first and try `style:Classic`.
 

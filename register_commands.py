@@ -169,6 +169,16 @@ def setup(bot: commands.Bot) -> None:
         )
 
     @bot.tree.command(
+        name="gazette", description="Print a tabloid about this server's latest scandals"
+    )
+    @discord.app_commands.guild_only()
+    async def gazette(interaction: discord.Interaction) -> None:
+        # The Worker intercepts this command before it reaches the Gateway.
+        await interaction.response.send_message(
+            "This command is handled by the edge Worker.", ephemeral=True
+        )
+
+    @bot.tree.command(
         name="corrupt", description="Abuse your power over someone's rap sheet"
     )
     @discord.app_commands.guild_only()
@@ -195,6 +205,60 @@ def setup(bot: commands.Bot) -> None:
         how: discord.app_commands.Choice[str],
         # Keep the limit in step with MAX_CHARGE in worker/corrupt.ts.
         charge: discord.app_commands.Range[str, 1, 100] = None,
+    ) -> None:
+        # The Worker intercepts this command before it reaches the Gateway.
+        await interaction.response.send_message(
+            "This command is handled by the edge Worker.", ephemeral=True
+        )
+
+    codename = discord.app_commands.Group(
+        name="codename", description="Secret codenames", guild_only=True
+    )
+
+    @codename.command(name="give", description="Secretly give someone a codename")
+    @discord.app_commands.describe(
+        user="Who gets the codename", name="The codename, such as Agent Soggy Toast"
+    )
+    async def codename_give(
+        interaction: discord.Interaction,
+        user: discord.Member,
+        # Keep the limit in step with MAX_CODENAME in worker/codename.ts.
+        name: discord.app_commands.Range[str, 1, 32],
+    ) -> None:
+        # The Worker intercepts these commands before they reach the Gateway.
+        await interaction.response.send_message(
+            "This command is handled by the edge Worker.", ephemeral=True
+        )
+
+    @codename.command(
+        name="drop", description="Remove your codename, or one you gave"
+    )
+    @discord.app_commands.describe(user="Whose codename to remove (default: yours)")
+    async def codename_drop(
+        interaction: discord.Interaction, user: discord.Member = None
+    ) -> None:
+        await interaction.response.send_message(
+            "This command is handled by the edge Worker.", ephemeral=True
+        )
+
+    @codename.command(
+        name="inspect", description="Managers only: see who gave a codename"
+    )
+    @discord.app_commands.describe(user="Whose codename to look up")
+    async def codename_inspect(
+        interaction: discord.Interaction, user: discord.Member
+    ) -> None:
+        await interaction.response.send_message(
+            "This command is handled by the edge Worker.", ephemeral=True
+        )
+
+    bot.tree.add_command(codename)
+
+    @bot.tree.command(name="unmask", description="Guess who gave you your codename")
+    @discord.app_commands.guild_only()
+    @discord.app_commands.describe(suspect="Who you think did it")
+    async def unmask(
+        interaction: discord.Interaction, suspect: discord.Member
     ) -> None:
         # The Worker intercepts this command before it reaches the Gateway.
         await interaction.response.send_message(

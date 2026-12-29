@@ -21,7 +21,8 @@
  * Required bindings:
  *   INTERACTION_QUEUE    — Cloudflare Queue producer
  *   VPS_STATUS           — KV namespace holding `vps_status`, action counters,
- *                          convictions and /corrupt changes
+ *                          convictions, /corrupt changes and the
+ *                          last /gazette issue
  */
 
 import {
@@ -44,6 +45,12 @@ import {
   isActionCommand,
 } from "./actions";
 import { canUseCommand } from "./access";
+import {
+  CODENAME_COMMAND,
+  UNMASK_COMMAND,
+  handleCodename,
+  handleUnmask,
+} from "./codename";
 import { CORRUPT_COMMAND, handleCorrupt } from "./corrupt";
 import {
   COURT_COMMAND,
@@ -51,6 +58,7 @@ import {
   handleCourtButton,
   isCourtButton,
 } from "./court";
+import { GAZETTE_COMMAND, handleGazette } from "./gazette";
 import { handlePaper, PAPER_COMMAND } from "./paper";
 import { handleRapSheet, RAPSHEET_COMMAND } from "./rapsheet";
 import {
@@ -247,6 +255,13 @@ export default {
       return handleCourt(interaction, env);
     }
 
+    if (commandName === CODENAME_COMMAND) {
+      return handleCodename(interaction, env);
+    }
+    if (commandName === UNMASK_COMMAND) {
+      return handleUnmask(interaction, env);
+    }
+
     if (commandName === CORRUPT_COMMAND) {
       return handleCorrupt(interaction, env);
     }
@@ -254,6 +269,12 @@ export default {
     // Rap sheet — total the action counters and upload the generated paper.
     if (commandName === RAPSHEET_COMMAND) {
       ctx.waitUntil(handleRapSheet(interaction, env));
+      return jsonResponse({ type: DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE });
+    }
+
+    // Gazette — print a front page from the stored records.
+    if (commandName === GAZETTE_COMMAND) {
+      ctx.waitUntil(handleGazette(interaction, env));
       return jsonResponse({ type: DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE });
     }
 

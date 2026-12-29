@@ -36,6 +36,7 @@ export interface DiscordInteraction {
   user?: DiscordResolvedUser;
   message?: {
     id?: string;
+    mentions?: DiscordResolvedUser[];
     embeds?: Array<{
       author?: { name?: string };
       thumbnail?: { url?: string };
@@ -46,7 +47,12 @@ export interface DiscordInteraction {
   data?: {
     name?: string;
     custom_id?: string;
-    options?: Array<{ name: string; value?: string | number }>;
+    options?: Array<{
+      name: string;
+      value?: string | number;
+      /** Present when this option is a subcommand. */
+      options?: Array<{ name: string; value?: string | number }>;
+    }>;
     resolved?: {
       users?: Record<string, DiscordResolvedUser>;
       members?: Record<string, DiscordResolvedMember>;

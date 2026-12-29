@@ -20,6 +20,7 @@
 <text x="936" y="112" font-family="Archivo, Noto Serif" font-size="15" fill="#f2c14e" text-anchor="end" font-weight="bold" letter-spacing="1">GROUP CHAT POLICE</text>
 <text x="936" y="134" font-family="Archivo, Noto Serif" font-size="15" fill="#c9ced4" text-anchor="end">Records Division (one drawer)</text>
 <text x="424" y="172" font-family="Archivo, Noto Serif" font-size="12" fill="#7b8088" font-weight="bold">NAME</text>
+<text x="932" y="173" font-family="Courier Prime, Noto Serif" font-size="17" fill="#a3221b" text-anchor="end" font-weight="bold">{{alias}}</text>
 <text x="424" y="200" font-family="Archivo, Noto Serif" font-size="28" fill="#23262b" font-weight="bold">{{person1}}</text>
 <path d="M424 210H932" fill="none" stroke="#23262b" stroke-width="1.6"/>
 <text x="424" y="234" font-family="Archivo, Noto Serif" font-size="12.5" fill="#7b8088" font-weight="bold">OFFENCE</text>

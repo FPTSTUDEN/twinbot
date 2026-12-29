@@ -4,7 +4,7 @@ import type { TemplateName } from "./paper";
 // random per paper. "field" and "achievement" are only used when the user leaves
 // those options empty. SVG text does not wrap, so keep new lines about as long
 // as the existing ones in the same list.
-type JokeSet = TemplateName | "verdict" | "rapsheet" | "corrupt";
+type JokeSet = TemplateName | "verdict" | "rapsheet" | "corrupt" | "gazette";
 
 const JOKES: Record<JokeSet, Record<string, readonly string[]>> = {
   adoption: {
@@ -253,6 +253,48 @@ const JOKES: Record<JokeSet, Record<string, readonly string[]>> = {
       "Looking guilty in a voice channel",
       "Owing the admin a snack",
       "Something serious, details to follow",
+    ],
+  },
+  gazette: {
+    weather: [
+      "Cloudy with a chance of bonks",
+      "Drama, clearing by bedtime",
+      "Hot takes, light sarcasm",
+      "Foggy in general chat",
+      "Scattered memes, some old",
+      "Dry. Very dry.",
+    ],
+    price: ["one meme", "2 hugs", "a snack", "your dignity", "free-ish", "1 favour"],
+    caption: [
+      "moments before denying it.",
+      "in happier times.",
+      "photographed from a bush.",
+      "who asked us not to print this.",
+      "seen here being online.",
+      "doing it again, probably.",
+    ],
+    quote: [
+      "“I was only here for the memes”",
+      "“No comment. Actually, nine comments”",
+      "Continued on page 2. There is no page 2",
+      "“My screenshots will clear my name”",
+      "“Print that and I'm leaving the server”",
+    ],
+    classified: [
+      "FOR SALE: one apology, never used. Will swap for snacks.",
+      "WANTED: someone to say “same” to. Evenings only.",
+      "LOST: the point of this conversation. Reward offered.",
+      "FREE: advice. Collection only. You won't like it.",
+      "TO LET: quiet voice channel. One ghost, very tidy.",
+      "FOUND: a phone charger. Describe it and we will deny having it.",
+    ],
+    correction: [
+      "Yesterday we called an admin “fair”. We regret the error.",
+      "We said the drama was over. It was only loading.",
+      "Our crossword had no answers. Neither do we.",
+      "We misspelled a name on purpose. It was still wrong.",
+      "The horoscope was a lunch menu. Some of it came true.",
+      "Last issue had no errors. This was an error.",
     ],
   },
 };
